@@ -3,7 +3,7 @@ id: "0005"
 title: Fix the default that makes every unlabeled rule non-negotiable
 type: bug
 next: design
-status: ready
+status: in-progress
 qa_level: verify
 size: m
 created: 2026-08-26
@@ -17,8 +17,8 @@ expects:
   - coding-conventions.md
   - collaboration-modes.md
   - companies/_template.md
-claimed_by:
-claimed_at:
+claimed_by: "9a01"
+claimed_at: 2026-11-09T00:25:04Z
 touches:
 ---
 

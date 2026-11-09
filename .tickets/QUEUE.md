@@ -50,7 +50,7 @@ the path is not worth a column — it was the bulk of every row.
 | ID | Title | Next | Status | Parent |
 |------|-------|------|--------|--------|
 | 0016 | Fix scan-staged-for-secrets.sh failing open when cwd exists but isn't a git repo | develop | ready |  |
-| 0005 | Fix the default that makes every unlabeled rule non-negotiable | design | ready |  |
+| 0005 | Fix the default that makes every unlabeled rule non-negotiable | design | in-progress |  |
 | 0006 | Decide how the conventions are distributed and make them machine-portable | design | ready |  |
 | 0013 | Decide check-commit-identity.sh's contract for pre-existing violations | develop | ready |  |
 | 0007 | Restructure on-demand rule loading as Claude Skills | design | blocked |  |
