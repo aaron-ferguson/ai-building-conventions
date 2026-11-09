@@ -2,6 +2,7 @@
 
 | ID | Title | Type | QA | Closed | Item |
 |------|-------|------|----|--------|------|
+| 0016 | Fix scan-staged-for-secrets.sh failing open when cwd exists but isn't a git repo | bug | unit | 2026-11-09 | [items/0016-fix-secret-scan-fail-open-on-a-non-repo-cwd.md](items/0016-fix-secret-scan-fail-open-on-a-non-repo-cwd.md) |
 | 0004 | Enforce the mechanically checkable rules with hooks instead of prose | feature | unit | 2026-09-26 | [items/0004-enforce-the-mechanical-rules-with-hooks.md](items/0004-enforce-the-mechanical-rules-with-hooks.md) |
 | 0008 | Make the Review Checklist runnable without a human memorising it | feature | verify | 2026-09-26 | [items/0008-make-the-review-checklist-runnable.md](items/0008-make-the-review-checklist-runnable.md) |
 | 0003 | Guard CONVENTIONS_CORE.md against drift from the files it restates | debt | unit | 2026-09-26 | [items/0003-guard-conventions-core-against-drift.md](items/0003-guard-conventions-core-against-drift.md) |

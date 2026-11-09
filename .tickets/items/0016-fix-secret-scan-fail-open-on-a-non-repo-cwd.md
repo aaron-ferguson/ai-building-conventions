@@ -2,8 +2,8 @@
 id: "0016"
 title: Fix scan-staged-for-secrets.sh failing open when cwd exists but isn't a git repo
 type: bug
-next: verify
-status: in-progress
+next:
+status: done
 qa_level: unit
 size: s
 created: 2026-09-26
@@ -14,9 +14,10 @@ relates: ["0004"]
 expects:
   - hooks/scan-staged-for-secrets.sh
   - hooks/scan-staged-for-secrets.test.sh
-claimed_by: "6926"
-claimed_at: 2026-11-09T00:29:07Z
+claimed_by:
+claimed_at:
 touches:
+closed: 2026-11-09
 ---
 
 ## Problem
@@ -61,13 +62,13 @@ Cannot Run Blocks"), an unscannable cwd should refuse exactly like a missing dep
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given a real temp directory that exists but has no `.git`, when fed as `cwd` alongside
+- [x] AC1 — Given a real temp directory that exists but has no `.git`, when fed as `cwd` alongside
       a `git commit` command, then the hook exits 2 (refuse) and names the path.
-- [ ] AC2 — Given a real git repository with nothing staged, when the hook runs, then it still
+- [x] AC2 — Given a real git repository with nothing staged, when the hook runs, then it still
       exits 0 (allow) — FR1's distinction must not turn "nothing staged" into a false refusal.
-- [ ] AC3 — Given a real git repository with a staged secret-shaped match, when the hook runs,
+- [x] AC3 — Given a real git repository with a staged secret-shaped match, when the hook runs,
       then it still exits 2 and names the file and line (0004's AC5, unchanged).
-- [ ] AC4 — Given the hook's `.test.sh`, when the `unit` command runs, then all existing cases
+- [x] AC4 — Given the hook's `.test.sh`, when the `unit` command runs, then all existing cases
       still pass and a new case covers AC1.
 
 ## QA plan
@@ -111,3 +112,68 @@ Cannot Run Blocks"), an unscannable cwd should refuse exactly like a missing dep
     all to `agent-session-conventions.md`/`ai-use-conventions.md` and all from **uncommitted**
     edits to `.tickets/items/0010-*` (`git status`: ` M`; 5 matching lines in the working-tree
     diff, 0 in `HEAD`'s copy). That ticket is in-progress under `[8a9c]`. Not this ticket's red.
+- 2026-11-08 — Verified (`verify`, token `6926`). PASS; see QA evidence.
+
+## QA evidence
+
+Verified 2026-11-08, token `6926`, at `24f6ff3` (claim commit; hook unchanged since `eed3a25`).
+
+Conventions: `.` (repo root; `config.yml` `conventions.path: .`)
+
+Command (verbatim, `config.yml` `commands.unit`):
+`bash -c 'for t in scripts/*.test.sh hooks/*.test.sh; do "$t" || exit 1; done'` → exit 0;
+runner tallies as printed: `6 passed, 0 failed` · `11 passed, 0 failed` · `4 passed, 0 failed` ·
+`5 passed, 0 failed` · `19 passed, 0 failed` · `11 passed, 0 failed`. No lint/typecheck is
+configured for this repo.
+
+`ac_digest absent — unverifiable` (`./next --ac-digest 0016 --check`: no stamp).
+
+Copy executed: the repo copy of `hooks/scan-staged-for-secrets.sh` (a hook, not a plugin skill).
+
+Dirty set at Step 2: empty. Dirty set at verdict: empty. Intersection with the evidence set:
+empty, so this is not advisory.
+
+Evidence set: `hooks/scan-staged-for-secrets.sh`, `hooks/scan-staged-for-secrets.test.sh`,
+`.tickets/config.yml`.
+
+**Clause table**
+
+| AC | Clause | Kind | Guard | Mutation → result |
+|---|---|---|---|---|
+| AC1 | a real temp directory that exists but has no `.git` | Given | `test_cwd_not_a_repo_blocks` (`mktemp -d`, `GIT_CEILING_DIRECTORIES`) | — |
+| AC1 | fed as `cwd` alongside a `git commit` command | predicate | same | — |
+| AC1 | exits 2 (refuse) | outcome | same | M1 (rev-parse guard → `if false`) → red: `expected exit 2, got 0` |
+| AC1 | names the path | outcome | same, `assert_result … "$dir"` | M2 (drop `'%s'`/`$repo_dir` from the message) → red: `expected output to contain '<tmpdir>'` |
+| AC2 | a real git repository with nothing staged | Given | `test_repo_with_nothing_staged_permitted` | — |
+| AC2 | still exits 0 (allow) | outcome | same | M3 (empty diff → `exit "$REFUSE"`) → red: `expected exit 0, got 2` |
+| AC3 | a real git repository with a staged secret-shaped match | Given | `test_aws_key_refused` | — |
+| AC3 | still exits 2 | outcome | same (+ generic, PEM cases) | M6 (findings branch → `exit "$ALLOW"`) → 3 red: `expected exit 2, got 0` |
+| AC3 | names the file and line | outcome | same, greps `config.yml:2` | M5 (`${current_file}:${new_line}` → `${current_file}`) → red: `expected output to name config.yml:2` |
+| AC4 | all existing cases still pass | outcome | `commands.unit` | control run green, all six runners pass |
+| AC4 | a new case covers AC1 | outcome | `test_cwd_not_a_repo_blocks` is in the run list | M1 reds it (above) |
+
+Every mutation was applied by exact-string replacement (asserted to match), the diff was checked
+non-empty, and the file was restored with `git checkout -- hooks/scan-staged-for-secrets.sh`.
+Control run after all mutations: `11 passed, 0 failed`, `git status --porcelain` empty.
+
+**AC1 driven live** against the shipped script: a real `mktemp -d`, a `git commit` envelope,
+`GIT_CEILING_DIRECTORIES` at its parent → exit 2, stderr
+`Refused: … cwd '<tmpdir>' is not a git working tree.` + `… (security-conventions.md).`
+
+| Row | Check | Result |
+|---|---|---|
+| AC1 | M1, M2 + live drive | PASS |
+| AC2 | M3 | PASS |
+| AC3 | M5, M6 | PASS |
+| AC4 | unit command, control run | PASS |
+| NFR Security: 0004 AC5/AC6/AC10 unchanged | AC5 = M5/M6 above. AC6 (missing dep): M8 (jq check → `true ||`) → red `expected exit 2, got 0`. AC10 (nonexistent cwd): M7 (the `! -d` block → `if false`) stays **green** — the new work-tree check refuses that cwd too (exit 2), so the refusal holds and only the message changes. That is a message assertion `test_cwd_missing_blocks` could add (it asserts no substring), not a gap. | PASS |
+
+Always-on pass (`CONVENTIONS_CORE.md`): bug fix starts from a failing test (`d38a3d2` red before
+`eed3a25`); fails loudly with a descriptive message; "a security control that cannot run blocks"
+is the fix's whole purpose. Nothing newly reachable: the change only adds a refusal path.
+
+Repo checks: `check-commit-identity`, `check-machine-specifics`, `check-core-drift` exit 0.
+`check-convention-links` exits 1, 11 unresolved, all naming files ticket 0010 has not built yet,
+from prose in `.tickets/` (0010, 0011, `FINDINGS.md`, and two in this item's own build note).
+None touches the hook, and it is already parked (`FINDINGS.md`, 2026-11-08, *check-convention-links
+scans `.tickets/items/`*).
