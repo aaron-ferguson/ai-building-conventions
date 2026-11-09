@@ -3,7 +3,7 @@ id: "0011"
 title: Add a legal and acceptable-use convention for AI-assisted work
 type: feature
 next: design
-status: in-progress
+status: waiting
 qa_level: verify
 size: m
 created: 2026-08-26
@@ -15,8 +15,8 @@ expects:
   - CONVENTIONS_CORE.md
   - git-conventions.md
   - README.md
-claimed_by: "0d84"
-claimed_at: 2026-11-09T00:26:09Z
+claimed_by:
+claimed_at:
 touches:
 ---
 
