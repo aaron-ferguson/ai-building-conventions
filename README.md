@@ -25,11 +25,20 @@ Works the same whether the project already has a `CLAUDE.md` or none — you're 
 
 ### 1. Add the Conventions import
 
-If the project has no `CLAUDE.md`, create one. Add this near the top — it is the **only** convention file you import; everything else loads on demand via the core's index:
+Clone this repo as a **sibling of the projects that use it** — `git clone <this repo's URL>` into the directory that holds them:
+
+```text
+workspace/
+├── ai-building-conventions/
+└── my-project/
+    └── CLAUDE.md
+```
+
+If the project has no `CLAUDE.md`, create one. Add this near the top — it is the **only** convention file you import; everything else loads on demand via the core's index. The path is **relative to the importing `CLAUDE.md`**, so it works for any username, home directory or OS; add one more `../` per level the `CLAUDE.md` sits below the workspace (`@../../ai-building-conventions/…` for `workspace/group/my-project/CLAUDE.md`). Never write an absolute path here — it works on one machine only.
 
 ```markdown
 ## Conventions
-@[path-to]/ai-building-conventions/CONVENTIONS_CORE.md
+@../ai-building-conventions/CONVENTIONS_CORE.md
 
 The core file indexes every other conventions file and when to load it.
 Read those on demand — do not import them here.
@@ -69,14 +78,15 @@ Check the project's `CLAUDE.md` imports (`@` lines) that point into this convent
 
 ## Keeping projects up to date
 
-This is the payoff of linking instead of inlining: **most convention changes need no project update at all.** Edit a rule here and every linked project picks it up on its next session — there's nothing to sync.
+This is the payoff of linking instead of inlining: **most convention changes need no project update at all.** Edit a rule here and every linked project picks it up on its next session — there's nothing to sync. On another machine, **updating is `git pull` in the conventions checkout**; the next session in any wired project loads the new core.
 
 You only touch a project's `CLAUDE.md` when something *about that project* changes:
 
 - Its collaboration mode, company, or release stage changes → update the Profile block. (First public release is the common one: flip `release` and stand up staging.)
 - Its environments change → update the Environments block (`environment-conventions.md`).
 - A new project-specific override or critical invariant appears → update those sections.
-- The path to this conventions directory moves → update the one `@import`.
+- The conventions checkout moves → the relative import **breaks silently**: the session starts with no error and runs **without the conventions loaded**. Move the checkout back beside its projects, or rewrite the one `@` line to reach it, then run the links check below.
+- The project is wired by an **absolute path** (`@/Users/…/ai-building-conventions/CONVENTIONS_CORE.md`, the older form) → replace that one `@` line with the relative form from step 1, then run `scripts/check-convention-links.sh` from this repo (pass the project's parent directory if it is not this repo's parent).
 
 If you ever find a convention's substance copied into a project's `CLAUDE.md`, that's drift — replace the copy with a link so it can't fall out of date.
 
