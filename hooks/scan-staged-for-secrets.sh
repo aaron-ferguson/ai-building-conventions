@@ -64,6 +64,14 @@ if [ ! -d "$repo_dir" ]; then
   exit "$REFUSE"
 fi
 
+# An empty `git diff --cached` means "nothing staged" only inside a work tree; outside one
+# the diff fails and its output is just as empty, so the two must be told apart first (0016).
+if [ "$(git -C "$repo_dir" rev-parse --is-inside-work-tree 2>/dev/null)" != "true" ]; then
+  printf "Refused: scan-staged-for-secrets.sh cannot scan the staged diff — cwd '%s' is not a git working tree.\n" "$repo_dir" >&2
+  printf 'A security control that cannot run blocks rather than allowing an unscanned commit (security-conventions.md).\n' >&2
+  exit "$REFUSE"
+fi
+
 diff_output="$(git -C "$repo_dir" diff --cached --unified=0 2>/dev/null || true)"
 [ -n "$diff_output" ] || exit "$ALLOW"
 
