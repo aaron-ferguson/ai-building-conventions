@@ -5,7 +5,7 @@ type: bug
 next: design
 status: in-progress
 qa_level: verify
-size: m
+size: s
 created: 2026-08-26
 source: external:email-2026-08-14-bozidar
 parent:
@@ -15,11 +15,10 @@ expects:
   - CONVENTIONS_CORE.md
   - README.md
   - coding-conventions.md
-  - collaboration-modes.md
-  - companies/_template.md
 claimed_by: "9a01"
 claimed_at: 2026-11-09T00:25:04Z
 touches:
+ac_digest: AC1=b30e0bf7 AC2=b7e09f36 AC3=3908c1a9 AC4=df35978b AC5=46338524 AC6=31e31fcf AC7=65e80fe8 AC8=5e647bb8 AC9=88781c4c
 ---
 
 ## Problem
@@ -48,75 +47,67 @@ reasonable project-level override of a style rule. And a document where everythi
 non-negotiable trains the reader that nothing is — which spends the credibility that makes the
 genuine principles hold.
 
-## Open design question  *(only while `next: design`)*
-
-- **Question:** which way does the default point, and what carries the label?
-  Three candidates, and the choice determines the ticket:
-  1. **Invert it** — unlabeled means preference; principles are explicitly marked. Smallest set to
-     label, and the set is stable (correctness and safety rules change rarely). Risk: a genuine
-     principle that nobody remembered to mark becomes overridable, which is the failure direction
-     that costs the most.
-  2. **Require a label on every rule** — no default at all, and a script fails on an unlabeled
-     rule. Removes the failure mode in both directions and is the only option that stays true as
-     rules are added, but it is the largest edit and adds a marker to every bullet in the suite.
-  3. **Keep the default and narrow its scope** — principle-by-default applies only within the files
-     that carry correctness and safety rules; the craft and style files default to preference.
-     Cheapest, but it moves the ambiguity to "which kind of file is this?" rather than removing it.
-- **Why it blocks specification:** the acceptance criteria differ completely — option 1 is an edit
-  to one paragraph plus marking perhaps a dozen rules, option 2 is a suite-wide edit plus a
-  checker with its own tests, option 3 is a paragraph and a per-file front-matter line. No FR list
-  survives the choice.
-- **A constraint the decision must respect:** `CONVENTIONS_CORE.md` states its own calibration —
-  *"the default written down is the thorough, more-protective one"* and *"scaling down never
-  touches a principle."* Whichever option wins has to be reconcilable with that, or that paragraph
-  changes too and the change is stated rather than left to contradict itself.
-- **Settle it with:** `/design`.
-
 ## Functional requirements
 
-Re-derived once the decision lands. These hold under every option:
+Decided 2026-11-08 (`/design`): **keep principle-by-default; label the preferences at the rule.**
+See *Notes & decisions*.
 
-- FR1 — `CONVENTIONS_CORE.md`'s *Profiles & How Overrides Work* section states the chosen default
-  unambiguously, in a form that tells a reader what an **unlabeled** rule is without consulting
-  another file.
-- FR2 — Every rule whose standing changes under the new default is labelled, so the change is
-  applied rather than only announced.
-- FR3 — `README.md`'s guidance on adding a rule to these files states how a new rule gets its
-  label, since the default is only stable if the next rule written follows it.
-- FR4 — The reasoning is recorded where a future reader will hit the question, not only in this
-  ticket.
+- FR1 — `CONVENTIONS_CORE.md`, *Profiles & How Overrides Work*, states in one sentence that an
+  **unmarked rule is a principle** and that a preference is marked wherever it is stated — the
+  core's own restatements included.
+- FR2 — `coding-conventions.md` Tier 1 replaces *"These rules have no exceptions"* with a line
+  that separates *when* a rule applies (the tier) from *who may override it* (its standing):
+  Tier 1 rules always apply; those marked **preference** may be overridden only in a project's
+  `CLAUDE.md` or a company profile, never ad hoc.
+- FR3 — Exactly this set is marked **preference** in the body of its section in
+  `coding-conventions.md` (never in the heading — the headings are anchors the core and other
+  repos cite, and `scripts/check-core-drift.sh` resolves them):
+  1. *Naming* — the verb form for functions, and the abbreviation allowance. *"Name things
+     exactly what they are"* and *"Files are named for what they do"* stay principles.
+  2. *File & Directory Naming* — the whole case scheme.
+  3. *Explicit Over Implicit* — *"No clever one-liners"* only; magic values and obvious side
+     effects stay principles.
+  4. *Shallow Nesting* — the section, with 2 levels as the default.
+- FR4 — The `CONVENTIONS_CORE.md` *Code* bullets that restate an FR3 rule mark that part as a
+  preference, so the always-loaded copy is not read as a principle by omission.
+- FR5 — `README.md`, *Working on the conventions themselves*, replaces its "when adding a rule"
+  bullet: classify by the core's test (correctness or safety → principle; consistency, where
+  reasonable choices differ → preference); mark a preference in the rule's body and in any core
+  restatement, never in a heading; **when unsure, leave it a principle**, because a wrong principle
+  costs an argument and a wrong preference costs a safeguard nobody notices is gone. That clause
+  is where the reasoning is recorded for the next person who hits it.
+- FR6 — `CONVENTIONS_CORE.md` stays at or under its byte count before this change (18,435 bytes,
+  measured 2026-11-08), per `README.md`'s rule for editing the core.
 
 ## Non-functional requirements
 
 | Dimension | Requirement for this item | Convention |
 |---|---|---|
 | Documentation | The decision and its reasoning land in the same change as the edit, per the repo's own "document what you learned in the same change" rule | `documentation-conventions.md` |
-| Performance | Labels are added to an always-loaded file; whatever marker is chosen must be short, because `CONVENTIONS_CORE.md` is loaded into every session in every project | `CONVENTIONS_CORE.md`, "Every rule pays rent in context" |
+| Performance | The core's marker is short and the file does not grow (FR6), because `CONVENTIONS_CORE.md` is loaded into every session in every project | `CONVENTIONS_CORE.md`, "Every rule pays rent in context" |
 
 ## Acceptance criteria
 
-Re-derive with the design answer; un-tick anything the re-specification touches.
-
-- [ ] AC1 — Given `CONVENTIONS_CORE.md`, when the overrides section is read, then it states what an
-      unlabeled rule is, in one sentence, with no forward reference.
-- [ ] AC2 — Given the chosen option, when the rules whose standing it changes are inspected, then
-      each carries the label the new default requires.
-- [ ] AC3 — Given `README.md`, when its guidance on adding a rule is read, then it says how the new
-      rule is labelled.
-- [ ] AC4 — Given `CONVENTIONS_CORE.md`'s calibration paragraph, when it is read alongside the new
-      default, then the two do not contradict each other.
-- [ ] AC5 — Given the security, testing, privacy and accessibility rules in
-      `CONVENTIONS_CORE.md`, when each is read under the new default, then each is still
-      non-overridable. The change must not weaken a genuine principle as a side effect.
+- [ ] AC1 — Given `CONVENTIONS_CORE.md`, when the overrides section is read, then one sentence says an unmarked rule is a principle and a preference is marked wherever it is stated, with no forward reference.
+- [ ] AC2 — Given `coding-conventions.md`, when the *Naming*, *File & Directory Naming*, *Explicit Over Implicit* and *Shallow Nesting* sections are read, then exactly the FR3 parts carry the word **preference** in their body, and no other Tier 1 section's body does — the FR2 opening line and the existing *Immutability Preference* heading, which names a tendency rather than a standing, excepted.
+- [ ] AC3 — Given the FR3 headings, when `scripts/check-core-drift.sh` and `scripts/check-convention-links.sh` run, then both pass and no heading text changed.
+- [ ] AC4 — Given `coding-conventions.md` Tier 1's opening, when it is read, then it no longer says the rules have no exceptions and it says marked preferences are overridden only in a project's `CLAUDE.md` or a company profile.
+- [ ] AC5 — Given the `CONVENTIONS_CORE.md` *Code* bullets for naming, one-liners and nesting, when read, then each FR3 rule they restate is marked as a preference and the parts FR3 keeps as principles are not.
+- [ ] AC6 — Given `README.md`'s rule-adding bullet, when it is read, then it gives the classification test, says where the mark goes and never in a heading, and says an unsure rule stays a principle, with the reason.
+- [ ] AC7 — Given `CONVENTIONS_CORE.md`'s calibration paragraph, when it is read alongside the new default, then the two do not contradict each other.
+- [ ] AC8 — Given the security, testing, privacy and accessibility rules in `CONVENTIONS_CORE.md`, when each is read under the new default, then each is still non-overridable.
+- [ ] AC9 — Given `CONVENTIONS_CORE.md` after the change, when its size is measured with `wc -c`, then it is at most 18,435 bytes.
 
 ## QA plan
 
 - **Level:** verify — prose only, no runner applies.
-- **Why this level:** there is nothing to execute; the assertions are greps and a read.
-- **Specific checks:** grep `CONVENTIONS_CORE.md` for the chosen label marker and count the
-  labelled rules against the list the design step produced; read AC4 and AC5 by hand, since "do
-  these two paragraphs contradict each other" is not greppable and the ticket should not pretend
-  otherwise. Run `scripts/check-convention-links.sh` afterwards — FR2 touches many files.
+- **Why this level:** there is nothing to execute; the assertions are greps, a byte count and a read.
+- **Specific checks:** `grep -n -i preference coding-conventions.md` and read each hit against the
+  FR3 list (AC2); `git diff` the headings of `coding-conventions.md` to confirm none changed (AC3);
+  `wc -c CONVENTIONS_CORE.md` (AC9); run `scripts/check-convention-links.sh`,
+  `scripts/check-core-drift.sh`, `scripts/check-commit-identity.sh`,
+  `scripts/check-machine-specifics.sh`. Read AC7 and AC8 by hand — "do these paragraphs contradict"
+  is not greppable.
 
 ## Out of scope
 
@@ -131,3 +122,46 @@ Re-derive with the design answer; un-tick anything the re-specification touches.
   than counting rules: an over-strict default costs an argument, and a too-loose default costs a
   principle nobody notices was dropped. That asymmetry is the reason option 2 exists despite being
   the most work.
+
+- **Decided 2026-11-08 (`/design`): keep principle-by-default; label preferences at the rule.**
+  None of the ticket's three options, though nearest option 3, with the scope moved from the
+  file to the rule. What settled it was a grep over the suite (2026-11-08), not reasoning: nearly
+  every file *already* states its split, usually in a closing line — `git-conventions.md:58`,
+  `incident-conventions.md:245`, `infrastructure-conventions.md:21,77`,
+  `migration-conventions.md:99`, `progressive-delivery-conventions.md:179`,
+  `product-definition-conventions.md:76`, `design-conventions.md:89`, `ui-conventions.md:12,34`,
+  `api-conventions.md:19`, `environment-conventions.md:147`. The unlabeled style rules the
+  reviewer named all live in **one place**, `coding-conventions.md` Tier 1, whose opening line
+  *"These rules have no exceptions"* states the over-strict default outright. The default was not
+  wrong; one file never applied the split.
+- **Rejected — option 1, invert the default.** Every unmarked rule in `security-conventions.md`,
+  `data-privacy-conventions.md` and the rest would become overridable on the day of the edit,
+  which is exactly AC8's failure, in the costly direction the asymmetry note above names. It would
+  also contradict *"Scaling down never touches a principle"*, which assumes principles are the
+  safe default.
+- **Rejected — option 2, a label on every rule plus a checker.** The checker would need to know
+  what counts as *a rule* in prose bullets, which nothing mechanical can say — it would grep
+  words, which the core rules out as enforcement. And a marker on every core bullet breaks the
+  core's byte budget (FR6) to buy labels on ~90% of rules that are already correct by default.
+- **Rejected — option 3 as written, default by kind of file.** `coding-conventions.md` holds
+  fail-loudly, types and YAGNI — named principles in the core — beside nesting depth and naming
+  form. No per-file default is right for it.
+- **Accepted cost:** the default still fails silently in one direction — a style rule added
+  without a mark is non-negotiable until someone objects. That is the cheap direction (an
+  argument), and FR5 puts the classification test at the place a rule gets written.
+- **Where this departs from the reviewer:** *"Files are named for what they do"* stays a
+  principle — it is *"name things exactly what they are"* applied to files; only the case scheme
+  is a preference. Every Tier 1 rule FR3 does not list (CQS, immutability, comments-explain-why,
+  single responsibility) keeps its current standing; an argument about one of them is its own
+  ticket, per *Out of scope*.
+- **Accounting against the pre-design criteria:** AC1 confirmed and sharpened (core restatements
+  included); AC2 changed into FR3's named list (old AC2 had no list to count against); AC3 changed
+  into AC6 with the classification test and the heading rule added; AC4 → AC7 and AC5 → AC8,
+  unchanged. Added: AC3 (heading anchors), AC4 (Tier 1 opening), AC5 (core marks), AC9 (bytes).
+- **Facts re-verified 2026-11-08:** the quote in *Problem* has drifted — the core now reads
+  *"A file says explicitly when a rule is a preference; assume principle otherwise"*
+  (`CONVENTIONS_CORE.md:100`), same meaning. The calibration line is now *"Each file writes the
+  thorough, protective default"* (`:102`). `CONVENTIONS_CORE.md` was 18,435 bytes.
+  `scripts/check-core-drift.sh` has no size check — FR6 rests on `README.md`'s prose rule only.
+  `companies/_template.md:34-37` and `collaboration-modes.md` need no change: both already state
+  precedence for preferences and that principles cannot be overridden.
