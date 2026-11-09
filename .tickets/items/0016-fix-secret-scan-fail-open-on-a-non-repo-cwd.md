@@ -3,7 +3,7 @@ id: "0016"
 title: Fix scan-staged-for-secrets.sh failing open when cwd exists but isn't a git repo
 type: bug
 next: verify
-status: ready
+status: in-progress
 qa_level: unit
 size: s
 created: 2026-09-26
@@ -14,8 +14,8 @@ relates: ["0004"]
 expects:
   - hooks/scan-staged-for-secrets.sh
   - hooks/scan-staged-for-secrets.test.sh
-claimed_by:
-claimed_at:
+claimed_by: "6926"
+claimed_at: 2026-11-09T00:29:07Z
 touches:
 ---
 
