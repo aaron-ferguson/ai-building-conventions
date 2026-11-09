@@ -150,3 +150,8 @@ checkout) is the fix; until then this count will not go down.**
   directly by the repo owner as a lesson that must not be lost). _(retro 2026-09-25: parked
   directly by `retro` at the dispatching supervisor's request — `tools.path` unresolved, not
   forwarded.)_
+- 2026-11-08 — **`README.md` caps `CONVENTIONS_CORE.md` at its current byte count, but nothing
+  checks it** — `scripts/check-core-drift.sh` has no size check (grep, 2026-11-08), so the cap is
+  a mechanically checkable rule held only as prose, which the core's own "prefer enforcement"
+  rule says to replace with a check. Surfaced designing 0005, which writes the cap into an AC
+  (AC9) because no script would catch a breach. Home: a size guard in `check-core-drift.sh`.
