@@ -3,7 +3,7 @@ id: "0010"
 title: Add conventions for working with Claude itself
 type: feature
 next: design
-status: ready
+status: in-progress
 qa_level: verify
 size: l
 created: 2026-08-26
@@ -15,8 +15,8 @@ expects:
   - CONVENTIONS_CORE.md
   - README.md
   - claude-code-model-config.md
-claimed_by:
-claimed_at:
+claimed_by: "8a9c"
+claimed_at: 2026-11-09T00:25:52Z
 touches:
 ---
 
