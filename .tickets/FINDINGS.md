@@ -167,3 +167,9 @@ checkout) is the fix; until then this count will not go down.**
   so the decision went ahead with the references unread and AC6 was left for whoever has network
   access. Home: `queue` should flag network-dependent design steps, or `sprint` should escalate
   them before dispatching.
+- 2026-11-08 — *(about `ai-building-tools`, parked locally)* **A queued design question can rest
+  on a misreading of the paragraph it quotes.** 0012's Problem said the core's calibration section
+  is TDD's escape hatch ("scaling down … written into the project's CLAUDE.md"); the next line,
+  *"Scaling down never touches a principle"*, forbids it for TDD, and options 1 and 2 were framed
+  on the misread. Found only by re-reading the source per design Step 2.4. Home: `queue` should
+  re-read the lines a question quotes in context before it frames options on them.
