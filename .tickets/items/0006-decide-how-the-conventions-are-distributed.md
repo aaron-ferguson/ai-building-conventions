@@ -20,9 +20,6 @@ claimed_by: "c2a5"
 claimed_at: 2026-11-09T00:36:44Z
 touches:
   - README.md
-  - CLAUDE.md
-  - CONVENTIONS_CORE.md
-  - companies/_template.md
 ac_digest: AC1=2beab76c AC2=b66457da AC3=ed9e40df AC4=5ab1e8ea AC5=d48e2acc AC6=0ae613ad
 ---
 
@@ -174,3 +171,42 @@ layout, committed to as the mechanism** — no plugin is built from this repo.
     example, no placeholder) and AC4 (update and move paths); AC5 added for the migration.
     `qa_level: verify` re-read and kept — nothing here is runnable by a suite. `size` lowered
     from `l` to `m`: no plugin to build, only a README section and a walkthrough.
+- **Built 2026-11-08 (`develop`, token c2a5; commits `28563e5`, `d00aba3`, `3cdc200`).** Only
+  `README.md` changed — *Wiring* step 1 (sibling layout, relative import, extra `../` per level,
+  no `[path-to]`, the approval step) and *Keeping projects up to date* (update by `git pull`;
+  move; migration from an absolute import). `CLAUDE.md`, `CONVENTIONS_CORE.md` and
+  `companies/_template.md` were read and not edited; `touches:` narrowed to `README.md`.
+- **AC6 checked, run:** `CLAUDE.md`'s Profile (`release: n/a — nothing is deployed`) and
+  Environments ("Deployable environments: none", "Deploy trigger on main: none") already match a
+  repo that ships nothing installable. `git diff` of `CLAUDE.md` across this build is empty.
+- **Disproved, run: "the links check is the detector" for a moved checkout** (design note above,
+  *Trade-off accepted*). `scripts/check-convention-links.sh` pass 2 greps
+  `ai-building-conventions/<file>.md` and checks only that `<file>` exists in the conventions
+  repo; it never resolves the import relative to the importing file. An `@/Users/someone-else/…`
+  import in a temp project produced no unresolved reference. So the README's move and migration
+  steps add a `test -f ../ai-building-conventions/CONVENTIONS_CORE.md` run beside the
+  `CLAUDE.md`, and say the links check does not catch a move. AC5's links half is therefore
+  satisfied trivially by any import naming the right filename; the `test -f` is what proves it.
+  Also: the script's first positional argument is `conventions_dir`, not a workspace — the README
+  migration step gives `scripts/check-convention-links.sh . <workspace>`.
+- **Found, run: an import from outside the project loads only after a per-project approval, and
+  is silently skipped otherwise — relative and absolute alike.** Walkthrough (2026-11-08, Claude
+  Code 2.1.319) in a temp workspace under `/tmp`: a clone of this repo at `d00aba3` beside a fresh
+  `my-project/` whose `CLAUDE.md` followed README step 1 literally. `test -f` → `ok`; a `claude -p`
+  session asked, with no tools, whether `## The Lifecycle` is in its instructions → **`NONE`**.
+  Controls: an absolute import to the same clone → `NONE`; an in-project `@local.md` sentinel in the
+  same `CLAUDE.md` → loaded. Across the real workspace the per-project key
+  `hasClaudeMdExternalIncludesApproved` in `~/.claude.json` separates them:
+  `ai-building-tools` (`true`) → `YES`; `TrueNorth` (`false`, warning shown — i.e. declined), which
+  imports the core → `NONE`. README step 1 now tells the reader to approve the import in the first
+  interactive session and how to confirm it loaded. `~/.claude.json` was read, never written.
+- **AC1 — not dischargeable by this session; the author's.** No second machine or user account was
+  available, and the approval needs an interactive session, which `claude -p` cannot show. What was
+  run is the same-user approximation above, which reached the approval gate and stopped there. The
+  literal AC1 walk — different username, clone beside a test project, follow `README.md`, approve,
+  confirm `## The Lifecycle` loads, write the result here — needs Aaron (or a collaborator) at a
+  second account. Expect verify to park this at `waiting`.
+- **Links count moved 11 → 13, mine:** the two new unresolved references are in item 0005's notes,
+  written by this same session under 0005's claim, naming `agent-session-conventions.md` and
+  `ai-use-conventions.md` — the same not-yet-written-file class as the other 11, all in `.tickets/`.
+  None is from `README.md` or `CLAUDE.md` (AC2).
