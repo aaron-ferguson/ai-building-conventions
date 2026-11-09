@@ -6,16 +6,16 @@ This file defines coding expectations for this project. Its Tier-1 essentials ar
 
 ## Tier 1 — Always Apply
 
-These rules have no exceptions. Apply them to every line written.
+These rules apply to every line written — the tier says *when* a rule applies, not *who may override it*. A rule marked **preference** may be overridden only in a project's `CLAUDE.md` or a company profile, never ad hoc; every unmarked rule is a principle.
 
 ### Naming
 - Name things exactly what they are. `createJiraBugFromDiscrepancy()` not `processItem()`.
-- Functions are verbs: `fetchPage`, `buildAdfBlock`, `compareScreenshots`.
 - Files are named for what they do: `login.js`, `compare.js`, `report.js`.
-- No abbreviations unless universally understood (`url`, `id`, `api`).
+- **Preference:** functions are verbs: `fetchPage`, `buildAdfBlock`, `compareScreenshots`.
+- **Preference:** no abbreviations unless universally understood (`url`, `id`, `api`).
 
 ### File & Directory Naming
-Case carries a signal — don't spend it on everything.
+Case carries a signal — don't spend it on everything. **Preference:** the whole case scheme below; naming a file for what it does is the *Naming* principle above.
 
 - **Code, source, and documentation files, and all directories:** `lowercase-kebab-case` (`data-privacy-conventions.md`, `user-service/`), or the language's established idiom where one exists (`snake_case.py`, `PascalCase.tsx` components). Named for what they do.
 - **Reserve `ALL_CAPS` for canonical entry-point files that must stand out** — `README.md`, `LICENSE`, `CONTRIBUTING.md`, and a repo's always-loaded index (in this repo, `CONVENTIONS_CORE.md`). Caps only signals "start here" if it's rare; if every file shouts, none stands out.
@@ -43,7 +43,7 @@ const user = process.env.APP_USERNAME || '';
 
 ### Explicit Over Implicit
 - No magic numbers or magic strings — define them as named constants.
-- No clever one-liners that require a second read to understand.
+- **Preference:** no clever one-liners that require a second read to understand.
 - Side effects must be obvious from the function name or clearly documented at the call site.
 
 ### Use Types
@@ -66,6 +66,8 @@ Duplicated *knowledge* — a rule, value, type, or calculation — is a defect t
 - Shared domain primitives live in the shared module, not inside one feature another feature also needs. A lower layer never imports from a higher one; if a shared thing lives in a feature, moving it is the fix, not importing upward.
 
 ### Shallow Nesting
+**Preference** — the whole section; 2 levels is the default depth.
+
 - Max 2 levels of nesting inside a function. Extract early-return guards or named functions instead.
 - Prefer flat over nested data structures when the shape is under your control.
 

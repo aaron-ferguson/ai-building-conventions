@@ -14,17 +14,17 @@ Essential rules for every session. No exceptions. Read the files listed at the b
 - **Deploy ≠ release ≠ launch** — code in production, users exposed, world told. Three decisions; nobody outside the team learns about a launch from a customer (`launch-conventions.md` → "Launch Conventions").
 - Some decisions can't be retrofitted once real customer data exists: tenant isolation, identity shape, authorization as data, the audit trail, stable identifiers, and how time and money are stored. Deferring is fine; deferring silently is not (`product-readiness-conventions.md` → "Retrofit Cost Is the Test").
 - **Customer data must be able to get in and out.** A conversion from another product is a tested, idempotent product with provenance and reconciliation — never a one-off script — and nothing is ever silently dropped. Export is a feature, not a retention lever (`data-conversion-conventions.md` → "Conversion Is a Product, Not a Script").
-- **Record the product decisions worth revisiting, with the decider's reason.** If no reason was given, ask once. If there's still none, record the decision without one, and never invent it. Skip routine choices. Best effort, not enforced (`documentation-conventions.md` → "Business Decision Records").
+- **Record the product decisions worth revisiting, with the decider's reason.** If none was given, ask once; if still none, record it without one and never invent it. Skip routine choices. Best effort, not enforced (`documentation-conventions.md` → "Business Decision Records").
 - Nothing is removed without a replacement path, notice proportional to switching cost, and a recorded owner and date (`deprecation-conventions.md` → "Nothing Is Removed Without a Path or an Explicit Decision").
 
 ## Code
 
-- Name things exactly what they are. Functions are verbs. Files are named for what they do (`coding-conventions.md` → "Naming").
+- Name things exactly what they are; files for what they do. Preference: functions are verbs (`coding-conventions.md` → "Naming").
 - Each file does one thing. Each function does one thing (`coding-conventions.md` → "Single Responsibility").
 - Validate inputs at the top. Throw descriptive errors. Never swallow failures silently (`coding-conventions.md` → "Fail Loudly and Early").
-- No magic numbers or strings — use a constants file. No clever one-liners (`coding-conventions.md` → "Explicit Over Implicit").
+- No magic numbers or strings — use a constants file. Preference: no clever one-liners (`coding-conventions.md` → "Explicit Over Implicit").
 - Use types: TypeScript over JavaScript; Python with full type hints (`coding-conventions.md` → "Use Types").
-- Max 2 levels of nesting. Extract early-return guards or named functions instead (`coding-conventions.md` → "Shallow Nesting").
+- Preference: max 2 levels of nesting; use early-return guards or named functions (`coding-conventions.md` → "Shallow Nesting").
 - YAGNI: only build what the current task requires. No speculative code (`coding-conventions.md` → "YAGNI — Don't Build for Hypothetical Requirements").
 - Comments explain why, not what. If you need to explain what, rename instead (`coding-conventions.md` → "Comments Explain Why, Not What").
 - Functions either return a value or cause a side effect — not both (`coding-conventions.md` → "Command-Query Separation").
@@ -95,9 +95,9 @@ Every project's CLAUDE.md declares:
 Everything here is one of two kinds:
 
 - **Principles** — justified by correctness or safety (TDD, fail-loudly, validate at the boundary, no secrets in the repo, use types, YAGNI, accessibility). **Non-negotiable**; a company profile may only make them stricter.
-- **Preferences** — justified by consistency, where reasonable choices differ (branching strategy, commit format, formatter, package manager, API style). The general repo picks a **default**; it can be overridden.
+- **Preferences** — justified by consistency, where reasonable choices differ (branching strategy, commit format, formatter, package manager, API style). The general repo picks an overridable **default**.
 
-Precedence (most-specific wins): **project CLAUDE.md > company profile > general default**, beneath principles. A file says explicitly when a rule is a preference; assume principle otherwise.
+Precedence (most-specific wins): **project CLAUDE.md > company profile > general default**, beneath principles. An unmarked rule is a principle; a preference is marked wherever it is stated, here too.
 
 **Calibration.** Each file writes the thorough, protective default, then says what a smaller project may drop — easier to scale down than discover a missing half later.
 
