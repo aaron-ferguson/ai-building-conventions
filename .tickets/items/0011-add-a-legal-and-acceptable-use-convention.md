@@ -133,9 +133,68 @@ Re-derive with the design answer; un-tick anything the re-specification touches.
   repo.
 - Licence choice for this repo. Related, genuinely separate, and not what the reviewer raised.
 
+## Waiting on
+
+- **What:** Aaron's call on the legal-posture question. The ticket reserves it for him ("Aaron
+  making the call rather than an agent proposing one"), and `CONVENTIONS_CORE.md` → AI Workflow
+  bars delegating that kind of judgement, so a sprint session can't settle it. The recommendation
+  is below in *Notes & decisions* (2026-11-08). Answer with **accept**, or name the point you'd
+  change: R1 the reason, R2 principle vs preference, R3 no degree field, R4 the trailer form, R5
+  the file shape.
+- **Who:** Aaron (repo owner). Once he answers, `/design 0011` writes the FRs and ACs and hands
+  the item to develop.
+
 ## Notes & decisions
 
-- **The current posture is probably already correct** — the trailer is mandated, which is the
-  conservative side of the industry split the reviewer describes. What is missing is the reason,
-  the edge cases, and the acceptable-use half. That is why this is Tier 4 rather than higher:
+- **2026-11-08 design pass: recommendation, not yet a decision.** Facts re-verified today:
+  - `git-conventions.md:22-25` states the trailer as one literal string with no reason.
+  - In this repo's own history (211 commits), 175 carry a trailer, written in **8 different
+    spellings**. The rule's literal `Co-Authored-By: Claude <noreply@anthropic.com>` appears on
+    only 13 of them; most name a model version (`Claude Opus 5`, `Claude Sonnet 5`, …), because
+    that is what the harness emits. 36 commits carry no trailer at all, and nothing tells you
+    whether each of those was human-only work or a missed trailer. The inconsistency this ticket
+    warns about is already in the record.
+  - `companies/_template.md` §2 *AI provider constraints* covers data egress only. It has no slot
+    for which uses are sanctioned or for an attribution policy.
+  - **R1, the reason: provenance and honest attribution, not copyright posture.** Under provenance
+    the edge cases are mechanical: the trailer goes on **iff agent-generated content is in the
+    diff.** An agent writing the change end to end → trailer. An agent only reviewing a
+    human-written change → no trailer. An agent applying a reformat → trailer, because its output
+    is in the diff. A copyright-posture reason would make each of those a legal judgement call,
+    and that's exactly where the history goes inconsistent. Copyright is still mentioned, as the
+    open question that makes a consistent record valuable, and stated as unsettled (FR5). The cost
+    we accept: the rule takes no stance on whether the code is copyrightable.
+  - **R2: attribution is a principle, not a preference.** A company profile may make it stricter
+    but can't remove it. This is the one place where a company that wants to hide LLM use would
+    conflict with these conventions, and the recommendation is that the conventions win. Within
+    this repo, only Aaron can make that call.
+  - **R3: don't record the *degree* of assistance.** There's no shared vocabulary for it, a
+    self-reported degree can't be verified, and it invites the shading the reviewer describes. The
+    co-worker vs sole-author distinction is already carried by the human being the commit author
+    who reviewed the diff (`coding-conventions.md` → "Review AI Output Like a Junior Engineer's
+    PR"). Rejected alternative: a `Assisted-By-Degree:` or prose scale. It would win only if the
+    law came to turn on degree, and a vocabulary for it existed. The cost we accept: the history
+    doesn't record how much the agent did.
+  - **R4: specify the trailer's form, not one literal string.** "The assistant's own attribution
+    line: `Co-Authored-By: <assistant name> <its noreply address>`." This makes all 8 existing
+    spellings conformant and keeps the rule vendor-neutral. Past commits aren't retroactively wrong
+    (Deprecation NFR). The 36 commits without a trailer stay ambiguous, and the rule says history
+    is not rewritten to fix them.
+  - **R5, the shape:** a new `ai-use-conventions.md` holding attribution (moved from git, with
+    `git-conventions.md` keeping a one-line pointer) and acceptable use. Acceptable use contains
+    only what no other file owns:
+    - the human is the accountable author;
+    - point an agent only at code and data you are authorised to work on;
+    - never have an agent reproduce third-party material you couldn't paste in yourself.
+    It cites security, privacy and "What Not to Delegate" rather than restating them. In the
+    template, §2 gains *sanctioned uses* and *attribution policy (stricter only)*. A core bullet
+    goes under AI Workflow. Rejected alternative: a paragraph inside `git-conventions.md`. That
+    would win only if acceptable use were dropped, and FR3 requires it.
+  - **What would change it:** if Aaron wants the copyright posture as the stated reason, R1's edge
+    cases become judgement calls and the rule needs a "when in doubt, attribute" default. If he
+    decides attribution is a preference, R2 flips and the template gets a §6 entry instead.
+- **The current posture is probably already correct.** The trailer is mandated, which is the
+  conservative side of the industry split the reviewer describes. What's missing is the reason,
+  the edge cases, and the acceptable-use half. That's why this is Tier 4 rather than higher:
   nothing is bleeding, and the practice in place is the defensible one.
+
