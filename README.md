@@ -85,8 +85,8 @@ You only touch a project's `CLAUDE.md` when something *about that project* chang
 - Its collaboration mode, company, or release stage changes → update the Profile block. (First public release is the common one: flip `release` and stand up staging.)
 - Its environments change → update the Environments block (`environment-conventions.md`).
 - A new project-specific override or critical invariant appears → update those sections.
-- The conventions checkout moves → the relative import **breaks silently**: the session starts with no error and runs **without the conventions loaded**. Move the checkout back beside its projects, or rewrite the one `@` line to reach it, then run the links check below.
-- The project is wired by an **absolute path** (`@/Users/…/ai-building-conventions/CONVENTIONS_CORE.md`, the older form) → replace that one `@` line with the relative form from step 1, then run `scripts/check-convention-links.sh` from this repo (pass the project's parent directory if it is not this repo's parent).
+- The conventions checkout moves → the relative import **breaks silently**: the session starts with no error and runs **without the conventions loaded**. Move the checkout back beside its projects, or rewrite the one `@` line to reach it, then confirm it resolves from the project: `test -f ../ai-building-conventions/CONVENTIONS_CORE.md && echo ok`, run in the directory holding `CLAUDE.md`, with the same `../` as the import. The links check below does not catch this — it confirms the file named after `ai-building-conventions/` exists, not that the path reaches it.
+- The project is wired by an **absolute path** (`@/Users/…/ai-building-conventions/CONVENTIONS_CORE.md`, the older form) → replace that one `@` line with the relative form from step 1, confirm it resolves with the `test -f` above, then run `scripts/check-convention-links.sh` from this repo (`scripts/check-convention-links.sh . <workspace>` if the project is not under this repo's parent).
 
 If you ever find a convention's substance copied into a project's `CLAUDE.md`, that's drift — replace the copy with a link so it can't fall out of date.
 
