@@ -6,7 +6,7 @@ This file defines testing expectations for all projects. The essentials are summ
 
 ## Philosophy
 
-- **TDD always:** write tests first → confirm red → implement → confirm green → commit. No exceptions for functional changes.
+- **TDD for every functional change:** write tests first → confirm red → implement → confirm green → commit. It is a principle, so a project cannot scale it down in its `CLAUDE.md`. The one exemption is prototype code, only while it stays a prototype (`discovery-conventions.md` → "A Prototype Is Built to Be Thrown Away").
 - **Failing tests are victories** — they catch bugs before users do. Never treat a test failure as a problem to paper over.
 - **Never claim false success** — if a test fails, report it immediately and completely.
 - **Run tests as part of the TDD cycle** — after implementing, run the scoped suite automatically. Reserve full-suite runs for explicit user requests.

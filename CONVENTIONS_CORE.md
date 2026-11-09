@@ -1,6 +1,6 @@
 # Conventions — Core Reference
 
-Essential rules for every session. No exceptions. Read the files listed at the bottom for deeper guidance.
+Essential rules for every session. Read the files listed at the bottom for deeper guidance.
 
 ---
 
@@ -34,7 +34,7 @@ Essential rules for every session. No exceptions. Read the files listed at the b
 
 ## Testing
 
-- TDD always: write the test first → confirm red → implement → confirm green → commit. No exceptions (`testing-conventions.md` → "Philosophy").
+- TDD for every functional change: write the test first → confirm red → implement → confirm green → commit. A principle, so no project scales it down; the one exemption is a prototype, while it stays one (`discovery-conventions.md` → "A Prototype Is Built to Be Thrown Away", `testing-conventions.md` → "Philosophy").
 - Every bug fix starts with a failing test that reproduces it — red → fix → green. The test stays as a permanent guard (`testing-conventions.md` → "Philosophy").
 - After implementing, run the scoped suite automatically, as part of the TDD cycle (`testing-conventions.md` → "Philosophy").
 - Keep test output lean by default (summary + failures only); add verbosity temporarily when troubleshooting, then revert (`testing-conventions.md` → "Test Output").
