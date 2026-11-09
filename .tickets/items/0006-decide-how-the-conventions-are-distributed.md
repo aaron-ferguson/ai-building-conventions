@@ -2,8 +2,8 @@
 id: "0006"
 title: Decide how the conventions are distributed and make them machine-portable
 type: feature
-next: design
-status: in-progress
+next: develop
+status: ready
 qa_level: verify
 size: m
 created: 2026-08-26
@@ -16,8 +16,8 @@ expects:
   - CLAUDE.md
   - CONVENTIONS_CORE.md
   - companies/_template.md
-claimed_by: "bf34"
-claimed_at: 2026-11-09T00:25:35Z
+claimed_by:
+claimed_at:
 touches:
 ac_digest: AC1=2beab76c AC2=b66457da AC3=ed9e40df AC4=5ab1e8ea AC5=d48e2acc AC6=0ae613ad
 ---
