@@ -5,7 +5,7 @@ type: feature
 next: design
 status: in-progress
 qa_level: verify
-size: l
+size: m
 created: 2026-08-26
 source: external:email-2026-08-14-bozidar
 parent:
@@ -19,6 +19,7 @@ expects:
 claimed_by: "bf34"
 claimed_at: 2026-11-09T00:25:35Z
 touches:
+ac_digest: AC1=2beab76c AC2=b66457da AC3=ed9e40df AC4=5ab1e8ea AC5=d48e2acc AC6=0ae613ad
 ---
 
 ## Problem
@@ -51,86 +52,66 @@ This compounds quietly: every new project wired up adds another absolute path th
 has to find and rewrite, which is the same class of problem the repo already hit once when the
 directory moved out of iCloud.
 
-## Open design question  *(only while `next: design`)*
-
-- **Question:** how does a project on an arbitrary machine acquire and load these conventions?
-  1. **Checkout-relative** — the repo is cloned to a known location relative to the project (a
-     sibling directory, or inside `.claude/`), and every import is a relative path. No
-     distribution machinery, works offline, and the reader can see exactly what they got. Updates
-     are a manual `git pull`, and every project needs the clone in the right place.
-  2. **Claude Code plugin, published to a marketplace** — install once, automatic updates,
-     versioned, and it is the mechanism that also carries hooks (0004) and Skills (0007). Costs a
-     packaging step and a release process, and it puts a distribution channel between the reader
-     and the text.
-  3. **Both** — the plugin is the supported path and the checkout is the fallback for anyone who
-     wants the files without the machinery.
-- **Why it blocks specification:** the answer decides whether the deliverable is a documented
-  directory layout with relative imports, or a plugin manifest with a version and a release step.
-  It also decides where 0004's hooks and 0007's Skills are *installed from*, which is why 0007 is
-  blocked on this one.
-- **What the decision does not need to settle:** whether this becomes a company-wide distribution.
-  The reviewer asked that twice and the answer above is "personal now, portable by design" —
-  enough to choose a mechanism. Anything that would only be needed for a company rollout
-  (ownership, review process, an internal marketplace) stays out.
-- **A constraint:** `CLAUDE.md` records that the local `gh` is a write-level collaborator on the
-  public remote and that GitHub answers admin operations with a misleading `404`. Any option
-  needing a release, a tag, or a settings change on the remote has to account for being done in
-  the web UI as the owner.
-- **Settle it with:** `/design`.
-
 ## Functional requirements
 
-Re-derived once the decision lands. These hold under every option:
+Re-derived from the 2026-11-09 design decision (*Notes & decisions*): **checkout-relative, sibling
+layout, committed to as the mechanism** — no plugin is built from this repo.
 
 - FR1 — A project on a machine that is not Aaron's can wire itself to these conventions by
   following `README.md` alone, with no path edited to match a username, a home directory, or an OS.
-- FR2 — `README.md`'s wiring section gives the install and the update path, and states what happens
-  when the conventions move — the failure this repo already survived once.
-- FR3 — No wiring instruction in a tracked file contains an absolute home path. This is the same
-  guard 0002 builds; this item must leave that check passing rather than reintroducing the class.
-- FR4 — This repo's own `CLAUDE.md` profile block is updated if the chosen mechanism changes what
-  `company:`, `collaboration:` or `release:` mean for a distributed artifact — a plugin that other
-  people install is no longer a repo with no deployable environments, and the Environments block
-  currently asserts that it is.
+- FR2 — `README.md`'s wiring section prescribes cloning this repo as a **sibling of the projects
+  that use it** and importing it with a path **relative to the importing `CLAUDE.md`**
+  (`@../ai-building-conventions/CONVENTIONS_CORE.md` for a project one level down; one more `../`
+  per level of nesting). It replaces the `@[path-to]/…` placeholder, which leaves the absolute
+  path as the reader's obvious choice.
+- FR3 — `README.md` gives the update path (`git pull` in the conventions checkout; a new session
+  picks it up) and states what happens when the conventions directory moves: a relative import
+  breaks silently, the session runs **without the conventions loaded**, and the fix is to move the
+  checkout back beside its projects or rewrite the one import.
+- FR4 — `README.md` gives the migration for a project already wired by absolute path: replace the
+  one `@` line with the relative form, then run `scripts/check-convention-links.sh` from this repo.
+- FR5 — No wiring instruction in a tracked file contains an absolute home path (0002's guard,
+  `scripts/check-machine-specifics.sh`); this item leaves that check passing.
+- FR6 — `CLAUDE.md`'s Profile and Environments blocks stay as they are, because the mechanism
+  ships nothing installable: no release, no tag, no deployable artifact. The decision confirms
+  rather than changes them, and the item records that it checked.
 
 ## Non-functional requirements
 
 | Dimension | Requirement for this item | Convention |
 |---|---|---|
-| Documentation | The install path is the README's job and lands in the same change | `documentation-conventions.md` |
-| Dependencies | Whatever mechanism wins, adopting these conventions must not require installing a package manager or a runtime this repo does not already assume | `dependency-conventions.md` |
-| Deprecation | If option 1 ships and is later replaced by option 2, projects wired the old way need a replacement path and notice — decide now whether the first mechanism is the one being committed to | `deprecation-conventions.md` |
-| Privacy & data | The published artifact is public; the packaging step must not sweep in a company profile, a local settings file, or anything `.gitignore` currently keeps out | `data-privacy-conventions.md` |
+| Documentation | The install, update and move paths are the README's job and land in the same change | `documentation-conventions.md` |
+| Dependencies | Adoption needs `git` and nothing else — no package manager, runtime or plugin install | `dependency-conventions.md` |
+| Deprecation | Checkout-relative is the committed mechanism, not a stepping stone; no replacement is planned, so no projects are stranded on an interim form | `deprecation-conventions.md` |
+| Privacy & data | Nothing is packaged; the published surface remains the tracked files, which `scripts/check-machine-specifics.sh` and the `company: none` rule already guard | `data-privacy-conventions.md` |
 
 ## Acceptance criteria
 
-Re-derive with the design answer; un-tick anything the re-specification touches.
-
-- [ ] AC1 — Given a clean machine with a different username and no prior setup, when `README.md`'s
-      wiring instructions are followed literally, then a session in a test project loads
-      `CONVENTIONS_CORE.md`.
-- [ ] AC2 — Given every tracked file, when `scripts/check-machine-specifics.sh` is run, then it
-      exits zero, including over the new wiring instructions.
-- [ ] AC3 — Given `README.md`, when the wiring section is read, then it states the update path and
-      what to do when the conventions directory moves.
-- [ ] AC4 — Given `CLAUDE.md`, when the Profile and Environments blocks are read, then they are
-      consistent with what the repo now ships.
+- [ ] AC1 — Given a clean machine or user account with a different username and no prior setup, when `README.md`'s wiring instructions are followed literally into a test project cloned beside this repo, then a session in that project loads `CONVENTIONS_CORE.md`, and the walkthrough's result is written into *Notes & decisions*.
+- [ ] AC2 — Given every tracked file, when `scripts/check-machine-specifics.sh` and `scripts/check-convention-links.sh` are run, then the first exits zero and the second reports no unresolved reference from `README.md` or `CLAUDE.md` — the links check was already non-zero on 2026-11-09 from eleven references in `.tickets/` to files later items will write, which this item does not own.
+- [ ] AC3 — Given `README.md`'s wiring section, when it is read, then its import example is relative to the importing `CLAUDE.md`, it names the sibling layout and the extra `../` per nesting level, and it contains no `[path-to]` placeholder.
+- [ ] AC4 — Given `README.md`'s wiring section, when it is read, then it states the update path (`git pull`, new session) and what happens and what to do when the conventions directory moves.
+- [ ] AC5 — Given a project wired with an absolute-path import, when `README.md`'s migration step is followed, then the project's import is relative and `scripts/check-convention-links.sh` reports no unresolved reference from that project's `CLAUDE.md`.
+- [ ] AC6 — Given `CLAUDE.md`, when the Profile and Environments blocks are read, then they are consistent with a repo that ships nothing installable, and *Notes & decisions* records that this was checked.
 
 ## QA plan
 
-- **Level:** verify — the deliverable is documentation and layout; no runner applies.
+- **Level:** verify — the deliverable is documentation; no runner applies.
 - **Why this level:** the one genuinely executable assertion, AC1, is a manual walkthrough on a
   second machine or a fresh user account, which no suite in this repo can drive.
 - **Specific checks:** `scripts/check-machine-specifics.sh` and
-  `scripts/check-convention-links.sh` for AC2; AC1 walked by hand and its result written into
-  *Notes & decisions*, since a wiring instruction that has never been followed by anyone but its
-  author is untested.
+  `scripts/check-convention-links.sh` for AC2 and AC5; AC1 walked by hand and its result written
+  into *Notes & decisions*, since a wiring instruction that has never been followed by anyone but
+  its author is untested.
 
 ## Out of scope
 
 - **A company-wide rollout** — ownership, an internal marketplace, a review process for changes.
   The stated audience is personal-and-portable; building for a rollout nobody has asked for is the
   speculative work `CONVENTIONS_CORE.md` rules out under YAGNI.
+- **Rewriting the imports in other projects.** They are other repos; this item gives them the
+  migration step (FR4), it does not edit them.
+- **A plugin built from this repo.** Rejected below; revisit only on the trigger named there.
 - Moving the Skills or hooks themselves. This item decides the *channel*; 0007 and 0004 decide what
   travels through it.
 
@@ -141,3 +122,51 @@ Re-derive with the design answer; un-tick anything the re-specification touches.
   installed from. A prerequisite outranks its dependent.
 - **AC1 is the whole item.** Every other criterion can pass while the repo is still unusable by
   anyone else; only a walkthrough on a machine that is not Aaron's proves the goal was met.
+- **Decision (2026-11-09, `/design`): option 1, checkout-relative in a sibling layout — and it is
+  the mechanism committed to, not an interim.** The text is distributed as a git checkout; the
+  only executable machinery that needs a distribution channel already has one (below).
+  - **Why, on facts re-checked 2026-11-09:**
+    - *Prior art already works this way.* `ai-building-tools/CLAUDE.md` imports
+      `@../ai-building-conventions/CONVENTIONS_CORE.md`, and that plugin's
+      `references/CONVENTIONS.md` uses the same sibling-relative form as its worked example. Of the
+      seven `CLAUDE.md` files in the local workspace that import the core, five use an absolute
+      `/Users/…` path, one (`ai-building-tools`) the sibling-relative path, and this repo
+      `@CONVENTIONS_CORE.md`. The fix is to make the one portable form the documented one; the
+      README's `@[path-to]/…` placeholder is what invited the absolute paths.
+    - *A plugin cannot carry the always-loaded core the way an import does.* Plugins ship skills,
+      commands, agents, hooks and MCP servers — not `CLAUDE.md` memory. Auto-loading the core from
+      a plugin would mean a `SessionStart` hook injecting it as context: invisible in the
+      project's `CLAUDE.md`, and **invisible to `ai-building-tools`' resolution ladder**, which
+      finds the conventions only via `.tickets/config.yml` `conventions.path` or the `CLAUDE.md`
+      import and otherwise stops. Option 2 would break every stage skill until that repo changed
+      too. (That plugins cannot contribute memory is from the plugin model as known, not
+      re-verified in the installed 2.1.319 binary — the binary grep timed out. The ladder half is
+      read directly from the installed plugin's `references/CONVENTIONS.md`.)
+    - *The distribution channel option 2 offered already exists.* `ai-building-tools` is published
+      from its own marketplace repo with versions and auto-update. If 0007 moves on-demand loading
+      into Skills, or hooks (0004, currently copy-in per README "Adopting the hooks") are to
+      auto-install, that plugin is the channel — this repo does not need a second one. That is
+      the answer to "where are 0004's hooks and 0007's Skills installed from".
+    - *No release machinery on a remote this machine cannot administer.* `gh` here is write-level;
+      tags, releases and settings need the owner in the web UI. Option 1 needs none, so the
+      Environments block ("no deployable environments, push is sync") stays true — FR6.
+  - **Rejected — option 2, plugin + marketplace from this repo:** fails on the memory/resolution
+    facts above and adds a release process for text. It would win only if the conventions had to
+    reach people who will not clone a repo — i.e. the company-wide rollout this item rules out.
+    That is the revisit trigger.
+  - **Rejected — option 3, both:** two install paths for one set of files, each needing its own
+    update and move story; the plugin half inherits every option-2 problem.
+  - **Rejected — `@~/…` home-relative import:** username-agnostic, but pins the checkout to one
+    location under home and was not verified against the installed Claude Code version; the
+    relative form is already proven in use.
+  - **Trade-off accepted:** updates are a manual `git pull`, and the layout is a constraint —
+    projects must sit where the relative path reaches the checkout, and a move breaks the import
+    **silently** (the session runs without conventions). FR3 makes the README say so; the links
+    check, which scans this repo's parent by default, is the detector.
+  - **Criteria accounting:** confirmed old FR1 (now FR1) and FR3 (now FR5); changed FR2 into FR2 +
+    FR3 (layout rule and update/move paths made specific); changed FR4 into FR6 (Profile and
+    Environments confirmed, not rewritten); added FR4 (migration from absolute imports). AC1, AC2
+    and AC4→AC6 kept with AC2 widened to the links check; old AC3 split into AC3 (relative
+    example, no placeholder) and AC4 (update and move paths); AC5 added for the migration.
+    `qa_level: verify` re-read and kept — nothing here is runnable by a suite. `size` lowered
+    from `l` to `m`: no plugin to build, only a README section and a walkthrough.

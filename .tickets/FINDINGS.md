@@ -173,3 +173,4 @@ checkout) is the fix; until then this count will not go down.**
   *"Scaling down never touches a principle"*, forbids it for TDD, and options 1 and 2 were framed
   on the misread. Found only by re-reading the source per design Step 2.4. Home: `queue` should
   re-read the lines a question quotes in context before it frames options on them.
+- 2026-11-09 (design 0006): `scripts/check-convention-links.sh` exits non-zero on a clean tree — 11 unresolved references, all from `.tickets/` (items 0010, 0011, 0016 and FINDINGS.md naming convention files not yet written). `check-machine-specifics.sh` excludes `.tickets/`; the links check does not, so any AC requiring it to "exit zero" is unreachable and the CLAUDE.md pre-edit check is permanently red. 0006 AC2 was scoped to README.md/CLAUDE.md to route around it.
