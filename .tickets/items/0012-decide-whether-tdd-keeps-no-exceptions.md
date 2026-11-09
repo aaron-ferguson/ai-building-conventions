@@ -2,8 +2,8 @@
 id: "0012"
 title: Decide whether TDD keeps its "no exceptions" framing
 type: chore
-next: design
-status: in-progress
+next: develop
+status: ready
 qa_level: verify
 size: s
 created: 2026-08-26
@@ -14,9 +14,10 @@ relates: ["0005"]
 expects:
   - CONVENTIONS_CORE.md
   - testing-conventions.md
-claimed_by: "2f89"
-claimed_at: 2026-11-09T00:26:29Z
+claimed_by:
+claimed_at:
 touches:
+ac_digest: AC1=2bf17bdc AC2=5876a792 AC3=ee63b2a8 AC4=259b2231 AC5=4ad3d873 AC6=daa50d49 AC7=6f398741
 ---
 
 ## Problem
@@ -46,38 +47,20 @@ default, and never something that happens by drift or under time pressure."* Rea
 existing rule already has the escape hatch the reviewer is asking for; it just requires the
 skipping to be *declared* rather than silent. Whether that is sufficient is the question.
 
-## Open design question  *(only while `next: design`)*
-
-- **Question:** does TDD stay an unqualified principle, or become a strong default with stated
-  exceptions?
-  1. **Keep it absolute**, and make the existing escape hatch visible at the point of the rule —
-     the core's TDD bullet says "no exceptions" and never mentions that a project may record a
-     scale-down in its `CLAUDE.md`, so a reader meets the absolute and not the mechanism.
-  2. **Strong default with a named exception list** — spike code destined to be thrown away,
-     a one-line config change, a change with no functional surface. Honest about practice, and the
-     risk is that the list becomes the path of least resistance.
-  3. **Keep it absolute and reconcile the two files' wording**, treating the difference between
-     "no exceptions" and "no exceptions for functional changes" as the real defect.
-- **Why it blocks specification:** each answer edits a different file in a different direction, and
-  option 2 requires an exception list nobody has drafted.
-- **The evidence that should decide it, and which nobody has:** how often TDD is actually skipped
-  in Aaron's own sessions, and what happened when it was. `measurement-conventions.md` requires a
-  verdict be recorded even when it is unflattering; a look at this repo's and one project's recent
-  history would turn this from an argument into an observation.
-- **Interacts with 0005.** If that item inverts the labelling default, TDD's standing has to be
-  explicitly marked either way, and the two decisions should be made in a consistent direction.
-- **Settle it with:** `/design`.
-
 ## Functional requirements
 
-Re-derived once the decision lands. These hold under any answer:
+Decided 2026-11-08 — option 3, extended by a fact the question missed (see *Notes & decisions*).
 
-- FR1 — `CONVENTIONS_CORE.md` and `testing-conventions.md` state the same rule in the same terms.
-  Whichever answer wins, the two files' present disagreement is a defect on its own.
-- FR2 — Wherever the rule is stated, the mechanism for departing from it — whatever that is under
-  the chosen answer — is visible at that point rather than in a section the reader may not reach.
-- FR3 — The decision and its reasoning are recorded, so the next reviewer to raise this meets an
-  answer instead of an argument.
+- FR1 — `CONVENTIONS_CORE.md` and `testing-conventions.md` state the same rule in the same terms:
+  TDD applies to every **functional change**, and the core drops its unscoped "No exceptions".
+- FR2 — At both places the rule is stated, the one existing exemption is named and cited: prototype
+  code, only while it stays a prototype (`discovery-conventions.md` → "A Prototype Is Built to Be
+  Thrown Away"). No other exemption is added.
+- FR3 — At both places, the rule says a project cannot scale it down in its `CLAUDE.md`, because it
+  is a principle — so a reader meets the absence of an escape hatch at the rule, not 60 lines later.
+- FR4 — TDD stays named in the core's list of principles; the calibration lines ("Scaling down never
+  touches a principle") are unchanged. Whichever way 0005 lands, TDD's standing is explicit.
+- FR5 — The decision and its reasoning are recorded in *Notes & decisions*.
 
 ## Non-functional requirements
 
@@ -88,23 +71,31 @@ Re-derived once the decision lands. These hold under any answer:
 
 ## Acceptance criteria
 
-Re-derive with the design answer; un-tick anything the re-specification touches.
-
 - [ ] AC1 — Given `CONVENTIONS_CORE.md` and `testing-conventions.md`, when the TDD rule is read in
-      each, then both state the same rule with no difference in scope.
-- [ ] AC2 — Given the rule as stated in the core, when read by someone who reads nothing else, then
-      they can tell whether a departure is permitted and what it requires.
-- [ ] AC3 — Given the decision, when *Notes & decisions* is read, then it records which option was
+      each, then both scope it to functional changes and neither says an unqualified "No exceptions".
+- [ ] AC2 — Given the TDD bullet in the core, when read by someone who reads nothing else, then it
+      names the prototype exemption with a citation of `discovery-conventions.md` and says a project
+      cannot scale the rule down.
+- [ ] AC3 — Given the TDD bullet in `testing-conventions.md` → "Philosophy", when read, then it
+      carries the same exemption and the same no-scale-down statement as the core.
+- [ ] AC4 — Given the core after the change, when the principles list and the calibration section
+      are read, then TDD is still named a principle and "Scaling down never touches a principle" is
+      unchanged.
+- [ ] AC5 — Given the decision, when *Notes & decisions* is read, then it records which option was
       chosen and what was weighed.
-- [ ] AC4 — Given the core before and after, when byte counts are compared, then the file has not
+- [ ] AC6 — Given the core before and after, when byte counts are compared, then the file has not
       grown by more than 400 bytes.
+- [ ] AC7 — Given the change, when `scripts/check-convention-links.sh` runs, then no unresolved
+      reference is reported from `CONVENTIONS_CORE.md` or `testing-conventions.md`.
 
 ## QA plan
 
 - **Level:** verify — prose, no runner.
 - **Why this level:** nothing executes.
 - **Specific checks:** `grep -n 'TDD' CONVENTIONS_CORE.md testing-conventions.md` and a read of
-  both hits side by side for AC1; `wc -c CONVENTIONS_CORE.md` for AC4.
+  both hits side by side for AC1–AC3; `grep -n 'Principles\|Scaling down' CONVENTIONS_CORE.md`
+  for AC4; `wc -c CONVENTIONS_CORE.md` against the pre-change 18,435 bytes (measured 2026-11-08)
+  for AC6; the links script for AC7.
 
 ## Out of scope
 
@@ -118,3 +109,35 @@ Re-derive with the design answer; un-tick anything the re-specification touches.
   position, and the repo's calibration section is a real answer to him — it may simply not be
   visible from where the rule is stated. An agent should not resolve this by quietly softening a
   rule the author deliberately made absolute.
+
+- **Decided 2026-11-08 (`/design`): option 3 — keep TDD a principle, reconcile the wording to
+  "every functional change", and state the real exemption and the no-scale-down rule at the rule.**
+- **The question's premise was wrong, and that decided it.** The Problem section says the
+  calibration section is an escape hatch a project can use by declaring a scale-down. It is not:
+  `CONVENTIONS_CORE.md:105` says *"Scaling down never touches a principle"* and line 97 names TDD
+  a principle. So option 1 ("make the escape hatch visible") would advertise a mechanism the core
+  forbids for this rule. The honest statement at the point of the rule is that a project *cannot*
+  scale TDD down.
+- **The exemption the reviewer asked for already exists, in a file the core never points to from
+  the rule:** `discovery-conventions.md:59` exempts prototype code from TDD "only for as long as it
+  stays a prototype". The core's "No exceptions" therefore contradicted two files, not one. Naming
+  that exemption at the rule is what answers the reviewer — room for the throwaway case, stated and
+  bounded — without inventing a list.
+- **Option 2 rejected.** Its three candidates collapse into what exists: "spike code" is the
+  prototype exemption; "a change with no functional surface" is the functional-change scope; "a
+  one-line config change" either changes behaviour (and is functional) or does not (and is out of
+  scope) — as a separate entry it is only the path of least resistance the question warned of.
+- **Evidence, as far as it was reachable (2026-11-08):** in this repo, 6 of 6 commits since
+  2026-08-01 that changed a non-test script under `scripts/` also touched its `*.test.sh`; prose
+  edits carry no test, which the core requires (a test that greps prose is not a check). Observed
+  practice matches "every functional change" and contradicts the unscoped "No exceptions". Another
+  project's history was not inspected — the claim is about this repo only.
+- **Trade-off accepted:** "functional change" is left to the reader's judgment rather than
+  defined; a definition would cost core bytes and invite the same lawyering an exception list does.
+- **0005:** consistent with any of its options — FR4 keeps TDD explicitly named a principle.
+- **Criteria accounting:** FR1 and FR3 (old) confirmed — now FR1 and FR5; FR2 changed from "the
+  departure mechanism" to the named exemption plus no-scale-down (FR2, FR3); FR4 added. AC1, AC3,
+  AC4 confirmed (now AC1, AC5, AC6); AC2 changed and split into AC2/AC3; AC4 and AC7 added.
+- **AC7 is scoped to the two edited files on purpose:** at decision time (2026-11-08) the links
+  script already exited 1 with 4 unresolved references, all from item 0010 naming a file that item
+  is to create. "Exits green" would have bounced this row on another row's state.
