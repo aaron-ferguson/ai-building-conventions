@@ -2,8 +2,8 @@
 id: "0016"
 title: Fix scan-staged-for-secrets.sh failing open when cwd exists but isn't a git repo
 type: bug
-next: develop
-status: in-progress
+next: verify
+status: ready
 qa_level: unit
 size: s
 created: 2026-09-26
@@ -14,11 +14,9 @@ relates: ["0004"]
 expects:
   - hooks/scan-staged-for-secrets.sh
   - hooks/scan-staged-for-secrets.test.sh
-claimed_by: "e295"
-claimed_at: 2026-11-09T00:27:00Z
+claimed_by:
+claimed_at:
 touches:
-  - hooks/scan-staged-for-secrets.sh
-  - hooks/scan-staged-for-secrets.test.sh
 ---
 
 ## Problem
@@ -93,3 +91,23 @@ Cannot Run Blocks"), an unscannable cwd should refuse exactly like a missing dep
   token `af71`) but not filed as a ticket there, per *A stage writes only the ticket it holds* —
   `verify` correctly recorded what still needed filing without filing it itself. This ticket is
   that filing.
+- 2026-11-09 — Built (`develop`, token `e295`). Red test `d38a3d2`, fix `eed3a25`.
+  - FR1 is met with the `rev-parse --is-inside-work-tree` branch of the FR's "or", compared
+    against the literal `true` — so a cwd *inside* `.git` (which prints `false`, exit 0) also
+    refuses. The diff's `|| true` is left as is: once the work tree is proven, an empty diff
+    really does mean nothing staged, and capturing the diff's own status would be a second
+    "unscannable" class, which is 0017's scope rather than this one.
+  - AC1 test (`test_cwd_not_a_repo_blocks`) sets `GIT_CEILING_DIRECTORIES` to the temp dir's
+    parent so it stays "not a repo" even if `TMPDIR` sits inside a checkout. AC2 got a new case
+    (`test_repo_with_nothing_staged_permitted`): no existing case had a real repo with an
+    empty index, since `test_clean_staged_content_permitted` stages a change.
+  - **Run:** AC1 red before the fix (exit 0, silent; output at `d38a3d2`), green after; AC1
+    driven live against the shipped script with a real `mktemp -d` → exit 2, path named,
+    `security-conventions.md` cited. AC3 is the existing `test_aws_key_refused` (file:line
+    asserted), unchanged and green. **Reasoned, not run:** deleting the new block reds
+    AC1, which is the same state as the pre-fix red run.
+  - Whole `unit` suite green (6 runners). `check-commit-identity`, `check-machine-specifics`,
+    `check-core-drift` exit 0. `check-convention-links` exits 1 with 7 unresolved references,
+    all to `agent-session-conventions.md`/`ai-use-conventions.md` and all from **uncommitted**
+    edits to `.tickets/items/0010-*` (`git status`: ` M`; 5 matching lines in the working-tree
+    diff, 0 in `HEAD`'s copy). That ticket is in-progress under `[8a9c]`. Not this ticket's red.
