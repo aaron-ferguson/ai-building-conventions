@@ -19,8 +19,7 @@ claimed_by: "c192"
 claimed_at: 2026-11-09T00:40:19Z
 touches:
   - CONVENTIONS_CORE.md
-  - README.md
-  - claude-code-model-config.md
+  - agent-session-conventions.md
 ac_digest: AC1=313280bf AC2=106f33ec AC3=818f8777 AC4=a6efc60e AC5=869a99c5 AC6=a3d05699 AC7=a665b5b0 AC8=ab2caf9b AC9=715655a2
 ---
 
@@ -189,3 +188,48 @@ Decided 2026-11-08 by `/design` (see *Notes & decisions*). FR1–FR6 hold as fir
     gstack and superpowers are themselves skill or slash-command libraries, which would make them
     more evidence for this split. `develop` has to read all three to meet AC6, which needs network
     access granted, or the user to paste their content.
+
+- **Built 2026-11-08 (`develop`, token c192, commit `281aa3e`).** New `agent-session-conventions.md`
+  (4,524 bytes, `wc -c`, run; budget 6,144) with the durability test as its opening paragraph and
+  three sections, Context / Delegation / Handoff, closing on one paragraph citing `ai-building-tools`
+  (`queue`, `develop`, `verify`, `sprint`) by name as *one implementation*. README and
+  `claude-code-model-config.md` were read and not edited; `touches:` narrowed accordingly.
+- **Core wiring (AC4):** one index line under **AI & tooling**; **zero** AI Workflow bullets. A
+  bullet was drafted ("A report is a claim, not evidence … `agent-session-conventions.md` →
+  "Delegation"") and dropped: with it the core was 18,702 bytes against an 18,425 starting count,
+  and README's editing rule holds the core at or under its count. The budget for the index line was
+  recovered by meaning-preserving compression of three bullets — the API-version bullet, the two
+  test-run bullets (scoped suite, lean output) and the document-what-you-learned bullet. Result
+  18,423 bytes, run.
+- **Checks, run:** `check-machine-specifics`, `check-commit-identity`, `check-core-drift` exit 0;
+  every cited anchor in the new file grepped as an existing heading. `check-convention-links`
+  went from 13 to 6 unresolved — every `agent-session-conventions.md` reference now resolves; the 6
+  left all name `ai-use-conventions.md` (0011's file), none introduced here (AC9).
+- **AC5:** the two testing rules stay in `testing-conventions.md`; reason recorded in the design
+  note above (*AC5, why the testing rules stay*). The new file's *Delegation* section carries the
+  one rule FR10 asks for and points to `testing-conventions.md` → "Philosophy".
+- **AC2 walk, reasoned:** no rule names a slash command, flag, shortcut or UI element; the opening
+  paragraph *names* compaction, a context-percentage threshold and a named subagent type only as
+  examples of what the test **excludes**.
+- **AC6 — the three references, read 2026-11-08 via WebFetch (summaries of each page, not full
+  source):**
+  - *gstack* (garrytan/gstack): a skill/slash-command library organised as specialist roles, with
+    hooks and helper binaries. **Contributed:** separating builder from reviewer, and stage
+    artifacts that feed the next stage — both already this suite's practice, now stated as
+    *The builder does not declare its own work done* and *Hand off through a durable artifact*.
+    **Left out:** its role personas, `/context-save`-style commands, edit locks and an external
+    knowledge base — techniques, each failing the durability test.
+  - *superpowers* (obra/superpowers): an auto-triggering skills framework — brainstorm, plan in
+    2–5 minute tasks, a fresh subagent per task with two-stage review, TDD, "evidence over claims".
+    **Contributed:** "evidence before declaring success", here as *A report is a claim, not
+    evidence*; a fresh context per task, here as the delegation scoping rule. **Left out:** the
+    task-size figure, mandatory skill checks, re-injection after compaction — tool mechanics, and the
+    workflow half is what `ai-building-tools` already implements (FR5).
+  - *Vlad's Playbook* (dive.vladyslavpodoliako.com, Edition 20.1): a 58-chapter manual; the page
+    fetched is a table of contents with teasers, so this reading rests on chapter titles. **Contributed:**
+    memory kept in files you control rather than the model's recall (*Context is a working set,
+    not a record*), and a separate evaluator deciding when work is done. **Left out:** Obsidian as
+    memory, plan mode, session resume/fork and "config rots" — product features or a single tool's
+    affordances.
+  - The design note's unverified recollection holds: gstack and superpowers **are** skill
+    libraries, which is further evidence for the principles-file/skills split.
