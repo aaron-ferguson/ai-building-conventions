@@ -143,3 +143,23 @@ Decided 2026-11-08 — option 3, extended by a fact the question missed (see *No
 - **AC7 is scoped to the two edited files on purpose:** at decision time (2026-11-08) the links
   script already exited 1 with 4 unresolved references, all from item 0010 naming a file that item
   is to create. "Exits green" would have bounced this row on another row's state.
+- **Built 2026-11-08 (`develop`, token 928b, commit `3f8c0a7`).** Core bullet now: *"TDD for every
+  functional change: … A principle, so no project scales it down; the one exemption is a prototype,
+  while it stays one (`discovery-conventions.md` → "A Prototype Is Built to Be Thrown Away",
+  `testing-conventions.md` → "Philosophy")."* `testing-conventions.md` → *Philosophy* carries the
+  same scope, exemption and no-scale-down sentence. Principles list (`:96`) and "Scaling down never
+  touches a principle" (`:104`) unchanged (grepped, run).
+- **One edit beyond the TDD bullet, named so verify can judge it:** the core's opening line read
+  *"Essential rules for every session. No exceptions."* — a second unqualified "No exceptions" in
+  the core, contradicting this decision's scoping and 0005's marked preferences (built earlier this
+  session). Removed; the sentence is otherwise unchanged.
+- **Bytes, run:** `wc -c CONVENTIONS_CORE.md` = 18,584. Against AC6's 18,435 baseline: +149, inside
+  the 400 allowance. **But** `README.md`'s editing rule ("keep the core at or under its current
+  byte count") measured against the count this ticket found — 18,423, after 0005 and 0010 in the
+  same session — is exceeded by 161. AC6 is the ticket's explicit budget for this change and was
+  followed; the README rule was not recovered by further unrelated compression, which would have
+  been edits outside this ticket's scope. The author may want that conflict settled.
+- **Checks, run:** `check-machine-specifics`, `check-commit-identity`, `check-core-drift` exit 0.
+  `check-convention-links` reports 7 unresolved, none from `CONVENTIONS_CORE.md` or
+  `testing-conventions.md` (AC7); all are in `.tickets/` naming `ai-use-conventions.md`, one of them
+  added by this session's 0010 notes.
