@@ -36,8 +36,8 @@ Essential rules for every session. No exceptions. Read the files listed at the b
 
 - TDD always: write the test first → confirm red → implement → confirm green → commit. No exceptions (`testing-conventions.md` → "Philosophy").
 - Every bug fix starts with a failing test that reproduces it — red → fix → green. The test stays as a permanent guard (`testing-conventions.md` → "Philosophy").
-- Run tests as part of the normal TDD cycle — after implementing, run the scoped suite automatically (`testing-conventions.md` → "Philosophy").
-- Configure test output to be lean by default (summary + failures only). Add verbosity temporarily when troubleshooting, then revert (`testing-conventions.md` → "Test Output").
+- After implementing, run the scoped suite automatically, as part of the TDD cycle (`testing-conventions.md` → "Philosophy").
+- Keep test output lean by default (summary + failures only); add verbosity temporarily when troubleshooting, then revert (`testing-conventions.md` → "Test Output").
 - **Stop what you started.** A server, database, container stack or emulator you spun up to test gets stopped when you're done, in the same turn you finish. Handing the cleanup to the user ("it's still running if you want it") is not doing it (`testing-conventions.md` → "Background Process Cleanup").
 
 ## Git
@@ -68,11 +68,10 @@ Essential rules for every session. No exceptions. Read the files listed at the b
 ## AI Workflow
 
 - Review every AI-generated diff like a junior engineer's PR — read it before shipping (`coding-conventions.md` → "Review AI Output Like a Junior Engineer's PR").
-- **Verify an API against the installed version, not from memory.** A major version in the repo may postdate the model's training data, so read the installed package's own docs or source before calling into it. Recalling an API is how a plausible, wrong call gets written confidently.
-- Don't delegate to AI: architectural decisions, security design, product judgment (`coding-conventions.md` → "What Not to Delegate to AI").
+- **Verify an API against the installed version, not from memory.** The repo's version may postdate training data; read the installed package's docs or source before calling it — recall is how a plausible, wrong call gets written.- Don't delegate to AI: architectural decisions, security design, product judgment (`coding-conventions.md` → "What Not to Delegate to AI").
 - **Document what you learned in the same change, without being asked.** A non-obvious
   mechanism, a disproved theory, a "flake" that was real, a rule that misled you — record it
-  when you understand it, not at the end. If the human has to prompt for it, the process
+  when understood, not at the end; if the human has to prompt for it, the process
   failed (`documentation-conventions.md` → "Write It Down When You Learn It, Not When You Finish").
 
 ---
@@ -175,6 +174,7 @@ Read on demand (all live alongside this file):
 - **Deprecation** (announce/warn/disable/remove, sunset) → `deprecation-conventions.md`
 
 **AI & tooling**
+- **Agent sessions** (long tasks, subagents, handoff) → `agent-session-conventions.md`
 - **Building AI features** (evals, grounding, redaction, guardrails) → `ai-product-conventions.md`
 - **MCP setup** (token security, secret-store pattern) → `mcp-conventions.md`
 - **Model config** (alias mapping, settings precedence) → `claude-code-model-config.md`
