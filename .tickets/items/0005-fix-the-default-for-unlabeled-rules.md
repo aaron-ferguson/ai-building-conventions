@@ -168,3 +168,26 @@ See *Notes & decisions*.
   `scripts/check-core-drift.sh` has no size check — FR6 rests on `README.md`'s prose rule only.
   `companies/_template.md:34-37` and `collaboration-modes.md` need no change: both already state
   precedence for preferences and that principles cannot be overridden.
+- **Built 2026-11-08 (`develop`, token c45a, commit `b3df98e`).** Run, not reasoned:
+  `wc -c CONVENTIONS_CORE.md` = 18,425 (budget 18,435). Adding the three core marks and the
+  FR1 sentence grew the core by 35 bytes; the budget was recovered by compressing three
+  restatements *without changing their meaning*: the nesting bullet ("use early-return guards
+  or named functions"), the preferences line ("picks an overridable **default**"), and the
+  business-decision-record bullet ("If none was given, ask once; if still none, record it
+  without one and never invent it"). The last is outside this ticket's FRs — named so verify can
+  judge it rather than meet it in the diff.
+- **Mark form:** `**Preference:**` leading the bullet in `coding-conventions.md`, and a body line
+  under *File & Directory Naming* and *Shallow Nesting* covering the whole section; `Preference:`
+  inside the core sentence. *Naming* was reordered so the principle bullets ("exactly what they
+  are", "files for what they do") sit above the two marked ones. No heading changed
+  (`git diff -U0 coding-conventions.md | grep '^[-+]#'` empty, run).
+- **AC7 read:** calibration says each file writes the protective default and scaling down never
+  touches a principle; the new sentence keeps principles as the unmarked default, so the two
+  agree. Not edited. **AC8:** no security/testing/privacy/accessibility bullet in the core gained
+  a mark.
+- **Pre-existing red, not this ticket's:** `scripts/check-convention-links.sh` exits 1 with 11
+  unresolved references, every one inside `.tickets/` (`FINDINGS.md`, items 0010, 0011, 0016)
+  naming the not-yet-created `agent-session-conventions.md` / `ai-use-conventions.md`. This
+  ticket touched none of those files, and the tree was clean (`git status --porcelain` empty)
+  before the edit. AC3's links half therefore reads red on the baseline; `check-core-drift.sh`
+  passes. Already parked in `FINDINGS.md` (2026-11-09, design 0006); it still needs a row.
