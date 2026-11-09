@@ -44,6 +44,8 @@ The core file indexes every other conventions file and when to load it.
 Read those on demand — do not import them here.
 ```
 
+**Then approve the import, once per project.** The core sits outside the project, and Claude Code loads an import from outside the project only after you approve it in that project's first interactive session. Until then — and for good if you decline — the core is **silently skipped**, and a `claude -p` run never shows the prompt, so open one interactive session first. Confirm it loaded by asking a session, with no tools, whether `## The Lifecycle` is in its instructions. A declined approval is stored per project as `hasClaudeMdExternalIncludesApproved` in `~/.claude.json` (observed in Claude Code 2.1.319).
+
 `@path` inlines a file into **every** session — use it for the core summary only. A plain path (no `@`) is an instruction to read a file *when the task calls for it*; that's how every other convention file, and any company profile, should be referenced.
 
 ### 2. Add the Profile block
