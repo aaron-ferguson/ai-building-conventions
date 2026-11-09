@@ -155,3 +155,15 @@ checkout) is the fix; until then this count will not go down.**
   a mechanically checkable rule held only as prose, which the core's own "prefer enforcement"
   rule says to replace with a check. Surfaced designing 0005, which writes the cap into an AC
   (AC9) because no script would catch a breach. Home: a size guard in `check-core-drift.sh`.
+- 2026-11-08 — **`scripts/check-convention-links.sh` scans `.tickets/items/`, so a ticket naming
+  the file it will create turns the check red before `develop` runs.** Baseline exit 1 from 0011's
+  `ai-use-conventions.md`; 0010's design added `agent-session-conventions.md`. Any AC asking for
+  "links check passes" over the tree is then unreachable until the file lands. Surfaced designing
+  0010, which scoped its AC9 to introduced references. Home: the links check, either excluding
+  `.tickets/` or treating item references as forward references.
+- 2026-11-08 — *(about `ai-building-tools`, parked locally)* **A `/sprint`-dispatched `/design`
+  session has no WebFetch, yet a ticket can make reading URLs part of the design step** (0010:
+  "after reading the three references"). The permission was refused with no prompt to grant it,
+  so the decision went ahead with the references unread and AC6 was left for whoever has network
+  access. Home: `queue` should flag network-dependent design steps, or `sprint` should escalate
+  them before dispatching.
