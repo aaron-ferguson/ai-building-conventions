@@ -55,7 +55,7 @@ the path is not worth a column — it was the bulk of every row.
 | 0013 | Decide check-commit-identity.sh's contract for pre-existing violations | develop | ready |  |
 | 0007 | Restructure on-demand rule loading as Claude Skills | design | blocked |  |
 | 0017 | Audit this repo's scripts for compliance with "a security control that cannot run blocks" | develop | ready |  |
-| 0010 | Add conventions for working with Claude itself | design | in-progress |  |
+| 0010 | Add conventions for working with Claude itself | develop | ready |  |
 | 0014 | Enforce git-conventions.md's Destructive Commands list with a PreToolUse hook | develop | ready |  |
 | 0011 | Add a legal and acceptable-use convention for AI-assisted work | design | waiting |  |
 | 0012 | Decide whether TDD keeps its "no exceptions" framing | design | in-progress |  |
