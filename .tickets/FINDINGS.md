@@ -23,6 +23,8 @@ file is empty. Entries older than about two weeks are dropped rather than proces
 nobody acted on in two weeks was not worth acting on, and saying so is more honest than re-reading
 it forever.
 
+- 2026-11-08 — [for ai-building-tools] **A `design` decision landed without clearing the ticket.** 0013 carried a dated *Decided* note and the built code (`bf603cb`), yet kept its *Open design question*, placeholder FRs/ACs and a ticked AC, with the item at `next: verify` and its `QUEUE.md` row still `design` — so `verify` would have closed on criteria nobody wrote. `design`'s clearing step (write FRs/ACs, delete the question, set `next:`) was skipped by whichever session built it; `./next --drift` caught the row/item mismatch but nothing catches `next: verify` on an item whose FR section is still a placeholder. Found by `/queue 13`; `tools.path` unresolved, parked locally.
+
 **If this file has grown, that is itself the finding** — retros are not running, or not emptying.
 
 Format: `- YYYY-MM-DD — what happened, why it might matter (pointer: file, item id)`
