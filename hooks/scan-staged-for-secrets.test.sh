@@ -178,6 +178,32 @@ test_cwd_missing_blocks() {
   assert_result "blocks when cwd does not exist" 2 "$out" "$status"
 }
 
+# --- 0016: a cwd that exists but is not a git working tree is unscannable, not empty ----
+
+# GIT_CEILING_DIRECTORIES stops git's upward search at the temp dir's parent, so the case
+# stays "not a repo" even on a machine whose TMPDIR happens to sit inside a git checkout.
+test_cwd_not_a_repo_blocks() {
+  local dir out status
+  dir="$(mktemp -d)"
+  out="$(GIT_CEILING_DIRECTORIES="$(dirname "$dir")" run_hook "$dir")"
+  status=$?
+  assert_result "blocks when cwd exists but is not a git working tree" 2 "$out" "$status" "$dir"
+  if ! printf '%s' "$out" | grep -qF "security-conventions.md"; then
+    fail "expected the refusal to cite security-conventions.md. Output:
+$out"
+  fi
+  rm -rf "$dir"
+}
+
+test_repo_with_nothing_staged_permitted() {
+  local dir out status
+  dir="$(make_repo)"
+  out="$(run_hook "$dir")"
+  status=$?
+  assert_result "permits a real repo with nothing staged" 0 "$out" "$status"
+  rm -rf "$dir"
+}
+
 # --- FR7: allows silently when the trigger is absent ------------------------------------
 
 test_non_bash_tool_allowed() {
@@ -213,6 +239,8 @@ test_clean_staged_content_permitted
 test_missing_jq_blocks
 test_missing_git_blocks
 test_cwd_missing_blocks
+test_cwd_not_a_repo_blocks
+test_repo_with_nothing_staged_permitted
 test_non_bash_tool_allowed
 test_non_commit_command_allowed
 
