@@ -50,7 +50,7 @@ the path is not worth a column — it was the bulk of every row.
 | ID | Title | Next | Status | Parent |
 |------|-------|------|--------|--------|
 | 0005 | Fix the default that makes every unlabeled rule non-negotiable | verify | blocked |  |
-| 0013 | Decide check-commit-identity.sh's contract for pre-existing violations | develop | in-progress |  |
+| 0013 | Decide check-commit-identity.sh's contract for pre-existing violations | verify | ready |  |
 | 0007 | Restructure on-demand rule loading as Claude Skills | design | blocked |  |
 | 0017 | Audit this repo's scripts for compliance with "a security control that cannot run blocks" | develop | ready |  |
 | 0010 | Add conventions for working with Claude itself | develop | ready |  |
