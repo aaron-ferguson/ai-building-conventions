@@ -121,6 +121,38 @@ the shipped baseline holds SHAs only, which the header promises and `company: no
 
 ## Notes & decisions
 
+- 2026-11-14 — **Built (develop, token 755a), `d4dc1d7`.** Test-only change; the script and
+  baseline are untouched, per *Out of scope*. Two additions to `scripts/check-commit-identity.test.sh`:
+  `run_baseline_case` takes an optional fifth argument (the fixture email, default a violation), used
+  by the new case "does not fail on a stale baseline entry alone" (AC3); and
+  `assert_shipped_baseline_holds_shas_only` (AC5) applies the checker's own stripping
+  (`s/#.*//`, whitespace, blank lines) to the shipped file and prints any line that is not
+  `^[0-9a-f]{40}$`. Suite 8/8. `--help` is unchanged (header not touched, `sed -n '3,26p'` still ends
+  at the contract's last line), so AC7 reads as before.
+  - **Clause table (mutations from the AC text):**
+
+    | AC | Clause | Asserted by | Mutation | Result |
+    |---|---|---|---|---|
+    | AC3 | Given a repo whose only commit is on an allowed domain | fixture email `aaron@newheights.coach` | — | n/a |
+    | AC3 | and a baseline listing an unrelated SHA | `covers-other` mode | — | n/a |
+    | AC3 | then it exits 0 | status check | `[ "$stale" -ne 0 ] && exit 1` before the final branch | **run: red** (new case red; old stale case stayed green) |
+    | AC3 | and prints `stale baseline entry` | `grep -qF "stale baseline entry"` | drop the stale `printf` | reasoned: red on the grep |
+    | AC5 | every line left after stripping `#` comments and blank lines matches `^[0-9a-f]{40}$` | `grep -vxE '[0-9a-f]{40}'` | append `someone@example.com` to the tracked baseline | **run: red**, names the line; restored, control 8/8 |
+    | AC5 | (lowercase) | `[0-9a-f]` class | an uppercase SHA line | reasoned: red |
+
+  - **The ticket's premise was half right.** Under the AC3 mutation the *old* stale case does stay
+    green, as the Problem says, but the existing allowed-domain `run_case` also goes red: `run_case`
+    gives no `COMMIT_IDENTITY_BASELINE`, so it runs the fixture repo against the **shipped** baseline,
+    and all 67 shipped entries print as stale there. So "stale alone does not fail" was already
+    guarded, by accident, through the shipped file's contents. The new case is the guard that does
+    not depend on that.
+  - **Whole tree:** every `scripts/*.test.sh` green (8, 11, 4, 5). `check-commit-identity.sh` exits 0,
+    `No new violations.` (AC6). `check-machine-specifics.sh` and `check-core-drift.sh` exit 0.
+    `check-convention-links.sh` exits 1 with 21 unresolved references, all from `.tickets/items/`
+    (0005, 0006, 0010, 0011, 0012, 0016) naming convention files not yet written. Not this ticket's:
+    no Markdown changed here, and it is already parked in `FINDINGS.md` (2026-11-08/09 entries); it
+    still needs a row.
+
 - 2026-11-08 — **Re-specified.** The code at `bf603cb` is right and stays: 6/6 tests pass and the
   live check exits 0 with `No new violations.` The ticket still carried the *Open design question*
   and placeholder FRs/ACs although the decision below had landed, and its queue row still read
