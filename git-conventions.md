@@ -73,6 +73,8 @@ coverage/
 *.log
 ```
 
+`scripts/check-gitignore-essentials.sh [project_dir]` checks a project's `.gitignore` against this list, as git itself would match it, and names each entry not covered; a missing `.gitignore` counts as missing all of them.
+
 Projects with infrastructure definitions add the tooling's state and local override files — `*.tfstate`, `*.tfstate.*`, `.terraform/`, `*.tfvars` and equivalents. State files hold plaintext secrets and must never be committed (`infrastructure-conventions.md`).
 
 ## Project Overrides
