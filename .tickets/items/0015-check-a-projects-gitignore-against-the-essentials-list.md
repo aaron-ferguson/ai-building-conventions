@@ -2,8 +2,8 @@
 id: "0015"
 title: Check a project's .gitignore against git-conventions.md's Essentials list
 type: feature
-next: develop
-status: in-progress
+next: verify
+status: ready
 qa_level: unit
 size: s
 created: 2026-09-26
@@ -15,13 +15,9 @@ expects:
   - scripts/check-gitignore-essentials.sh
   - scripts/check-gitignore-essentials.test.sh
   - git-conventions.md
-claimed_by: "fc2d"
-claimed_at: 2026-11-14T22:20:54Z
+claimed_by:
+claimed_at:
 touches:
-  - scripts/check-gitignore-essentials.sh  # new
-  - scripts/check-gitignore-essentials.test.sh  # new
-  - git-conventions.md
-  - CONVENTIONS_CORE.md
 ---
 
 ## Problem
