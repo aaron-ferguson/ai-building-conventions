@@ -56,6 +56,8 @@ The company-specific answers to "may we send this data to a model?"
 - **Contractual posture** — is there a BAA / DPA / zero-retention agreement in place with each provider? A provider with no signed data agreement is **not** approved for regulated data, full stop.
 - **On-prem / self-hosted requirements**, if any.
 - **Redaction requirements** before data reaches a model — see `data-privacy-conventions.md`.
+- **Sanctioned uses** — which uses of AI the company permits, and any it forbids (`ai-use-conventions.md` → "Acceptable Use").
+- **Attribution policy — stricter only** — any tightening of the co-authorship rule, such as a required spelling. It may not remove or weaken the rule (`ai-use-conventions.md` → "Attribution").
 
 ## 3. Design system & brand
 

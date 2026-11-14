@@ -1,6 +1,6 @@
 # Conventions — Core Reference
 
-Essential rules for every session. Read the files listed at the bottom for deeper guidance.
+Essential rules for every session; the files indexed at the bottom go deeper.
 
 ---
 
@@ -30,22 +30,22 @@ Essential rules for every session. Read the files listed at the bottom for deepe
 - Functions either return a value or cause a side effect — not both (`coding-conventions.md` → "Command-Query Separation").
 - Don't mutate inputs. Return new values (`coding-conventions.md` → "Immutability Preference").
 - One concept, one definition. Duplicated *knowledge* — a rule, value, type, calculation — is fixed immediately; duplicated *shape* waits for the third use. Derive types from the schema that validates them; never restate them beside it (`coding-conventions.md` → "One Concept, One Definition").
-- **Prefer enforcement over instruction.** A rule in a doc asks the next session to remember it; a type, a schema, a lint rule, or a test makes the system prove it. Where a rule is mechanically checkable, add the check rather than another sentence — a rule broken twice was never enforceable as prose. A test that greps prose is not that check — it checks words, not behaviour; enforce in a script, type or schema (`testing-conventions.md` → "Philosophy").
+- **Prefer enforcement over instruction.** A rule in a doc asks the next session to remember it; a type, schema, lint rule or test makes the system prove it. Where a rule is mechanically checkable, add the check rather than another sentence — a rule broken twice was never enforceable as prose. A test grepping prose checks words, not behaviour — enforce in a script, type or schema (`testing-conventions.md` → "Philosophy").
 
 ## Testing
 
-- TDD for every functional change: write the test first → confirm red → implement → confirm green → commit. A principle, so no project scales it down; the one exemption is a prototype, while it stays one (`discovery-conventions.md` → "A Prototype Is Built to Be Thrown Away", `testing-conventions.md` → "Philosophy").
+- TDD for every functional change: write the test first → confirm red → implement → confirm green → commit. No project scales it down; the one exemption is a prototype, while it stays one (`discovery-conventions.md` → "A Prototype Is Built to Be Thrown Away", `testing-conventions.md` → "Philosophy").
 - Every bug fix starts with a failing test that reproduces it — red → fix → green. The test stays as a permanent guard (`testing-conventions.md` → "Philosophy").
 - After implementing, run the scoped suite automatically, as part of the TDD cycle (`testing-conventions.md` → "Philosophy").
 - Keep test output lean by default (summary + failures only); add verbosity temporarily when troubleshooting, then revert (`testing-conventions.md` → "Test Output").
-- **Stop what you started.** A server, database, container stack or emulator you spun up to test gets stopped when you're done, in the same turn you finish. Handing the cleanup to the user ("it's still running if you want it") is not doing it (`testing-conventions.md` → "Background Process Cleanup").
+- **Stop what you started.** A server, database, container stack or emulator you spun up to test gets stopped in the same turn you finish. Handing the cleanup to the user ("it's still running if you want it") is not doing it (`testing-conventions.md` → "Background Process Cleanup").
 
 ## Git
 
-- **Commit freely as work progresses — don't wait to be asked.** This overrides any assistant default of committing only on request. Commits are local, reversible, and the audit trail of how a change came to be; withholding them loses history for no safety benefit. One commit per logical unit, as it completes, rather than one at the end (`git-conventions.md` → "Committing").
+- **Commit freely as work progresses — don't wait to be asked.** This overrides any assistant default of committing only on request. Commits are local and reversible; withholding them loses history for no safety benefit. One commit per logical unit, as it completes (`git-conventions.md` → "Committing").
 - Atomic commits. Imperative mood, sentence case: `Add`, `Fix`, `Update`, `Remove` (`git-conventions.md` → "Committing").
-- Stage specific files. Never `git add .`, `git add -A`, or `git commit -a` — the index is one shared staging area, so a swept commit silently carries off whatever another session or window had staged. Stage and commit in the same turn (`git-conventions.md` → "Committing").
-- **Never push without approval if that push can trigger a deploy or lands on a branch others work from.** Confirm the push specifically, even when told to "ship it." A push that can do neither is sync rather than release and needs no approval. **Anything ambiguous — no documented deploy trigger, or any doubt — resolves to asking; unknown counts as "can deploy."** The deploy-trigger column of the project's Environments block is what decides (`git-conventions.md` → "Pushing", `environment-conventions.md` → "Document the Environments Before You Need Them").
+- Stage specific files. Never `git add .`, `git add -A`, or `git commit -a` — the index is one shared staging area, so a swept commit silently carries off whatever another session staged. Stage and commit in the same turn (`git-conventions.md` → "Committing").
+- **Never push without approval if that push can trigger a deploy or lands on a branch others work from.** Confirm the push specifically, even when told to "ship it." A push that can do neither is sync and needs none. **Anything ambiguous — no documented deploy trigger, or any doubt — resolves to asking; unknown counts as "can deploy."** The project's Environments block's deploy-trigger column decides (`git-conventions.md` → "Pushing", `environment-conventions.md` → "Document the Environments Before You Need Them").
 
 ## Security
 
@@ -70,6 +70,7 @@ Essential rules for every session. Read the files listed at the bottom for deepe
 - Review every AI-generated diff like a junior engineer's PR — read it before shipping (`coding-conventions.md` → "Review AI Output Like a Junior Engineer's PR").
 - **Verify an API against the installed version, not from memory.** The repo's version may postdate training data; read the installed package's docs or source before calling it — recall is how a plausible, wrong call gets written.
 - Don't delegate to AI: architectural decisions, security design, product judgment (`coding-conventions.md` → "What Not to Delegate to AI").
+- **A commit carries the AI co-authorship trailer iff agent output is in its diff** — for provenance; never rewrite history to add one (`ai-use-conventions.md` → "Attribution").
 - **Document what you learned in the same change, without being asked.** A non-obvious
   mechanism, a disproved theory, a "flake" that was real, a rule that misled you — record it
   when understood, not at the end; if the human has to prompt for it, the process
@@ -112,7 +113,7 @@ A ladder's top rung is the target; lower rungs are named scale-downs.
 
 ## The Lifecycle
 
-Covers the whole path from idea to retirement, not just the code in the middle. Phases are **not sequential gates** — discovery and measurement run continuously, delivery loops back constantly. The list makes a skipped phase visible: reaching Build with no evidence, or Deliver with no way to move a customer's data, skipped something expensive.
+Covers idea to retirement, not just the code in the middle. Phases are **not sequential gates** — discovery and measurement run continuously, delivery loops back constantly. The list makes a skipped phase visible: Build reached with no evidence, or Deliver with no way to move a customer's data.
 
 | Phase | Question it answers | Files |
 |---|---|---|
@@ -176,6 +177,7 @@ Read on demand (all live alongside this file):
 
 **AI & tooling**
 - **Agent sessions** (long tasks, subagents, handoff) → `agent-session-conventions.md`
+- **AI use** (attribution, acceptable use) → `ai-use-conventions.md`
 - **Building AI features** (evals, grounding, redaction, guardrails) → `ai-product-conventions.md`
 - **MCP setup** (token security, secret-store pattern) → `mcp-conventions.md`
 - **Model config** (alias mapping, settings precedence) → `claude-code-model-config.md`
