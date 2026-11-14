@@ -168,19 +168,23 @@ run_missing_workspace_case() {
   rm -rf "$tmp"
 }
 
-# $1 names the case; $2 is the fixture-relative path of the file made unreadable.
+# $1 names the case; $2 is the fixture-relative path of the file made unreadable; $3 is
+# the fixture-relative workspace to scan. A workspace that excludes the conventions dir
+# keeps the path-reference pass away from the locked file, so the bare-filename pass is
+# the only one that can refuse.
 run_unreadable_case() {
-  local name="$1" locked_rel="$2"
+  local name="$1" locked_rel="$2" workspace_rel="$3"
   local tmp conventions locked out status
   tmp="$(mktemp -d)"
   conventions="$tmp/ai-building-conventions"
   make_conventions_dir "$conventions"
+  mkdir -p "$tmp/$workspace_rel"
   locked="$tmp/$locked_rel"
   mkdir -p "$(dirname "$locked")"
   printf 'See `ai-building-conventions/CONVENTIONS.md`.\n' >"$locked"
   chmod 000 "$locked"
 
-  out="$("$CHECKER" "$conventions" "$tmp" 2>&1)"
+  out="$("$CHECKER" "$conventions" "$tmp/$workspace_rel" 2>&1)"
   status=$?
 
   if [ -r "$locked" ]; then
@@ -195,9 +199,9 @@ run_unreadable_case() {
 
 run_missing_workspace_case
 run_unreadable_case "refuses when a file in the conventions dir cannot be read" \
-  'ai-building-conventions/locked.md'
+  'ai-building-conventions/locked.md' 'separate-workspace'
 run_unreadable_case "refuses when a file in the workspace cannot be read" \
-  'some-project/CLAUDE.md'
+  'some-project/CLAUDE.md' '.'
 
 # --- Reporting ------------------------------------------------------------------------
 
