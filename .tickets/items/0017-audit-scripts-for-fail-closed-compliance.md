@@ -2,8 +2,8 @@
 id: "0017"
 title: Audit this repo's scripts for compliance with "a security control that cannot run blocks"
 type: chore
-next: verify
-status: in-progress
+next:
+status: done
 qa_level: verify
 size: s
 created: 2026-09-26
@@ -15,9 +15,10 @@ expects:
   - scripts/check-convention-links.sh
   - scripts/check-core-drift.sh
   - scripts/check-machine-specifics.sh
-claimed_by: "bbd7"
-claimed_at: 2026-11-14T22:13:57Z
+claimed_by:
+claimed_at:
 touches:
+closed: 2026-11-14
 ---
 
 ## Problem
@@ -60,11 +61,11 @@ fail-open-vs-intentional question is item 0013's, a design decision rather than 
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given this ticket's Notes & decisions, when read, then each of the three named scripts
+- [x] AC1 — Given this ticket's Notes & decisions, when read, then each of the three named scripts
       has a stated verdict: blocks correctly, fixed, or not-applicable-with-reason.
-- [ ] AC2 — Given any script fixed under FR2, when its `.test.sh` runs, then a new case exercises
+- [x] AC2 — Given any script fixed under FR2, when its `.test.sh` runs, then a new case exercises
       the failure condition and asserts the refusal.
-- [ ] AC3 — Given the full `unit` command, when it runs after this ticket's changes, then it is
+- [x] AC3 — Given the full `unit` command, when it runs after this ticket's changes, then it is
       green.
 
 ## QA plan
