@@ -2,6 +2,7 @@
 
 | ID | Title | Type | QA | Closed | Item |
 |------|-------|------|----|--------|------|
+| 0010 | Add conventions for working with Claude itself | feature | verify | 2026-11-14 | [items/0010-add-conventions-for-working-with-claude-itself.md](items/0010-add-conventions-for-working-with-claude-itself.md) |
 | 0017 | Audit this repo's scripts for compliance with "a security control that cannot run blocks" | chore | verify | 2026-11-14 | [items/0017-audit-scripts-for-fail-closed-compliance.md](items/0017-audit-scripts-for-fail-closed-compliance.md) |
 | 0013 | Decide check-commit-identity.sh's contract for pre-existing violations | bug | unit | 2026-11-14 | [items/0013-decide-check-commit-identitys-contract-for-preexisting-violations.md](items/0013-decide-check-commit-identitys-contract-for-preexisting-violations.md) |
 | 0012 | Decide whether TDD keeps its "no exceptions" framing | chore | verify | 2026-11-14 | [items/0012-decide-whether-tdd-keeps-no-exceptions.md](items/0012-decide-whether-tdd-keeps-no-exceptions.md) |

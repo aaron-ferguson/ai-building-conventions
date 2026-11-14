@@ -2,8 +2,8 @@
 id: "0010"
 title: Add conventions for working with Claude itself
 type: feature
-next: verify
-status: in-progress
+next:
+status: done
 qa_level: verify
 size: l
 created: 2026-08-26
@@ -15,10 +15,11 @@ expects:
   - CONVENTIONS_CORE.md
   - README.md
   - claude-code-model-config.md
-claimed_by: "fdd6"
-claimed_at: 2026-11-14T22:25:15Z
+claimed_by:
+claimed_at:
 touches:
 ac_digest: AC1=313280bf AC2=106f33ec AC3=818f8777 AC4=a6efc60e AC5=869a99c5 AC6=a3d05699 AC7=a665b5b0 AC8=ab2caf9b AC9=715655a2
+closed: 2026-11-14
 ---
 
 ## Problem
@@ -96,27 +97,27 @@ Decided 2026-11-08 by `/design` (see *Notes & decisions*). FR1–FR6 hold as fir
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given `agent-session-conventions.md`, when read, then each of context management,
+- [x] AC1 — Given `agent-session-conventions.md`, when read, then each of context management,
       subagent use, and session handoff is covered by at least one rule that states the failure
       it prevents.
-- [ ] AC2 — Given each rule in the new file, when tested against FR4, then none depends on a named
+- [x] AC2 — Given each rule in the new file, when tested against FR4, then none depends on a named
       UI affordance, keyboard shortcut, slash command, or flag. Citing a skill by name under FR9 is
       not an affordance and does not fail this.
-- [ ] AC3 — Given the `ai-building-tools` skills, when the new content is compared against them,
+- [x] AC3 — Given the `ai-building-tools` skills, when the new content is compared against them,
       then no workflow they implement is restated here, each is cited where relevant, and every
       citation presents it as one implementation rather than a requirement.
-- [ ] AC4 — Given `CONVENTIONS_CORE.md`, when its index is read, then `agent-session-conventions.md`
+- [x] AC4 — Given `CONVENTIONS_CORE.md`, when its index is read, then `agent-session-conventions.md`
       appears under **AI & tooling** with a trigger, and the AI Workflow section gains at most one
       bullet pointing to it.
-- [ ] AC5 — Given the two testing rules about mis-verified work, when the new file is read, then
+- [x] AC5 — Given the two testing rules about mis-verified work, when the new file is read, then
       they are not restated there, the file points to `testing-conventions.md` → "Philosophy",
       and the reason they stay is in *Notes & decisions*.
-- [ ] AC6 — Given the three reviewer references, when *Notes & decisions* is read, then it records
+- [x] AC6 — Given the three reviewer references, when *Notes & decisions* is read, then it records
       what each contributed and what was deliberately left out.
-- [ ] AC7 — Given the new file, when `wc -c` is run on it, then it is at most 6,144 bytes.
-- [ ] AC8 — Given the new file, when its opening is read, then it states the FR8 durability test
+- [x] AC7 — Given the new file, when `wc -c` is run on it, then it is at most 6,144 bytes.
+- [x] AC8 — Given the new file, when its opening is read, then it states the FR8 durability test
       and where a rule that fails it goes instead.
-- [ ] AC9 — Given the change, when `scripts/check-machine-specifics.sh`,
+- [x] AC9 — Given the change, when `scripts/check-machine-specifics.sh`,
       `scripts/check-commit-identity.sh` and `scripts/check-core-drift.sh` are run, then all three
       pass, and when `scripts/check-convention-links.sh` is run, then it reports no unresolved
       reference to `agent-session-conventions.md` and none this change introduced.
@@ -276,3 +277,45 @@ Level: `verify` (frontmatter; QA plan agrees). Unit suite per file, same session
 | NFR Dependencies | No vendor UI named | holds; prose only |
 | Always-on pass | `281aa3e` merged the API-version and Don't-delegate bullets in `CONVENTIONS_CORE.md:71` | **fail** |
 
+
+### Round 2 — verify 2026-11-14 (token fdd6) — PASS
+
+Conventions: `.` (repo root, `config.yml` `conventions.path`)
+Level: `verify` (frontmatter; QA plan agrees). Commands run, verbatim:
+`for t in scripts/*.test.sh hooks/*.test.sh; do "$t"; echo "$t exit $?"; done` — all seven exit 0;
+`scripts/check-machine-specifics.sh`, `scripts/check-commit-identity.sh`, `scripts/check-core-drift.sh` — exit 0;
+`scripts/check-convention-links.sh` — `3 unresolved reference(s)`, all `CONVENTIONS_COR.md` quoted in
+`.tickets/items/` 0006, 0011, 0017; zero naming `agent-session-conventions.md`.
+`./next --ac-digest 0010 --check` → `0010: ac_digest matches`. Tree at Step 2: clean (`git status --porcelain` empty).
+Every tick below is this round's own; the round-1 table above is not relied on.
+
+Clause table (AC → clause → guard):
+- AC1 Given the file / each of context, subagent, handoff / ≥1 rule stating its failure → read: Context "late work that quietly breaks an early constraint"; Delegation "confident answer to a different question"; Handoff "re-derives the work or, worse, contradicts it".
+- AC2 each rule / no UI affordance, shortcut, slash command, flag → `grep -n -i -E '(^| )/[a-z]+|--[a-z]|shortcut|ctrl|cmd\+|button|menu'` → no hits; walked rule by rule.
+- AC3 no workflow restated / cited / as one implementation → closing paragraph "One implementation, not a requirement" names `queue`, `develop`, `verify`, `sprint`; no steps restated.
+- AC4 index under AI & tooling with trigger / AI Workflow gains ≤1 bullet → `CONVENTIONS_CORE.md:179`; AI Workflow bullets 4 at `281aa3e^`, 5 at HEAD (the +1 is 0011's attribution bullet), 0 added by 0010; `grep -c '^- Don.t delegate to AI'` → 1 (round-1 regression fixed by `ed8c33a`).
+- AC5 not restated / points to testing → "Philosophy" / reason in Notes → Delegation bullet 4; design note *AC5, why the testing rules stay*.
+- AC6 each reference's contribution and omission → Notes, three sub-bullets.
+- AC7 `wc -c` ≤ 6,144 → 4524.
+- AC8 opening states the test and where failures go → paragraph 2 ("goes in the project's `CLAUDE.md` or a skill").
+- AC9 three checks pass / links: no `agent-session` unresolved, none introduced → see commands above.
+
+| AC | Evidence | Mutation (restored by path, control green) | Result |
+|---|---|---|---|
+| AC1 | read `agent-session-conventions.md` | — (judgement) | pass |
+| AC2 | grep above, no hits; rule walk | — (judgement) | pass |
+| AC3 | closing paragraph | — (judgement) | pass |
+| AC4 | index line at `:179`; bullet count | delete index line → `grep -c agent-session-conventions.md CONVENTIONS_CORE.md` 1→0; re-merge `gets written.\n- Don` → bullet count 1→0 | pass |
+| AC5 | Delegation section pointer | — (judgement) | pass |
+| AC6 | Notes | — (judgement) | pass |
+| AC7 | `wc -c` = 4524 | append 2000 bytes → 6524 > 6144 | pass |
+| AC8 | opening paragraph | — (judgement) | pass |
+| AC9 | four checks as above | delete the file → links check reports 15 `agent-session-conventions.md` refs; restored → 0 | pass |
+| NFR Documentation | each rule names its failure; 7 cited anchors grepped as headings, all exist | no check names it — prose only | holds, unguarded |
+| NFR Privacy | "Secrets and restricted data never enter context" cites both files | prose only | holds, unguarded |
+| NFR Performance | index line only, no new core bullet; core 18,577 bytes | prose only | holds, unguarded |
+| NFR Dependencies | no vendor UI named (AC2 grep) | AC2 grep | holds |
+| Always-on | core diff since `281aa3e` read; the merged-bullet regression is gone | M3 above | pass |
+
+Known gap (not this ticket's): `check-core-drift.sh` stays green with the bullet re-merged; parked in `FINDINGS.md` already.
+Advisory: dirty set at Step 2 empty → not advisory.
