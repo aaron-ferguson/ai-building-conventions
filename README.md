@@ -104,10 +104,12 @@ That last one is the point: macOS is case-insensitive, so a wrong-case path work
 
 ## Adopting the hooks
 
-`hooks/block-sweeping-git-stage.sh` and `hooks/scan-staged-for-secrets.sh` enforce the
-mechanically checkable rules from `git-conventions.md` and `security-conventions.md` — a
-`PreToolUse` hook on `Bash` that refuses `git add .`/`-A`/`--all`, `git commit -a`/`--all`,
-a bare `git stash`, and a commit whose staged diff contains secret-shaped content. This
+`hooks/block-sweeping-git-stage.sh`, `hooks/scan-staged-for-secrets.sh` and
+`hooks/block-destructive-git-commands.sh` enforce the mechanically checkable rules from
+`git-conventions.md` and `security-conventions.md` — a `PreToolUse` hook on `Bash` that
+refuses `git add .`/`-A`/`--all`, `git commit -a`/`--all`, a bare `git stash`, a commit
+whose staged diff contains secret-shaped content, and the *Destructive Commands* (force
+push, `reset --hard`, `--no-verify`, amending a pushed commit, rebasing a tracked branch). This
 repo wires them in its own `.claude/settings.json`, so it enforces its own rules on
 itself.
 

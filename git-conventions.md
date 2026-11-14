@@ -50,6 +50,8 @@ The following require explicit user request before execution:
 
 Never use these as shortcuts around failing hooks or unexpected state. Investigate the root cause instead.
 
+Enforced by `hooks/block-destructive-git-commands.sh` where that hook is wired in (see `README.md` → "Adopting the hooks"). It reads "published" and "shared" from the local upstream tracking ref: an amend is refused once HEAD is on the upstream, a rebase whenever the branch has one. It also refuses the `+<refspec>` spelling of a force push and `git commit -n`. The person can still run any of these themselves.
+
 ## Branch Management
 
 Branching *strategy* is a **preference, not a principle** — trunk-based, feature-branch, and GitFlow are all defensible, and none is strictly better for every context. The default below is the general-repo choice; a company profile or a project's CLAUDE.md may override it (`CONVENTIONS_CORE.md` → "How overrides work"). What does *not* flex is the pushing/destructive-command discipline above — that's principle-level.
