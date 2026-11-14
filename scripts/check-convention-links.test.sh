@@ -135,6 +135,70 @@ run_path_case "flags an import path to a file that does not exist" 1 \
 run_path_case "resolves a nested path reference" 0 \
   'Copy `ai-building-conventions/companies/_template.md` into the company repo.'
 
+# --- Refusing when the check cannot run (0017) ----------------------------------------
+#
+# An all-clear over files the scan never read, or over a workspace it never entered, says
+# "every link resolves" about references nobody examined.
+
+assert_refusal() {
+  local name="$1" status="$2" out="$3" expected_substring="$4"
+  printf '%s\n' "$name"
+  if [ "$status" -ne 2 ]; then
+    fail "expected exit 2, got $status. Output:
+$out"
+  elif ! printf '%s' "$out" | grep -qF "$expected_substring"; then
+    fail "expected output to contain '$expected_substring'. Output:
+$out"
+  else
+    pass
+  fi
+}
+
+run_missing_workspace_case() {
+  local tmp conventions out status
+  tmp="$(mktemp -d)"
+  conventions="$tmp/ai-building-conventions"
+  make_conventions_dir "$conventions"
+
+  out="$("$CHECKER" "$conventions" "$tmp/no-such-workspace" 2>&1)"
+  status=$?
+
+  assert_refusal "refuses a workspace dir that does not exist" "$status" "$out" \
+    'workspace dir not found'
+  rm -rf "$tmp"
+}
+
+# $1 names the case; $2 is the fixture-relative path of the file made unreadable.
+run_unreadable_case() {
+  local name="$1" locked_rel="$2"
+  local tmp conventions locked out status
+  tmp="$(mktemp -d)"
+  conventions="$tmp/ai-building-conventions"
+  make_conventions_dir "$conventions"
+  locked="$tmp/$locked_rel"
+  mkdir -p "$(dirname "$locked")"
+  printf 'See `ai-building-conventions/CONVENTIONS.md`.\n' >"$locked"
+  chmod 000 "$locked"
+
+  out="$("$CHECKER" "$conventions" "$tmp" 2>&1)"
+  status=$?
+
+  if [ -r "$locked" ]; then
+    printf '%s\n' "$name"
+    fail "fixture is still readable after chmod 000 (running as root?), so this case proves nothing"
+  else
+    assert_refusal "$name" "$status" "$out" 'could not scan'
+  fi
+  chmod 644 "$locked"
+  rm -rf "$tmp"
+}
+
+run_missing_workspace_case
+run_unreadable_case "refuses when a file in the conventions dir cannot be read" \
+  'ai-building-conventions/locked.md'
+run_unreadable_case "refuses when a file in the workspace cannot be read" \
+  'some-project/CLAUDE.md'
+
 # --- Reporting ------------------------------------------------------------------------
 
 printf '\n%d passed, %d failed\n' "$PASSED" "$FAILED"

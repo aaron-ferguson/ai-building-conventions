@@ -12,14 +12,15 @@
 #   workspace_dir    defaults to the conventions dir's parent; scanned for path-shaped
 #                    references into the conventions dir from other repos
 #
-# Exits non-zero on the first run that finds any unresolved reference.
+# Exits 1 when any reference is unresolved; exits 2 when the check cannot run — a missing
+# dir, or a file grep could not read — since an all-clear over unread files is no all-clear.
 
 set -uo pipefail
 
 readonly REPO_DIR_NAME="ai-building-conventions"
 
 usage() {
-  sed -n '3,16p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+  sed -n '3,17p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
 }
 
 if [ "${1:-}" = "-h" ] || [ "${1:-}" = "--help" ]; then
@@ -42,6 +43,24 @@ if [ "$#" -gt 0 ]; then
 else
   workspace_dirs=("$(dirname "$conventions_dir")")
 fi
+
+# A named workspace the scan never enters would otherwise be reported as "all resolve".
+for workspace in "${workspace_dirs[@]}"; do
+  if [ ! -d "$workspace" ]; then
+    printf 'error: workspace dir not found: %s\n' "$workspace" >&2
+    exit 2
+  fi
+done
+
+# grep exits 1 for "no match" and 2 for "could not read something"; under pipefail that
+# status survives the sed/tr after it. The second is not an all-clear, so refuse.
+refuse_if_unscanned() {
+  local status="$1" dir="$2"
+  [ "$status" -le 1 ] && return 0
+  printf 'error: could not scan every file under %s (grep exit %d) — refusing to report links clean\n' \
+    "$dir" "$status" >&2
+  exit 2
+}
 
 # The authority on what exists, listed once. Comparisons are literal and whole-line, so
 # they stay case-sensitive on a case-insensitive filesystem — which `[ -f ]` would not.
@@ -92,16 +111,19 @@ is_link() {
 
 printf 'Checking bare filename references inside %s\n' "$conventions_dir"
 
-while IFS=: read -r file name; do
-  [ -z "${name:-}" ] && continue
-  is_link "$name" || continue
-  exists "$name" || report "$name" "$file"
-done < <(
+bare_refs="$(
   cd "$conventions_dir" &&
     grep -roE '`[A-Za-z0-9_.-]+\.md`' --include='*.md' . |
     sed 's|^\./||' |
     tr -d '`'
-)
+)"
+refuse_if_unscanned "$?" "$conventions_dir"
+
+while IFS=: read -r file name; do
+  [ -z "${name:-}" ] && continue
+  is_link "$name" || continue
+  exists "$name" || report "$name" "$file"
+done <<<"$bare_refs"
 
 # --- Pass 2: path-shaped references from anywhere in the workspace ---------------------
 #
@@ -109,21 +131,23 @@ done < <(
 # regardless of what precedes the repo directory name.
 
 for workspace in "${workspace_dirs[@]}"; do
-  [ -d "$workspace" ] || continue
   workspace="$(cd "$workspace" && pwd)"
   printf 'Checking path references into %s from %s\n' "$REPO_DIR_NAME" "$workspace"
 
-  while IFS=: read -r file ref; do
-    [ -z "${ref:-}" ] && continue
-    exists "$ref" || report "$REPO_DIR_NAME/$ref" "$file"
-  done < <(
+  path_refs="$(
     cd "$workspace" &&
       grep -roE "$REPO_DIR_NAME/[A-Za-z0-9_./-]+\.md" \
         --include='*.md' --include='*.yml' --include='*.yaml' --include='*.json' \
         --exclude-dir='.git' --exclude-dir='node_modules' . |
       sed 's|^\./||' |
       sed "s|:.*$REPO_DIR_NAME/|:|"
-  )
+  )"
+  refuse_if_unscanned "$?" "$workspace"
+
+  while IFS=: read -r file ref; do
+    [ -z "${ref:-}" ] && continue
+    exists "$ref" || report "$REPO_DIR_NAME/$ref" "$file"
+  done <<<"$path_refs"
 done
 
 # --- Result ---------------------------------------------------------------------------
