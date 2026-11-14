@@ -2,8 +2,8 @@
 id: "0011"
 title: Add a legal and acceptable-use convention for AI-assisted work
 type: feature
-next: verify
-status: in-progress
+next: queue
+status: ready
 qa_level: verify
 size: m
 created: 2026-08-26
@@ -16,8 +16,8 @@ expects:
   - git-conventions.md
   - companies/_template.md
   - CONVENTIONS_CORE.md
-claimed_by: "6561"
-claimed_at: 2026-11-14T22:26:37Z
+claimed_by:
+claimed_at:
 touches:
 ac_digest: AC1=0252c6a9 AC2=276e296e AC3=83c7806d AC4=e95b0252 AC5=be3920dc AC6=89643037 AC7=d3b75f0b AC8=58329dd6 AC9=a6e763d1 AC10=7e8c270b AC11=75d3e15a
 ---
@@ -252,3 +252,62 @@ Derived from the decision of 2026-11-14 (R1–R5, *Notes & decisions*).
   change's. Parked in `FINDINGS.md` (`2a9c1db`) as still needing a row.
 - **AC3/AC10, reasoned:** the copyright sentence says "unsettled question" and "takes no position on
   what the law is"; nothing names an employer, client, or internal tool.
+- **Verify 2026-11-14 (token 6561) — FAIL on AC11 only; stale contract, back to `queue`.**
+  AC1–AC10 pass on this round's own evidence (*QA evidence*). AC11 reads "each exits green", and
+  `scripts/check-convention-links.sh` exits 1 with `3 unresolved reference(s)`, every one a workspace path to the core's
+  filename with its final `E` dropped, quoted as prose in a ticket file:
+  0006 (introduced `48bd45a`, 14:56:36), 0017 (`9a45196`, 15:15:56) and **this item's own build
+  note** (`9434d2e`, its *Checks (AC11)* bullet).
+  The design pass's reachability claim (*Detector run on paper*, `b7aca12`, 14:56:16) was true when
+  written; 0006's and 0017's evidence commits landed after it, so the AC as written now requires
+  editing two items this ticket does not own, one of them `done`. Neither pass nor fail is honest
+  against that wording, so the contract goes back to `queue` to re-scope AC11 — not re-specified
+  here. **Constraint for the re-entry, whatever the new scope:** this item's own prose must not add
+  an unresolved reference; `9434d2e` did, so its quoted path is reworded so the links check no longer
+  counts it, and nothing else in the conventions changes. The underlying checker behaviour is
+  already parked (`FINDINGS.md`, 2026-11-14, develop 0010/0011/0015 gate).
+
+## QA evidence
+
+### Verify 2026-11-14 (token 6561) — FAIL (AC11)
+
+Conventions: `.` (repo root, `config.yml` `conventions.path`)
+Level: `verify` (frontmatter; QA plan agrees). Commands run, verbatim:
+`for t in scripts/*.test.sh hooks/*.test.sh; do "$t"; echo "$t exit $?"; done` — all seven exit 0;
+`scripts/check-machine-specifics.sh`, `scripts/check-commit-identity.sh`, `scripts/check-core-drift.sh` — exit 0;
+`scripts/check-convention-links.sh` — exit 1, `3 unresolved reference(s)`.
+`./next --ac-digest 0011 --check` → `0011: ac_digest matches`. Tree at Step 2: clean.
+
+Clause table (AC → clause → guard):
+- AC1 attribution rule / reason (provenance and honest attribution) / at the point of the rule → first Attribution bullet, sentence 2.
+- AC2 three FR3 cases / each answered, matching → sub-bullets: end-to-end → trailer; review only → no trailer; reformat → trailer.
+- AC3 copyright / stated unsettled / asserts nothing about the law → "an unsettled question, and this rule takes no position on what the law is".
+- AC4 principle / company may tighten not remove / degree not recorded / and why → bullets 3 and 4 (three reasons given).
+- AC5 trailer as a form / earlier spellings conformant / history not rewritten → bullet 2.
+- AC6 three FR7 rules / cites security and privacy rather than restating → Acceptable Use bullets 1–3; cites `data-privacy-conventions.md` → "Redact Before Data Leaves Your Boundary", `security-conventions.md` → "Production Access Is Least-Privilege", "Secrets Never Touch the Repo" (all headings exist, grepped).
+- AC7 co-authorship is a pointer / literal rule gone → `git-conventions.md:22`; `git grep 'Co-Authored-By: Claude' -- ':!.tickets'` exit 1 (no hits).
+- AC8 §2 sanctioned-uses slot / stricter-only attribution slot → `companies/_template.md` §2, last two bullets.
+- AC9 AI Workflow attribution bullet citing the file / index line with trigger → `CONVENTIONS_CORE.md:73`, `:180`.
+- AC10 no employer/client/policy/internal tooling; no vendor as required value → read by hand; `grep -i 'claude|anthropic|openai' ai-use-conventions.md` → no hits.
+- AC11 four checks / each exits green → links check exit 1.
+
+| AC | Evidence | Mutation (restored by path, control green) | Result |
+|---|---|---|---|
+| AC1 | read | — (judgement) | pass |
+| AC2 | read | — (judgement) | pass |
+| AC3 | read by hand | — (judgement) | pass |
+| AC4 | read | — (judgement) | pass |
+| AC5 | read | — (judgement) | pass |
+| AC6 | read; anchors grepped | — (judgement) | pass |
+| AC7 | `git grep` no hits | append literal trailer to `git-conventions.md` → 1 hit | pass |
+| AC8 | read | delete *Sanctioned uses* line → 0 hits | pass |
+| AC9 | grep | delete core lines naming the file → 0 hits | pass |
+| AC10 | read by hand; vendor grep empty | — (judgement) | pass |
+| AC11 | machine-specifics 0, commit-identity 0, core-drift 0; **links exit 1**: the core's name minus its final `E`, quoted in items 0006, 0011, 0017 | delete `ai-use-conventions.md` → 32 `ai-use-conventions.md` refs unresolved; restored → 0 | **fail** (contract unreachable as worded; see Notes) |
+| NFR Privacy | egress cited, not restated; no company policy | prose only | holds, unguarded |
+| NFR Security | cites least-privilege and secrets sections | prose only | holds, unguarded |
+| NFR Documentation | cites, reasons in same change | prose only | holds, unguarded |
+| NFR Deprecation | "earlier spelling remain conformant … never rewritten" | prose only | holds, unguarded |
+| Always-on | `git show c57e94b -- CONVENTIONS_CORE.md` read: compressions keep each rule; only the commit-freely bullet's "audit trail" clause of reasoning dropped | — | holds |
+
+Advisory: dirty set at Step 2 empty → not advisory.
