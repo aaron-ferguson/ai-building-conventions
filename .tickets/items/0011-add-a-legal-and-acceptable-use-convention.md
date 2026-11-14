@@ -3,7 +3,7 @@ id: "0011"
 title: Add a legal and acceptable-use convention for AI-assisted work
 type: feature
 next: develop
-status: ready
+status: in-progress
 qa_level: verify
 size: m
 created: 2026-08-26
@@ -16,9 +16,13 @@ expects:
   - git-conventions.md
   - companies/_template.md
   - CONVENTIONS_CORE.md
-claimed_by:
-claimed_at:
+claimed_by: "969e"
+claimed_at: 2026-11-14T22:17:54Z
 touches:
+  - ai-use-conventions.md
+  - git-conventions.md
+  - companies/_template.md
+  - CONVENTIONS_CORE.md
 ac_digest: AC1=0252c6a9 AC2=276e296e AC3=83c7806d AC4=e95b0252 AC5=be3920dc AC6=89643037 AC7=d3b75f0b AC8=58329dd6 AC9=a6e763d1 AC10=7e8c270b AC11=75d3e15a
 ---
 
