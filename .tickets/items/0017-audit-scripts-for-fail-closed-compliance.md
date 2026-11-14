@@ -99,7 +99,7 @@ fail-open-vs-intentional question is item 0013's, a design decision rather than 
   | Failure point | Before | After | Evidence |
   |---|---|---|---|
   | target dir missing | blocks (exit 2) | unchanged | reasoned |
-  | `grep -r` hits an unreadable file (grep exit 2) | **allows silently** — stderr line, then "No machine-specific paths found.", exit 0 | blocks, exit 2, "could not scan" | run: new case `refuses when a file cannot be read` red at HEAD~, green after `34c6efe` |
+  | `grep -r` hits an unreadable file (grep exit 2) | **allows silently** — stderr line, then "No machine-specific paths found.", exit 0 | blocks, exit 2, "could not scan" | run: new case `refuses when a file cannot be read` red before `34c6efe`, green after it |
   | `grep` absent from PATH (exit 127) | allows silently (empty output) | blocks — same `> 1` status check | reasoned |
 
   **`check-convention-links.sh` — FIXED.** Not a gate on a live action, but its failure mode is the
@@ -110,7 +110,7 @@ fail-open-vs-intentional question is item 0013's, a design decision rather than 
   |---|---|---|---|
   | conventions dir missing | blocks (exit 2) | unchanged | reasoned |
   | named workspace dir missing | **allows silently** (`[ -d ] \|\| continue`) | blocks, exit 2, "workspace dir not found" | run: new case |
-  | pass 1 grep hits an unreadable file | **allows silently** — "All convention links resolve." | blocks, exit 2, "could not scan" | run: new case, isolated in `bdb…`-era follow-up commit so pass 2 cannot mask it |
+  | pass 1 grep hits an unreadable file | **allows silently** — "All convention links resolve." | blocks, exit 2, "could not scan" | run: new case, isolated in `c9b5b84` so pass 2 cannot mask it |
   | pass 2 grep hits an unreadable file | **allows silently** | blocks, exit 2 | run: new case |
   | `find` over an unreadable subdir (line 48) | blocks — refs into it read as unresolved, exit 1; message misattributes the cause | unchanged | reasoned |
   | classifier `grep` (`is_link`/`exists`) erroring | reads as "not a link" → skip | unchanged; the known trigger (dash-leading names) is already guarded by `--` and the test harness's tool-error check | reasoned |
