@@ -2,6 +2,7 @@
 
 | ID | Title | Type | QA | Closed | Item |
 |------|-------|------|----|--------|------|
+| 0013 | Decide check-commit-identity.sh's contract for pre-existing violations | bug | unit | 2026-11-14 | [items/0013-decide-check-commit-identitys-contract-for-preexisting-violations.md](items/0013-decide-check-commit-identitys-contract-for-preexisting-violations.md) |
 | 0012 | Decide whether TDD keeps its "no exceptions" framing | chore | verify | 2026-11-14 | [items/0012-decide-whether-tdd-keeps-no-exceptions.md](items/0012-decide-whether-tdd-keeps-no-exceptions.md) |
 | 0016 | Fix scan-staged-for-secrets.sh failing open when cwd exists but isn't a git repo | bug | unit | 2026-11-09 | [items/0016-fix-secret-scan-fail-open-on-a-non-repo-cwd.md](items/0016-fix-secret-scan-fail-open-on-a-non-repo-cwd.md) |
 | 0004 | Enforce the mechanically checkable rules with hooks instead of prose | feature | unit | 2026-09-26 | [items/0004-enforce-the-mechanical-rules-with-hooks.md](items/0004-enforce-the-mechanical-rules-with-hooks.md) |

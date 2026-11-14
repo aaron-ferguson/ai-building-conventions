@@ -2,8 +2,8 @@
 id: "0013"
 title: Decide check-commit-identity.sh's contract for pre-existing violations
 type: bug
-next: verify
-status: in-progress
+next:
+status: done
 qa_level: unit
 close_by: verify
 size: s
@@ -16,10 +16,11 @@ expects:
   - scripts/check-commit-identity.test.sh
   - scripts/check-commit-identity.sh
   - scripts/commit-identity-baseline.txt
-claimed_by: "a99d"
-claimed_at: 2026-11-14T22:06:56Z
+claimed_by:
+claimed_at:
 touches:
 ac_digest: AC1=23093595 AC2=9cfca1bd AC3=0a8982d4 AC4=c8b9631f AC5=d4da13f5 AC6=e2a6bd30 AC7=06c680cd
+closed: 2026-11-14
 ---
 
 ## Problem
@@ -68,30 +69,30 @@ the shipped baseline holds SHAs only, which the header promises and `company: no
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given a repo whose only commit has a disallowed author/committer email and a baseline
+- [x] AC1 — Given a repo whose only commit has a disallowed author/committer email and a baseline
       listing that commit's SHA, when the check runs, then it exits 0 and prints `known`.
       Guard: `scripts/check-commit-identity.test.sh` case "reports but does not fail a violation
       listed in the baseline". Red: drop the `is_baselined` branch.
-- [ ] AC2 — Given the same repo and a baseline listing only an unrelated SHA, when the check runs,
+- [x] AC2 — Given the same repo and a baseline listing only an unrelated SHA, when the check runs,
       then it exits 1 and prints the commit's SHA with `not on an allowed domain`.
       Guard: case "still fails a violation that is not in the baseline". Red: make
       `is_baselined` always succeed.
-- [ ] AC3 — Given a repo whose only commit is on an allowed domain and a baseline listing an
+- [x] AC3 — Given a repo whose only commit is on an allowed domain and a baseline listing an
       unrelated SHA, when the check runs, then it exits 0 and prints `stale baseline entry`.
       Guard: a new case in `scripts/check-commit-identity.test.sh`. Red: exit 1 when `stale` is
       non-zero — the existing stale case stays green under that mutation; this one must not.
-- [ ] AC4 — Given `COMMIT_IDENTITY_BASELINE` pointing at a path that does not exist, when the check
+- [x] AC4 — Given `COMMIT_IDENTITY_BASELINE` pointing at a path that does not exist, when the check
       runs, then it exits 2 and prints `baseline`.
       Guard: case "fails loudly when the baseline file cannot be read". Red: treat a missing
       baseline as empty.
-- [ ] AC5 — Given the shipped `scripts/commit-identity-baseline.txt`, when the test suite runs,
+- [x] AC5 — Given the shipped `scripts/commit-identity-baseline.txt`, when the test suite runs,
       then every line left after stripping `#` comments and blank lines matches `^[0-9a-f]{40}$`.
       Guard: a new assertion in `scripts/check-commit-identity.test.sh`. Red: append a line
       `someone@example.com` to the baseline.
-- [ ] AC6 — Given this repo at the commit under verification, when
+- [x] AC6 — Given this repo at the commit under verification, when
       `scripts/check-commit-identity.sh` runs with no arguments, then it exits 0 and prints
       `No new violations.` Red: a commit authored with a disallowed email.
-- [ ] AC7 — Given only the output of `scripts/check-commit-identity.sh --help`, when a reader who
+- [x] AC7 — Given only the output of `scripts/check-commit-identity.sh --help`, when a reader who
       has not seen this ticket reads it, then they can state that a baselined violation is
       reported but does not fail, why, and that an unreadable baseline exits 2.
 
@@ -107,6 +108,43 @@ the shipped baseline holds SHAs only, which the header promises and `company: no
   - AC6 is the live check `CLAUDE.md` already asks for before finalizing an edit.
   - AC7 is a reading of `--help`; `usage()` prints a fixed line range (`sed -n '3,26p'`), so
     confirm the printed range still ends where the contract does if the header was touched.
+
+## QA evidence
+
+2026-11-14 — verify, token a99d, at `c29a220`. **PASS.**
+
+Conventions: `.` (this repo; `CONVENTIONS_CORE.md` at the root)
+Level `unit`, as configured: `bash -c 'for t in scripts/*.test.sh hooks/*.test.sh; do "$t" || exit 1; done'`
+→ exit 0; tallies pasted: `8 passed, 0 failed` / `11 passed, 0 failed` / `4 passed, 0 failed` /
+`5 passed, 0 failed` / `19 passed, 0 failed` / `11 passed, 0 failed`. No lint/typecheck configured.
+`./next --ac-digest 0013 --check` → `0013: ac_digest matches`.
+Dirty set at start and after the last check: empty, so not advisory. Mutations applied to the
+tracked files (all committed first), each diff confirmed non-empty, each restored by path; control
+`8 passed, 0 failed`, tree clean.
+
+Clause table (reused from the build notes, extended to AC1, AC2, AC4, AC6 and AC7):
+
+| AC | Clause | Guard | Mutation run by verify | Result |
+|---|---|---|---|---|
+| AC1 | exits 0 and prints `known` for a baselined violation | case "reports but does not fail a violation listed in the baseline" | `if is_baselined "$sha"` → `if false` | red, 7/1 |
+| AC2 | exits 1 with SHA and `not on an allowed domain` for a non-baselined violation | case "still fails a violation that is not in the baseline" | `is_baselined` body → `return 0` | red, 5/3 |
+| AC3 | Given only allowed-domain commit + unrelated baseline SHA, exits 0 | new case "does not fail on a stale baseline entry alone" | `[ "$stale" -ne 0 ] && exit 1` | red on the new case and on "passes a commit … allowed domain"; the old stale case stayed green, as the AC says |
+| AC3 | prints `stale baseline entry` | same case's grep | stale `printf` → `:` | red, 6/2 |
+| AC4 | missing baseline exits 2, prints `baseline` | case "fails loudly when the baseline file cannot be read" | readability guard → `if false` | red, exit 1 not 2 |
+| AC5 | every stripped line matches `^[0-9a-f]{40}$` | `assert_shipped_baseline_holds_shas_only` | append `someone@example.com` to the shipped baseline | red, names the line |
+| AC5 | lowercase | same | append an uppercase 40-hex line | red, names the line |
+| AC6 | live check exits 0, prints `No new violations.` | `scripts/check-commit-identity.sh` | not mutated here: a disallowed commit takes the same path AC2's mutation reddens | exit 0, `67 known … (reported, not failing).` / `No new violations.` |
+| AC7 | `--help` alone says baselined is reported-not-failing, why, unreadable exits 2 | read of `--help` output | — (judgement) | met: prints the whole contract paragraph through "block, not silently allow."; range `3,26` ends on the exit line |
+
+NFRs: Security (unreadable blocks) — AC4 mutation red. Privacy (SHAs only) — AC5 mutation red.
+Documentation — AC7 reading. Always-on pass against `CONVENTIONS_CORE.md`: test-only diff, no
+secrets, no new identity data; the fixture email is the script's own allowed domain, already in
+`ALLOWED_DOMAINS`. Other repo checks: `check-machine-specifics.sh` 0, `check-core-drift.sh` 0;
+`check-convention-links.sh` reports `21 unresolved reference(s).`, all in other tickets' items,
+pre-existing and already in `FINDINGS.md` — outside this ticket's evidence set.
+
+Evidence set: `scripts/check-commit-identity.sh`, `scripts/check-commit-identity.test.sh`,
+`scripts/commit-identity-baseline.txt`.
 
 ## Out of scope
 
