@@ -231,3 +231,39 @@ Decided 2026-11-08 by `/design` (see *Notes & decisions*). FR1–FR6 hold as fir
     affordances.
   - The design note's unverified recollection holds: gstack and superpowers **are** skill
     libraries, which is further evidence for the principles-file/skills split.
+- **Verify 2026-11-14 (token dfdb) — FAIL, back to `develop`: `281aa3e` merged two core bullets.**
+  Compressing the API-version bullet in `CONVENTIONS_CORE.md` (AI Workflow) dropped its trailing
+  newline, so line 71 now reads `… a plausible, wrong call gets written.- Don't delegate to AI:
+  architectural decisions, …`. `grep -c "^- Don.t delegate to AI" CONVENTIONS_CORE.md` → `1` at
+  `281aa3e^`, `0` at `281aa3e` and HEAD. The *What Not to Delegate to AI* rule is no longer a bullet
+  of its own in the always-loaded file; `check-core-drift.sh` still passes because the anchor text
+  survives, so nothing caught it. **Constraint:** restore the line break so `- Don't delegate to
+  AI: …` starts its own line again, changing nothing else in that section; the AI Workflow
+  section must then have the same bullets as at `281aa3e^` (AC4, "gains at most one bullet",
+  read as no bullet lost either). +1 byte; the core is 18,584 at HEAD, inside 0012's AC6 budget.
+  Every AC passed on its own terms this round — see *QA evidence*; only this regression fails.
+
+## QA evidence
+
+Conventions: `.` (repo root, `config.yml` `conventions.path`)
+Level: `verify` (frontmatter; QA plan agrees). Unit suite per file, same session:
+`for t in scripts/*.test.sh hooks/*.test.sh; do "$t"; done` — all six exit 0.
+`./next --ac-digest 0010 --check` → `0010: ac_digest matches`. Tree at Step 2: clean.
+
+| AC | How checked | Result |
+|---|---|---|
+| AC1 | Read `agent-session-conventions.md`: Context (losing-the-thread rule names "late work that quietly breaks an early constraint"), Delegation (under-scoped brief → "confident answer to a different question"), Handoff ("re-derives the work or … contradicts it") | pass |
+| AC2 | Walked each rule; `grep -n -i -E '/[a-z]+ \|--[a-z]\|shortcut\|ctrl\|cmd\+\|button\|menu'` on the file → no hits. Opening names compaction/thresholds/subagent types only as excluded examples | pass |
+| AC3 | Closing paragraph cites `queue`, `develop`, `verify`, `sprint` by name as "One implementation, not a requirement"; no step-by-step workflow restated | pass |
+| AC4 | `CONVENTIONS_CORE.md:177` index line under **AI & tooling** with trigger; zero AI Workflow bullets added — **but one lost** (Notes) | **fail** (regression) |
+| AC5 | Delegation section points to `testing-conventions.md` → "Philosophy"; no mutation/fixture rule restated; reason in Notes | pass |
+| AC6 | Notes record contributed/left out for all three. Re-fetched all three (WebFetch, 2026-11-14): gstack = slash-command/skills library with role personas, `/freeze` edit lock, GBrain knowledge base; superpowers = skills framework, 2–5 min tasks, fresh subagent per task + review, TDD, "evidence over claims"; Playbook = 58-chapter TOC incl. memory files, evaluator, plan mode, resume/fork. Characterisations hold | pass |
+| AC7 | `wc -c agent-session-conventions.md` = 4524 ≤ 6144 | pass |
+| AC8 | Opening paragraph states the test (names failure **and** survives renaming) and routes failures to project `CLAUDE.md` or a skill | pass |
+| AC9 | `check-machine-specifics`, `check-commit-identity`, `check-core-drift` exit 0; `check-convention-links.sh \| grep -c agent-session` = 0; its 8 unresolved are all `ai-use-conventions.md` in `.tickets/`, none from this change | pass |
+| NFR Documentation | Each rule states its failure; cites rather than restates (anchors grepped: all 7 exist) | holds |
+| NFR Privacy | "Secrets and restricted data never enter context" cites security/privacy files | holds; prose only |
+| NFR Performance | Index line only, no core bullet; core 18,423 at `281aa3e` | holds |
+| NFR Dependencies | No vendor UI named | holds; prose only |
+| Always-on pass | `281aa3e` merged the API-version and Don't-delegate bullets in `CONVENTIONS_CORE.md:71` | **fail** |
+
