@@ -230,3 +230,29 @@ Derived from the decision of 2026-11-14 (R1–R5, *Notes & decisions*).
   is reachable without touching other items. AC10 was narrowed in this pass: read literally,
   "names a company" would forbid the AI vendor's tooling `CONVENTIONS_CORE.md` already names, which
   FR10 must edit.
+- **Built 2026-11-14 (`develop`, token 969e, commit `c57e94b`).** New `ai-use-conventions.md`
+  (two sections, *Attribution* and *Acceptable Use*). FR2–FR6 are the four Attribution bullets (iff
+  rule + reason + three FR3 cases as sub-bullets; trailer form + earlier spellings conformant + no
+  rewrite; no degree, three reasons; principle, stricter only). FR7 is the first three Acceptable Use
+  bullets; the fourth only cites secrets and "What Not to Delegate". No vendor is named anywhere in
+  the file (AC10, FR6). `git-conventions.md`'s literal trailer block is replaced by a one-line
+  pointer to "Attribution"; `git grep 'Co-Authored-By: Claude'` outside `.tickets/` → no hits (run).
+  `companies/_template.md` §2 gains *Sanctioned uses* and *Attribution policy — stricter only*.
+- **Core (FR10) and its byte budget.** One AI Workflow bullet (`ai-use-conventions.md` →
+  "Attribution") and one *AI & tooling* index line. That added ~290 bytes; `README.md` *Working on the
+  conventions themselves* holds the core at or under its count, so it was recovered by
+  meaning-preserving compression elsewhere in the core: the commit-freely bullet's reasoning, the push
+  bullet's "sync" and deploy-trigger clauses, the enforcement bullet's grep sentence, the TDD bullet's
+  "A principle, so", the stage-files and stop-what-you-started bullets, the lifecycle paragraph and
+  the opening line. Result 18,582 bytes against 18,585 at claim (run). Verify should read that diff
+  (`git show c57e94b -- CONVENTIONS_CORE.md`) for a lost meaning, as the 0010 bounce shows the risk.
+- **Checks (AC11), run after the commit:** `check-machine-specifics`, `check-commit-identity`,
+  `check-core-drift` exit 0; all six `*.test.sh` exit 0. `check-convention-links` **exits 1 with 2
+  unresolved**, down from 17+ — every `ai-use-conventions.md` reference now resolves. The 2 are
+  `ai-building-conventions/CONVENTIONS_COR.md` quoted in **0006** (line 248, QA evidence, `next:
+  verify`, `status: waiting`, unheld) and **0017** (line 195, `done`) — a deliberate mutation quoted as
+  evidence, present before this change (0017's own notes record it at `34c6efe~1`). Neither item is
+  this ticket's to edit, so AC11's "each exits green" is **not met literally**; the red is not this
+  change's. Parked in `FINDINGS.md` (`2a9c1db`) as still needing a row.
+- **AC3/AC10, reasoned:** the copyright sentence says "unsettled question" and "takes no position on
+  what the law is"; nothing names an employer, client, or internal tool.
