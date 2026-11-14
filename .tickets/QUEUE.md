@@ -56,7 +56,7 @@ the path is not worth a column — it was the bulk of every row.
 | 0017 | Audit this repo's scripts for compliance with "a security control that cannot run blocks" | develop | ready |  |
 | 0010 | Add conventions for working with Claude itself | verify | ready |  |
 | 0014 | Enforce git-conventions.md's Destructive Commands list with a PreToolUse hook | develop | ready |  |
-| 0011 | Add a legal and acceptable-use convention for AI-assisted work | design | in-progress |  |
+| 0011 | Add a legal and acceptable-use convention for AI-assisted work | develop | ready |  |
 | 0012 | Decide whether TDD keeps its "no exceptions" framing | verify | ready |  |
 | 0015 | Check a project's .gitignore against git-conventions.md's Essentials list | develop | ready |  |
 
