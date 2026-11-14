@@ -2,8 +2,8 @@
 id: "0015"
 title: Check a project's .gitignore against git-conventions.md's Essentials list
 type: feature
-next: verify
-status: in-progress
+next:
+status: done
 qa_level: unit
 size: s
 created: 2026-09-26
@@ -15,9 +15,10 @@ expects:
   - scripts/check-gitignore-essentials.sh
   - scripts/check-gitignore-essentials.test.sh
   - git-conventions.md
-claimed_by: "4367"
-claimed_at: 2026-11-14T22:29:07Z
+claimed_by:
+claimed_at:
 touches:
+closed: 2026-11-14
 ---
 
 ## Problem
@@ -52,13 +53,13 @@ anyone notices.
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given a `.gitignore` missing `.env`, when the script runs, then it exits non-zero and
+- [x] AC1 — Given a `.gitignore` missing `.env`, when the script runs, then it exits non-zero and
       names `.env` as missing.
-- [ ] AC2 — Given a `.gitignore` covering every essential (via exact or wildcard patterns), when
+- [x] AC2 — Given a `.gitignore` covering every essential (via exact or wildcard patterns), when
       the script runs, then it exits 0.
-- [ ] AC3 — Given no `.gitignore` file, when the script runs, then it reports every essential as
+- [x] AC3 — Given no `.gitignore` file, when the script runs, then it reports every essential as
       missing rather than erroring or skipping silently.
-- [ ] AC4 — Given the script's `.test.sh`, when the `unit` command runs, then all cases pass.
+- [x] AC4 — Given the script's `.test.sh`, when the `unit` command runs, then all cases pass.
 
 ## QA plan
 
@@ -118,3 +119,36 @@ anyone notices.
   gate's 0011 compression introduced), core 18,582 → 18,577 bytes. Finding parked (`40c658f`).
 - **Repo checks at hand-off, run:** machine-specifics, commit-identity, core-drift exit 0; links exits
   1 on 3 quoted-mutation references in `.tickets/items/` (0006, 0011, 0017), none from this ticket.
+
+## QA evidence
+
+### Verify 2026-11-14 (token 4367) — PASS
+
+Conventions: `.` (repo root, `config.yml` `conventions.path`)
+Level: `unit` (frontmatter; QA plan agrees). Commands run, verbatim:
+`bash -c 'for t in scripts/*.test.sh hooks/*.test.sh; do "$t" || exit 1; done'` (the configured `commands.unit`) → exit 0;
+per file, `for t in scripts/*.test.sh hooks/*.test.sh; do "$t"; echo "$t exit $?"; done` → all seven exit 0;
+`scripts/check-gitignore-essentials.test.sh` → `11 passed, 0 failed`. No lint or typecheck is configured.
+`./next --ac-digest 0015 --check` → `0015: ac_digest absent — unverifiable: no stamp to compare the criteria against`.
+Tree at Step 2: clean apart from this session's untracked scratch directory.
+
+Clause table (AC → clause → guard):
+- AC1 Given a `.gitignore` missing `.env` / exits non-zero / names `.env` → "names .env when it is missing".
+- AC2 Given every essential covered / via exact **or** wildcard patterns / exits 0 → "passes when every essential is listed exactly", "…covered by equivalent or wider patterns".
+- AC3 Given no `.gitignore` / reports **every** essential missing / not erroring / not skipping silently → "reports every essential missing when there is no .gitignore" (asserts all 8 names and `8 of 8`).
+- AC4 the `.test.sh` / under the `unit` command / all cases pass → configured command, exit 0.
+
+| AC | Guard | Mutation of `scripts/check-gitignore-essentials.sh` (committed; restored by path; control 11/0) | Result |
+|---|---|---|---|
+| AC1 | `.env`-missing cases | `.env` never added to `missing` → `7 passed, 4 failed` | pass |
+| AC2 | exact and wider-pattern cases | all-clear `exit 0`→`exit 1` → `8 passed, 3 failed`; `git check-ignore` replaced by exact-string `grep -qxF` → `8 passed, 3 failed` | pass |
+| AC3 | no-`.gitignore` case | absent file refused (exit 2) → `10 passed, 1 failed`; only the first missing entry printed (quantifier "every") → `10 passed, 1 failed`; `no .gitignore in` message dropped → `10 passed, 1 failed` | pass |
+| AC4 | configured `unit` command | — (the command is the AC) | pass |
+| NFR Documentation | `git-conventions.md:76` names the script | delete that line → suite `11 passed, 0 failed`: **true today, unguarded** | holds, unguarded |
+| Always-on | fails closed (exit 2 on no list / no git / fatal `check-ignore`); list read from the convention, not restated; `readonly` constants; core reword `229d0b8` keeps the rule | — | holds |
+
+Known unguarded branch (develop's own finding, confirmed by reading): a fatal `check-ignore` → exit 2 has no case.
+QA plan drift: its self-run assumes this repo has no `.gitignore`; it has one covering only `.DS_Store`.
+`scripts/check-gitignore-essentials.sh .` → exit 1, `7 of 8 essentials not covered` — the contract FR4 and the
+convention state, so not a false positive. Not an AC; whether a documentation repo should be exempt is parked in `FINDINGS.md`.
+Advisory: dirty set at Step 2 was only this session's untracked `.verify-scratch/` (outside the evidence set) → not advisory.
