@@ -66,11 +66,13 @@ run_case "passes a commit whose author/committer email is on an allowed domain" 
 
 # Baseline cases: a baseline lists SHAs of already-published violations. Those are reported
 # but do not fail; anything else still does.
+# The optional fifth argument is the fixture commit's email; it defaults to a violation.
 run_baseline_case() {
   local name="$1" expected_status="$2" baseline_mode="$3" expect_text="$4"
+  local email="${5:-someone@disallowed.example}"
   local tmp out status sha baseline
   tmp="$(mktemp -d)"
-  make_repo_with_identity "$tmp" "someone@disallowed.example"
+  make_repo_with_identity "$tmp" "$email"
   sha="$(git -C "$tmp" rev-parse HEAD)"
   baseline="$tmp.baseline"
   case "$baseline_mode" in
@@ -101,7 +103,34 @@ run_baseline_case "still fails a violation that is not in the baseline" 1 covers
 
 run_baseline_case "reports a baseline entry that no longer matches any violation as stale" 1 covers-other "stale"
 
+# The case above exits 1 because its HEAD is itself a non-baselined violation, so it stays
+# green whether or not a stale entry fails on its own. This one has no violation at all:
+# only the stale entry can decide its exit code.
+run_baseline_case "does not fail on a stale baseline entry alone" 0 covers-other \
+  "stale baseline entry" "aaron@newheights.coach"
+
 run_baseline_case "fails loudly when the baseline file cannot be read" 2 missing "baseline"
+
+# The shipped baseline exists to keep a corporate address out of this public repo, so it
+# must not publish one itself: after the checker's own stripping (comments, whitespace,
+# blank lines) every line is a full lowercase SHA and nothing else.
+assert_shipped_baseline_holds_shas_only() {
+  local baseline="$SCRIPT_DIR/commit-identity-baseline.txt" bad
+  printf '%s\n' "shipped baseline holds 40-character lowercase SHAs only"
+  if [ ! -r "$baseline" ]; then
+    fail "shipped baseline not readable: $baseline"
+    return
+  fi
+  bad="$(sed -e 's/#.*//' -e 's/[[:space:]]//g' "$baseline" | grep -v '^$' | grep -vxE '[0-9a-f]{40}')"
+  if [ -n "$bad" ]; then
+    fail "baseline lines that are not a SHA:
+$bad"
+  else
+    pass
+  fi
+}
+
+assert_shipped_baseline_holds_shas_only
 
 printf '\n%d passed, %d failed\n' "$PASSED" "$FAILED"
 [ "$FAILED" -eq 0 ]
