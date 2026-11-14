@@ -2,14 +2,14 @@
 id: "0005"
 title: Fix the default that makes every unlabeled rule non-negotiable
 type: bug
-next: queue
-status: ready
+next: verify
+status: blocked
 qa_level: verify
 size: s
 created: 2026-08-26
 source: external:email-2026-08-14-bozidar
 parent:
-blocked_by: []
+blocked_by: ["0011"]
 relates: ["0003", "0012"]
 expects:
   - CONVENTIONS_CORE.md
@@ -201,6 +201,17 @@ See *Notes & decisions*.
   AC passed this round — see *QA evidence*. Also for `queue`: AC9 reads "after the change"; it
   passes at `b3df98e` (18,425) but HEAD is 18,584 after 0012 grew the core under its own +400
   budget, so name the commit AC9 measures at.
+
+- **Re-routed 2026-11-14 (`queue`, dispatched by sprint run-20261109T000911Z) — the person's
+  decision: the contract is not stale.** The code at `b3df98e` is right and stays; every AC but
+  AC3 passed verify (token 1789). AC3 failed only because `scripts/check-convention-links.sh`
+  reports 8 unresolved links under `.tickets/` to `ai-use-conventions.md`, a file 0011 creates.
+  **Reason, as decided:** that red belongs to 0011's unbuilt file, not to this change, so the right
+  move is to wait for 0011 rather than narrow AC3. Hence `next: verify`, `blocked_by: ["0011"]`
+  (row `blocked`, derived), and **no acceptance criterion changed** — `ac_digest` is untouched.
+  Verify's suggested rescope of AC3 (to references this change introduces, as 0010's AC9) was
+  therefore *not* adopted. Verify's AC9 remark (passes at `b3df98e`, HEAD larger after 0012) was
+  outside the decision and is left as written; verify passed AC9 at its commit last round.
 
 ## QA evidence
 
