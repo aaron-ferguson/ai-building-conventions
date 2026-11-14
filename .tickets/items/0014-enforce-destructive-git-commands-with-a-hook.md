@@ -16,6 +16,7 @@ expects:
   - hooks/block-destructive-git-commands.test.sh
   - .claude/settings.json
   - git-conventions.md
+  - README.md
 claimed_by: "32c9"
 claimed_at: 2026-11-14T22:32:22Z
 touches:
@@ -23,6 +24,7 @@ touches:
   - hooks/block-destructive-git-commands.test.sh
   - .claude/settings.json
   - git-conventions.md
+  - README.md
 ---
 
 ## Problem
@@ -117,3 +119,51 @@ was outside that ticket's own acceptance criteria.
 
 - 2026-09-26 — Filed by `retro`, draining `.claude/backlog/FINDINGS.md` (2026-09-14, "Destructive
   Commands hook gap", noticed while scoping 0004 and parked rather than built there).
+- 2026-11-14 — develop (token 32c9), commits `0a127b6` (red tests), `712da5c` (hook), `40ebc1c`
+  (docs). **FR7 / AC8 not done — see *Waiting on*.**
+  - **FR4 / AC5 decision: amend is refused only when published.** The hook runs
+    `git merge-base --is-ancestor HEAD <upstream>` in the target repository: HEAD already on the
+    upstream → refused; ahead of it, or no upstream at all → permitted; a repository it cannot
+    check (not a work tree, an upstream ref that does not resolve) → refused, fail closed. The
+    distinction is cheap and local, and refusing unconditionally would have blocked amending the
+    98 unpushed commits this repo carried at claim time.
+  - **FR5:** the branch checked is the *current* one. A detached HEAD (a rebase already under way,
+    so `--continue`/`--abort`) has no upstream and is permitted. The two-argument
+    `git rebase <upstream> <branch>` form is judged on the current branch, not `<branch>` — a gap,
+    accepted under the not-a-shell-parser scope.
+  - **The target repository** is the envelope's `cwd`, moved by a chained `cd <dir>` and by
+    `git -C <dir>`; a `cd` it cannot resolve (`cd -`, a variable, a quoted path) leaves it unknown,
+    so a following amend/rebase is refused.
+  - **Beyond the FRs, same rule:** `+<refspec>` force push, `-f` inside a short cluster (`-uf`), and
+    `git commit -n` (the short form of `--no-verify`). Quoted text is dropped before scanning, so a
+    commit message or heredoc body mentioning `--force` is not refused — 0004's
+    `block-sweeping-git-stage.sh` does not do this and would refuse e.g. a heredoc body line
+    reading `git add .`; not fixed here (out of scope).
+  - **Not covered, and not in the section's list:** `git pull --rebase` / `pull.rebase=true`,
+    `git push --mirror` / `--delete`, `git clean -f`, `git checkout -- .`.
+  - **Test helper:** the envelope encodes with `jq -Rs`, not the sibling's `jq -R` — `-R` turns a
+    multi-line command into one JSON string per line, and the heredoc case went red on that.
+  - **Mutations — run, not reasoned:** with everything committed, each of these was applied to the
+    hook, the suite run, and the file restored from a copy (`git status` clean after): drop the
+    `--hard` check (1 red), allow a published amend (3), allow a rebase with upstream (2), drop the
+    `jq` guard (1), drop the `+refspec` case (1), break quote stripping (3). Final run 33/33.
+  - **Whole suite:** `config.yml`'s `unit` green. `check-commit-identity`, `check-machine-specifics`
+    green. `check-convention-links` exits 1 on three `CONVENTIONS_COR.md` references in items
+    0006/0011/0017 — the baseline red already parked in `FINDINGS.md` (2026-11-14), not this
+    ticket's.
+  - **Live drive (QA plan) not done:** the hook is not wired, so no session can exercise it yet.
+
+## Waiting on
+
+- **Aaron:** the harness refused this session's `Edit` to `.claude/settings.json` ("Claude requested
+  permissions to write to …/.claude/settings.json, but you haven't granted it yet"); it was not
+  routed around, since that file is what configures the hooks. Add this as the third entry of the
+  `PreToolUse` → `Bash` `hooks` array (after `scan-staged-for-secrets.sh`, with a comma on that
+  line), commit it, then start a new session (hooks load at session start) and hand back to
+  `/develop 0014` — or approve the write in an interactive `/develop 0014` session:
+
+  ```json
+  { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR\"/hooks/block-destructive-git-commands.sh" }
+  ```
+
+  Then AC8 holds and the README's "This repo wires them" is true again for all three hooks.
