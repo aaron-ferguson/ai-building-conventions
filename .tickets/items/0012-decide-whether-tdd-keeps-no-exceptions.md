@@ -2,8 +2,8 @@
 id: "0012"
 title: Decide whether TDD keeps its "no exceptions" framing
 type: chore
-next: verify
-status: in-progress
+next:
+status: done
 qa_level: verify
 size: s
 created: 2026-08-26
@@ -14,10 +14,11 @@ relates: ["0005"]
 expects:
   - CONVENTIONS_CORE.md
   - testing-conventions.md
-claimed_by: "fdfa"
-claimed_at: 2026-11-14T21:57:58Z
+claimed_by:
+claimed_at:
 touches:
 ac_digest: AC1=2bf17bdc AC2=5876a792 AC3=ee63b2a8 AC4=259b2231 AC5=4ad3d873 AC6=daa50d49 AC7=6f398741
+closed: 2026-11-14
 ---
 
 ## Problem
@@ -71,21 +72,21 @@ Decided 2026-11-08 — option 3, extended by a fact the question missed (see *No
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given `CONVENTIONS_CORE.md` and `testing-conventions.md`, when the TDD rule is read in
+- [x] AC1 — Given `CONVENTIONS_CORE.md` and `testing-conventions.md`, when the TDD rule is read in
       each, then both scope it to functional changes and neither says an unqualified "No exceptions".
-- [ ] AC2 — Given the TDD bullet in the core, when read by someone who reads nothing else, then it
+- [x] AC2 — Given the TDD bullet in the core, when read by someone who reads nothing else, then it
       names the prototype exemption with a citation of `discovery-conventions.md` and says a project
       cannot scale the rule down.
-- [ ] AC3 — Given the TDD bullet in `testing-conventions.md` → "Philosophy", when read, then it
+- [x] AC3 — Given the TDD bullet in `testing-conventions.md` → "Philosophy", when read, then it
       carries the same exemption and the same no-scale-down statement as the core.
-- [ ] AC4 — Given the core after the change, when the principles list and the calibration section
+- [x] AC4 — Given the core after the change, when the principles list and the calibration section
       are read, then TDD is still named a principle and "Scaling down never touches a principle" is
       unchanged.
-- [ ] AC5 — Given the decision, when *Notes & decisions* is read, then it records which option was
+- [x] AC5 — Given the decision, when *Notes & decisions* is read, then it records which option was
       chosen and what was weighed.
-- [ ] AC6 — Given the core before and after, when byte counts are compared, then the file has not
+- [x] AC6 — Given the core before and after, when byte counts are compared, then the file has not
       grown by more than 400 bytes.
-- [ ] AC7 — Given the change, when `scripts/check-convention-links.sh` runs, then no unresolved
+- [x] AC7 — Given the change, when `scripts/check-convention-links.sh` runs, then no unresolved
       reference is reported from `CONVENTIONS_CORE.md` or `testing-conventions.md`.
 
 ## QA plan
