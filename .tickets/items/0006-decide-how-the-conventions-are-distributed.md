@@ -213,6 +213,13 @@ layout, committed to as the mechanism** — no plugin is built from this repo.
   pass (see *QA evidence*). AC1 needs a different username, which this session has no way to
   get. No `qa_manual:` field is set; the branch is taken because AC1 plainly needs a person.
   Nothing is owed to `develop`.
+- **Re-ranked 2026-11-14 (queue, sprint run `run-20261109T000911Z`) — moved to the bottom of `QUEUE.md`,
+  below every develop-ready and verify row (0011, 0010, 0013, 0017, 0014, 0015, 0005).** Decided by the
+  person; reason as given: so a row waiting on a person no longer outranks work a session can take.
+  This is an explicit override of the default that a `waiting` ticket keeps its rank. It also now sits
+  below 0007 (`blocked_by: 0006`), which was not part of the decision and is only where the bottom falls.
+  Nothing else changed: still `next: verify`, `status: waiting` on the AC1 second-account walkthrough;
+  no acceptance criterion, FR or `ac_digest` touched.
 
 ## Waiting on
 

@@ -44,6 +44,9 @@ explicitly, which was his complaint about the verification rule being unpassable
 - **0006 — distribution and portability.** Tier 2, and placed above 0007 by *a prerequisite
   outranks its dependent* rather than by importance. Compounding in a quiet way: every project
   wired up adds another absolute path a future move has to find.
+  **Re-ranked 2026-11-14 by the person's decision** to the bottom of the queue, below every
+  develop-ready and verify row, while it waits on its AC1 second-account walkthrough — reason and
+  detail in 0006's *Notes & decisions*.
 - **0007 — Skills.** Tier 2, `blocked_by: 0006`. The reviewer's headline point, ranked seventh — a
   Skill has to be installed from somewhere, and it should carry the semantics 0005 fixes rather
   than being redone after.

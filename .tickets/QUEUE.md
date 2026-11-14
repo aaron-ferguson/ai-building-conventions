@@ -50,7 +50,6 @@ the path is not worth a column — it was the bulk of every row.
 | ID | Title | Next | Status | Parent |
 |------|-------|------|--------|--------|
 | 0005 | Fix the default that makes every unlabeled rule non-negotiable | verify | blocked |  |
-| 0006 | Decide how the conventions are distributed and make them machine-portable | verify | waiting |  |
 | 0013 | Decide check-commit-identity.sh's contract for pre-existing violations | develop | ready |  |
 | 0007 | Restructure on-demand rule loading as Claude Skills | design | blocked |  |
 | 0017 | Audit this repo's scripts for compliance with "a security control that cannot run blocks" | develop | ready |  |
@@ -58,6 +57,7 @@ the path is not worth a column — it was the bulk of every row.
 | 0014 | Enforce git-conventions.md's Destructive Commands list with a PreToolUse hook | develop | ready |  |
 | 0011 | Add a legal and acceptable-use convention for AI-assisted work | develop | ready |  |
 | 0015 | Check a project's .gitignore against git-conventions.md's Essentials list | develop | ready |  |
+| 0006 | Decide how the conventions are distributed and make them machine-portable | verify | waiting |  |
 
 `develop` takes the topmost row that is `next: develop` and takeable — `ready`, or `blocked` with
 nothing left open in `blocked_by`, since the column is only a cache of the graph. If a higher row
