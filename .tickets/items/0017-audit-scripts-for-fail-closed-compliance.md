@@ -2,8 +2,8 @@
 id: "0017"
 title: Audit this repo's scripts for compliance with "a security control that cannot run blocks"
 type: chore
-next: develop
-status: in-progress
+next: verify
+status: ready
 qa_level: verify
 size: s
 created: 2026-09-26
@@ -15,12 +15,9 @@ expects:
   - scripts/check-convention-links.sh
   - scripts/check-core-drift.sh
   - scripts/check-machine-specifics.sh
-claimed_by: "010c"
-claimed_at: 2026-11-14T22:09:28Z
+claimed_by:
+claimed_at:
 touches:
-  - scripts/check-convention-links.sh
-  - scripts/check-core-drift.sh
-  - scripts/check-machine-specifics.sh
 ---
 
 ## Problem
