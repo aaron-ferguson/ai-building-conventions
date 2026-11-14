@@ -151,6 +151,10 @@ was outside that ticket's own acceptance criteria.
     green. `check-convention-links` exits 1 on three `CONVENTIONS_COR.md` references in items
     0006/0011/0017 — the baseline red already parked in `FINDINGS.md` (2026-11-14), not this
     ticket's.
+  - **`check-core-drift.sh` reports one drift after `40ebc1c`** — `git-conventions.md` now newer
+    than the core — though the core's Git section restates nothing from *Destructive Commands*:
+    the commit-time-only staleness already parked in `FINDINGS.md` (2026-11-14, develop 0015). Left
+    as is; the session that finishes FR7 decides whether a core touch is warranted.
   - **Live drive (QA plan) not done:** the hook is not wired, so no session can exercise it yet.
 
 ## Waiting on
