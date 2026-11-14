@@ -51,7 +51,7 @@ the path is not worth a column — it was the bulk of every row.
 |------|-------|------|--------|--------|
 | 0005 | Fix the default that makes every unlabeled rule non-negotiable | verify | blocked |  |
 | 0007 | Restructure on-demand rule loading as Claude Skills | design | blocked |  |
-| 0017 | Audit this repo's scripts for compliance with "a security control that cannot run blocks" | verify | ready |  |
+| 0017 | Audit this repo's scripts for compliance with "a security control that cannot run blocks" | verify | in-progress |  |
 | 0010 | Add conventions for working with Claude itself | develop | ready |  |
 | 0014 | Enforce git-conventions.md's Destructive Commands list with a PreToolUse hook | develop | ready |  |
 | 0011 | Add a legal and acceptable-use convention for AI-assisted work | develop | ready |  |
