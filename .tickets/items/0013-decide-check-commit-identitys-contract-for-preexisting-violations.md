@@ -3,7 +3,7 @@ id: "0013"
 title: Decide check-commit-identity.sh's contract for pre-existing violations
 type: bug
 next: verify
-status: ready
+status: in-progress
 qa_level: unit
 close_by: verify
 size: s
@@ -16,8 +16,8 @@ expects:
   - scripts/check-commit-identity.test.sh
   - scripts/check-commit-identity.sh
   - scripts/commit-identity-baseline.txt
-claimed_by:
-claimed_at:
+claimed_by: "a99d"
+claimed_at: 2026-11-14T22:06:56Z
 touches:
 ac_digest: AC1=23093595 AC2=9cfca1bd AC3=0a8982d4 AC4=c8b9631f AC5=d4da13f5 AC6=e2a6bd30 AC7=06c680cd
 ---
