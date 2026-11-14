@@ -209,3 +209,39 @@ layout, committed to as the mechanism** — no plugin is built from this repo.
   written by this same session under 0005's claim, naming `agent-session-conventions.md` and
   `ai-use-conventions.md` — the same not-yet-written-file class as the other 11, all in `.tickets/`.
   None is from `README.md` or `CLAUDE.md` (AC2).
+- **Verify 2026-11-14 (token 13df) — parked at `waiting`: AC1 only a person can clear.** AC2–AC6
+  pass (see *QA evidence*). AC1 needs a different username, which this session has no way to
+  get. No `qa_manual:` field is set; the branch is taken because AC1 plainly needs a person.
+  Nothing is owed to `develop`.
+
+## Waiting on
+
+- **Aaron (or a collaborator), on a second machine or user account with a different username:**
+  clone this repo at or after `44e7b98`, create `my-project/` beside it, follow `README.md`
+  *Wiring* step 1 literally, approve the external import in the first **interactive** session,
+  then ask a session with no tools whether `## The Lifecycle` is in its instructions. Write the
+  result (username differs: yes/no; loaded: YES/NONE; Claude Code version) into *Notes &
+  decisions*, then hand back to `verify` to close. No deploy applies — the README is the surface,
+  and it is on `origin` once pushed.
+
+## QA evidence
+
+Conventions: `.` (repo root, `config.yml` `conventions.path`)
+Level: `verify` (frontmatter; QA plan agrees). Unit suite per file, same session:
+`for t in scripts/*.test.sh hooks/*.test.sh; do "$t"; done` — all six exit 0.
+`./next --ac-digest 0006 --check` → `0006: ac_digest matches`.
+Tree at Step 2: ` M .tickets/items/0011-…md` (another session, since committed) — outside the evidence set; intersection empty.
+
+| AC | How checked | Result |
+|---|---|---|
+| AC1 | Not runnable here — needs a different username and an interactive approval | **waiting** (Aaron) |
+| AC2 | `scripts/check-machine-specifics.sh` exit 0; `scripts/check-convention-links.sh` output filtered for `from README.md` / `from CLAUDE.md` → none (its 8 unresolved are all `.tickets/`) | pass |
+| AC3 | Read `README.md:26-45`: sibling tree, `@../ai-building-conventions/CONVENTIONS_CORE.md`, "one more `../` per level" with example; `grep -n '\[path-to\]' README.md` empty | pass |
+| AC4 | Read `README.md:83,90`: update is `git pull`, next session loads it; move → breaks silently, runs without conventions; fix = move back or rewrite the `@` line, then `test -f` | pass |
+| AC5 | Executed in a temp workspace (clone of HEAD + `my-project/` with an absolute import): replaced the `@` line per `README.md:91` → `@../ai-building-conventions/CONVENTIONS_CORE.md`; `test -f` → `ok`; `scripts/check-convention-links.sh . <ws>` → 0 references from `my-project`. Mutation: import renamed `CONVENTIONS_COR.md` → `test -f FAILS` and links check reports `ai-building-conventions/CONVENTIONS_COR.md referenced from my-project/CLAUDE.md` | pass |
+| AC6 | Read `CLAUDE.md` Profile (`release: n/a`) and Environments (no deployable environments, no deploy trigger); `git diff 6f5787c 9f954e2 -- CLAUDE.md` empty; *Notes* records the check | pass |
+| NFR Documentation | Install/update/move/migration all in `README.md`, same change | holds; unguarded (prose) |
+| NFR Dependencies | Steps need `git` plus a shell `test -f`; no package manager | holds; unguarded |
+| NFR Deprecation | Notes: committed mechanism, no interim form | holds; prose only |
+| NFR Privacy | `check-machine-specifics.sh` exit 0; README example uses `/Users/…` elided form, no real home path | holds; guarded by that script |
+
