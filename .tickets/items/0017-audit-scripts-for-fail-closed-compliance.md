@@ -146,3 +146,51 @@ fail-open-vs-intentional question is item 0013's, a design decision rather than 
   which root ignores; each case fails loudly ("still readable … proves nothing") rather than passing
   in that environment.
 
+
+## QA evidence
+
+2026-11-14 — verify, token `bbd7`. **PASS.**
+
+Conventions: `.` (repo root — `config.yml` `conventions.path: .`, the directory holding `CONVENTIONS_CORE.md`)
+Command: `bash -c 'for t in scripts/*.test.sh hooks/*.test.sh; do "$t" || exit 1; done'` → exit 0
+Level: `verify` (frontmatter and QA plan agree). `ac_digest absent — unverifiable` (no stamp on the item).
+Tree: `git status --porcelain` empty at Step 2 and after the last check — dirty set empty, intersection empty, not advisory.
+Copy executed: the repo's own `scripts/` (no plugin copy involved).
+
+**Clause table**
+
+| AC | Clause | Kind | How checked |
+|---|---|---|---|
+| AC1 | "Given this ticket's Notes & decisions, when read" | Given | read the 2026-11-14 build notes in full |
+| AC1 | "each of the three named scripts" | quantifier (3) | one verdict found per script: machine-specifics FIXED, convention-links FIXED, core-drift NOT APPLICABLE + reason |
+| AC1 | "blocks correctly, fixed, or not-applicable-with-reason" | object | each verdict is one of the three; core-drift carries its reason (doc consistency, not a live action or publication boundary) |
+| AC2 | "Given any script fixed under FR2" | Given / quantifier (2) | both fixed scripts checked separately: `check-machine-specifics.sh`, `check-convention-links.sh` |
+| AC2 | "its `.test.sh` runs" | predicate | ran `scripts/check-machine-specifics.test.sh` (6/0) and `scripts/check-convention-links.test.sh` (14/0) |
+| AC2 | "a new case exercises the failure condition" | object | new cases in `git show 34c6efe` / `8dfcb8b` / `c9b5b84`: unreadable file (machine-specifics); missing workspace, unreadable file in conventions dir, unreadable file in workspace (links) |
+| AC2 | "asserts the refusal" | object | each case asserts exit 2 plus message (`could not scan` / `workspace dir not found`); mutations below make each one go red |
+| AC3 | "Given the full `unit` command ... after this ticket's changes" | Given | the configured command, as configured, at HEAD `d626a23`+claim |
+| AC3 | "it is green" | predicate | exit 0; per-file tallies 8/0, 14/0, 4/0, 6/0, 19/0, 11/0 |
+
+**Mutations (re-run by verify on committed code, each restored with `git checkout -- <path>`, diff non-empty for each)**
+
+| Mutation | Result |
+|---|---|
+| `scripts/check-machine-specifics.sh`: `"$grep_status" -gt 1` → `-gt 99` | red — `5 passed, 1 failed` (`refuses when a file cannot be read`: expected exit 2, got 0) |
+| `scripts/check-convention-links.sh`: `refuse_if_unscanned` `-le 1` → `-le 99` | red — `12 passed, 2 failed` (both unreadable cases) |
+| links: pass-1 `refuse_if_unscanned` call → `:` | red — `13 passed, 1 failed` (conventions-dir case only) |
+| links: pass-2 `refuse_if_unscanned` call → `:` | red — `13 passed, 1 failed` (workspace case only) |
+| links: workspace-missing `exit 2` → `continue` | red — `13 passed, 1 failed` (`refuses a workspace dir that does not exist`) |
+| control after restore | `6 passed, 0 failed`; `14 passed, 0 failed`; tree clean |
+
+**Evidence table**
+
+| Row | How checked | Result |
+|---|---|---|
+| AC1 | read Notes & decisions; checked the "reasoned" rows against `scripts/check-core-drift.sh`, `scripts/check-convention-links.sh`, `scripts/check-machine-specifics.sh` (e.g. unreadable core → empty pointers → exit 2; unreadable source → empty headings → exit 1) | pass — all three verdicts present and match the code |
+| AC2 | the new cases plus the five mutations above | pass — every fixed failure condition has a case that goes red when its refusal is removed |
+| AC3 | the configured `unit` command | pass — exit 0 |
+| NFR Documentation | same read as AC1: covered / fixed / not-applicable-with-reason recorded per script | holds; **unguarded** — prose, and no check could catch this row being broken (judgement, as the QA plan states) |
+| Always-on (`CONVENTIONS_CORE.md`) | TDD order in the build notes (case red before `34c6efe`); fail-loudly is the point of the change; commits staged by path; `scripts/check-commit-identity.sh` exit 0 | pass |
+| Repo checks | commit-identity 0, machine-specifics 0, core-drift 0; convention-links exit 1, 22 unresolved | not this ticket's: 21 × `ai-use-conventions.md` in `.tickets/` (parked 2026-11-08) + 1 × `ai-building-conventions/CONVENTIONS_COR.md` quoted as a mutation in 0006's QA evidence — also present at pre-change `34c6efe~1` in a detached worktree. The build notes' "21 references to `ai-use-conventions.md`" mixes the two up; the total is the same at that commit |
+
+Security: no auth, credentials or data-visibility surface; nothing new reachable — both scripts only exit earlier, with a refusal.
