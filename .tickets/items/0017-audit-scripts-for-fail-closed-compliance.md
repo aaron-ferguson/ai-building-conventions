@@ -91,3 +91,61 @@ fail-open-vs-intentional question is item 0013's, a design decision rather than 
   `security-conventions.md` and `CONVENTIONS_CORE.md` by the session that closed 0004; this ticket
   is the follow-through the finding named but the writing session correctly did not perform itself
   (`CONCURRENCY.md` — *a stage writes only the ticket it holds*).
+- 2026-11-14 — **Build notes (develop, token `010c`).** Audit verdicts per script (AC1). "Run" = observed
+  this session; "reasoned" = read from the code, not executed.
+
+  **`check-machine-specifics.sh` — FIXED.** It *is* a security control in the rule's sense: it guards
+  the publication boundary of a public remote against home paths, which carry a username.
+  | Failure point | Before | After | Evidence |
+  |---|---|---|---|
+  | target dir missing | blocks (exit 2) | unchanged | reasoned |
+  | `grep -r` hits an unreadable file (grep exit 2) | **allows silently** — stderr line, then "No machine-specific paths found.", exit 0 | blocks, exit 2, "could not scan" | run: new case `refuses when a file cannot be read` red at HEAD~, green after `34c6efe` |
+  | `grep` absent from PATH (exit 127) | allows silently (empty output) | blocks — same `> 1` status check | reasoned |
+
+  **`check-convention-links.sh` — FIXED.** Not a gate on a live action, but its failure mode is the
+  conventions (security ones included) silently not loading on Linux, and `coding-conventions.md`
+  "Fail Loudly and Early" applies to any script whatever the security reading — so fixed rather than
+  exempted.
+  | Failure point | Before | After | Evidence |
+  |---|---|---|---|
+  | conventions dir missing | blocks (exit 2) | unchanged | reasoned |
+  | named workspace dir missing | **allows silently** (`[ -d ] \|\| continue`) | blocks, exit 2, "workspace dir not found" | run: new case |
+  | pass 1 grep hits an unreadable file | **allows silently** — "All convention links resolve." | blocks, exit 2, "could not scan" | run: new case, isolated in `bdb…`-era follow-up commit so pass 2 cannot mask it |
+  | pass 2 grep hits an unreadable file | **allows silently** | blocks, exit 2 | run: new case |
+  | `find` over an unreadable subdir (line 48) | blocks — refs into it read as unresolved, exit 1; message misattributes the cause | unchanged | reasoned |
+  | classifier `grep` (`is_link`/`exists`) erroring | reads as "not a link" → skip | unchanged; the known trigger (dash-leading names) is already guarded by `--` and the test harness's tool-error check | reasoned |
+  | `grep` absent from PATH | allows silently | blocks via the status check | reasoned |
+
+  **`check-core-drift.sh` — NOT APPLICABLE, with reason.** It guards documentation consistency — the
+  core's restatements against their sources — not a live action and not a publication boundary. The
+  worst a skipped pass lets through is a stale restatement, never a secret, an identity or an unsafe
+  action; that is the class FR2 names as outside the rule.
+  | Failure point | Behaviour | Evidence |
+  |---|---|---|
+  | dir or `CONVENTIONS_CORE.md` missing | blocks (exit 2) | reasoned |
+  | core unreadable | pointer grep empty → exit 2 "no pointers found" — blocks | reasoned |
+  | a cited source unreadable | headings empty → every pointer into it reported unresolved, exit 1 — blocks | reasoned |
+  | `git log` for the core fails (no git, not a repo) — `2>/dev/null \|\| true` | skips staleness, **announced** on stdout, exit 0; documented in the header as intended for fixtures | reasoned |
+  | `git log` empty for one source (untracked) | skips that file silently | reasoned; documented in the header |
+  The two `|| true` sites are allows, but announced or documented and outside the rule's subject, so left
+  as they are. A refinement that told "git missing" from "no history" is possible and not asked for here.
+
+  **Mutation table (all run, committed code, restored with `git checkout --`, control run green after):**
+  | Mutation | Result |
+  |---|---|
+  | machine-specifics: `-gt 1` → `-gt 99` | red (1 fail) |
+  | links: `refuse_if_unscanned` `-le 1` → `-le 99` | red (2 fails) |
+  | links: drop pass-2 refusal | red (1 fail) |
+  | links: drop pass-1 refusal | **green at first** — the fixture's workspace contained the conventions dir, so pass 2 refused on the same file. Test fixed to scan a separate workspace; re-run red (1 fail) |
+  | links: workspace-missing `exit 2` → `continue` | red (1 fail) |
+
+  **Unit (AC3):** the `config.yml` `unit` command green after the fixes. **Repo checks:** commit-identity,
+  machine-specifics and core-drift exit 0. `check-convention-links.sh` exits 1 with 21 references to the
+  not-yet-written `ai-use-conventions.md` in `.tickets/` — identical count in a clean worktree at the
+  pre-change HEAD, so pre-existing, and already parked in `.tickets/FINDINGS.md` (2026-11-08). Not this
+  ticket's to fix.
+
+  **Test precondition worth knowing:** the unreadable-file cases rely on `chmod 000` denying read,
+  which root ignores; each case fails loudly ("still readable … proves nothing") rather than passing
+  in that environment.
+
