@@ -66,6 +66,11 @@ explicitly, which was his complaint about the verification rule being unpassable
   industry split. What is missing is the reason, not the behaviour.
 - **0012 — TDD's "no exceptions".** Tier 4, bottom. It is an argument against a considered position
   rather than a defect, and the repo's calibration section is already a partial answer to it.
+- **0018 — the links check stops scanning `.tickets/` (2026-11-14).** Row 1, Tier 3 (Blocking),
+  placed by *a prerequisite outranks its dependent* and by the owner's decision: 0011 and 0005 both
+  sit at `verify`, built and right, `blocked_by` it, because each has an AC needing the links check
+  green and the check counts quoted paths in ticket prose. It is also the repo's own pre-edit gate,
+  red on a correct tree. Its regression test ships in the same ticket.
 
 ## What would change the order
 

@@ -9,7 +9,7 @@ size: s
 created: 2026-08-26
 source: external:email-2026-08-14-bozidar
 parent:
-blocked_by: ["0011"]
+blocked_by: ["0018"]
 relates: ["0003", "0012"]
 expects:
   - CONVENTIONS_CORE.md
@@ -212,6 +212,15 @@ See *Notes & decisions*.
   Verify's suggested rescope of AC3 (to references this change introduces, as 0010's AC9) was
   therefore *not* adopted. Verify's AC9 remark (passes at `b3df98e`, HEAD larger after 0012) was
   outside the decision and is left as written; verify passed AC9 at its commit last round.
+- **2026-11-14 queue (sprint run-20261109T000911Z) — stays at `verify`, `blocked_by` moved from
+  `["0011"]` to `["0018"]`.** The code at `b3df98e` is right and stays. 0005 waited on 0011 only
+  because AC3's links half was red from `.tickets/` prose naming `ai-use-conventions.md` before it
+  existed; that file has since landed, and the remaining red is the same prose-scanning defect.
+  **Decision (the owner's, relayed by the supervisor):** 0018 makes the links check skip `.tickets/`
+  — ticket prose quotes paths as evidence, not as references — and this item re-verifies against
+  its unchanged AC3 once 0018 closes. **Reason:** fixing the check, not narrowing the AC, is what
+  makes AC3 reachable as written. No acceptance criterion changed; `ac_digest` unchanged. 0011 is
+  no longer a blocker: nothing in 0005's criteria depends on 0011's verdict.
 
 ## QA evidence
 

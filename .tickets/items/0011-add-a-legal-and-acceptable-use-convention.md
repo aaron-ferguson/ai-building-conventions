@@ -2,14 +2,14 @@
 id: "0011"
 title: Add a legal and acceptable-use convention for AI-assisted work
 type: feature
-next: queue
-status: ready
+next: verify
+status: blocked
 qa_level: verify
 size: m
 created: 2026-08-26
 source: external:email-2026-08-14-bozidar
 parent:
-blocked_by: []
+blocked_by: ["0018"]
 relates: ["0001"]
 expects:
   - ai-use-conventions.md
@@ -266,6 +266,17 @@ Derived from the decision of 2026-11-14 (R1–R5, *Notes & decisions*).
   an unresolved reference; `9434d2e` did, so its quoted path is reworded so the links check no longer
   counts it, and nothing else in the conventions changes. The underlying checker behaviour is
   already parked (`FINDINGS.md`, 2026-11-14, develop 0010/0011/0015 gate).
+- **2026-11-14 queue (sprint run-20261109T000911Z) — routed to `verify`, `blocked_by: ["0018"]`.**
+  The code at `df1ac00` is right and stays: AC1–AC10 passed verify on their own evidence, and
+  AC11's red is the links check counting quoted paths in `.tickets/` prose, not a broken
+  convention reference. **Decision (the owner's, relayed by the supervisor):** fix the checker so it
+  stops scanning `.tickets/` — ticket prose quotes paths as evidence, not as references — in 0018,
+  with a regression test, ranked first; then re-verify this item against its unchanged AC11.
+  **Reason:** the AC was unreachable as worded only because the check read prose this ticket does
+  not own; fixing the check makes the existing wording reachable without narrowing it. No
+  acceptance criterion changed and none is un-ticked (none was ticked); `ac_digest` unchanged.
+  The re-entry constraint above — reword this item's own quoted path — is moot once 0018 lands,
+  since the check no longer reads this file. Third exit (`verify`, not `develop`): no FR gains code.
 
 ## QA evidence
 
