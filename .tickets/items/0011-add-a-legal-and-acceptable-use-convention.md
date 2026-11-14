@@ -12,12 +12,14 @@ parent:
 blocked_by: []
 relates: ["0001"]
 expects:
-  - CONVENTIONS_CORE.md
+  - ai-use-conventions.md
   - git-conventions.md
-  - README.md
+  - companies/_template.md
+  - CONVENTIONS_CORE.md
 claimed_by: "5ea0"
 claimed_at: 2026-11-14T21:54:17Z
 touches:
+ac_digest: AC1=0252c6a9 AC2=276e296e AC3=83c7806d AC4=e95b0252 AC5=be3920dc AC6=89643037 AC7=d3b75f0b AC8=58329dd6 AC9=a6e763d1 AC10=7e8c270b AC11=75d3e15a
 ---
 
 ## Problem
@@ -50,46 +52,46 @@ commits and not others is worse evidence than either consistent practice.
 The wider gap is acceptable use: what an agent may be pointed at, what it may not, and who decides.
 The suite covers privacy egress and secrets thoroughly and says nothing about the rest.
 
-## Open design question  *(only while `next: design`)*
-
-- **Question:** what is this repo's actual position, and how much of it is a *convention* rather
-  than a company policy the convention should defer to?
-  The line matters because the repo is `company: none` and public. A universal, defensible
-  position — attribute AI assistance consistently, and state why — belongs here. "Which uses are
-  sanctioned at your employer" does not; it belongs behind the company-profile extension point that
-  `companies/_template.md` already defines.
-- **Sub-questions:**
-  - Does the trailer stay mandatory, and is the reason recorded as *provenance and honest
-    attribution* or as *copyright posture*? They imply different edge-case answers — a commit an
-    agent wrote entirely, a commit where an agent only reformatted.
-  - Is there a case for recording the *degree* of assistance rather than its presence, given the
-    reviewer's point that the industry distinction is co-worker versus sole author?
-  - What does acceptable use cover here beyond what `security-conventions.md` and
-    `data-privacy-conventions.md` already say, without becoming a second copy of them?
-- **Why it blocks specification:** whether the deliverable is a paragraph moved and explained, or a
-  new convention file with a company-profile hook, turns entirely on this. And the answer is a
-  legal-posture judgement — `CONVENTIONS_CORE.md` lists product and security judgement as things
-  not to delegate to AI, and this is squarely that.
-- **Settle it with:** `/design`, with Aaron making the call rather than an agent proposing one.
-
 ## Functional requirements
 
-Re-derived once the decision lands. These hold under any answer:
+Derived from the decision of 2026-11-14 (R1–R5, *Notes & decisions*).
 
-- FR1 — The co-authorship trailer's **reason** is recorded where the rule is stated, so it reads as
-  a posture rather than a formatting preference.
-- FR2 — The rule says what to do in the edge cases the reason implies — at minimum, a change an
-  agent produced end to end, and a change where a human wrote the code and an agent only reviewed
-  it. A rule that only covers the ordinary case is applied inconsistently in the cases that matter.
-- FR3 — Acceptable use is addressed at the level this repo can own — universal and
-  company-agnostic — and anything company-specific is deferred to the profile extension point in
-  `companies/_template.md` rather than written here. This repo is public; a company's policy in a
-  tracked file is a published policy.
-- FR4 — `CONVENTIONS_CORE.md`'s AI Workflow section points at whatever this produces, with a
-  trigger.
-- FR5 — The position is stated as a position, with its uncertainty intact. The underlying copyright
-  question is genuinely unsettled, and a convention that asserts a settled answer will be wrong in
-  one direction or the other.
+- FR1 — A new file, `ai-use-conventions.md`, owns attribution of AI-assisted work and acceptable
+  use. Nothing in it restates a rule another file owns; where one applies it cites that file and
+  section (`security-conventions.md`, `data-privacy-conventions.md`, `coding-conventions.md` →
+  "What Not to Delegate to AI").
+- FR2 — **Attribution, the reason (R1):** the rule states its reason at the point of the rule —
+  *provenance and honest attribution*: the history records where content came from. Copyright is
+  named as the open question that makes a consistent record valuable, and is stated as unsettled,
+  not as law; the rule takes no position on whether AI-assisted code is copyrightable.
+- FR3 — **Attribution, the test and its edge cases (R1):** the trailer goes on a commit **if and
+  only if agent-generated content is in the diff**. The rule states the answer for at least: an
+  agent wrote the change end to end → trailer; a human wrote it and an agent only reviewed it → no
+  trailer; an agent applied a mechanical change such as a reformat → trailer.
+- FR4 — **Attribution is a principle (R2):** the rule is unmarked (a principle under
+  `CONVENTIONS_CORE.md` → "Profiles & How Overrides Work") and says a company profile may make it
+  stricter but may not remove or weaken it.
+- FR5 — **No degree of assistance (R3):** the rule says the degree of assistance is not recorded,
+  and why: no shared vocabulary, unverifiable when self-reported, and the co-worker vs sole-author
+  distinction is carried by the human commit author having reviewed the diff (`coding-conventions.md`
+  → "Review AI Output Like a Junior Engineer's PR").
+- FR6 — **The trailer's form, not a literal string (R4):** the rule specifies
+  `Co-Authored-By: <assistant name> <its noreply address>` — the assistant's own attribution line —
+  without naming a vendor as the required value. It states that past commits in any earlier
+  spelling remain conformant, that commits with no trailer are not reinterpreted, and that history
+  is never rewritten to add or normalise trailers.
+- FR7 — **Acceptable use (R5)** contains only what no other file owns: the human is the accountable
+  author of what they commit; point an agent only at code and data you are authorised to work on;
+  never have an agent reproduce third-party material you could not paste in yourself. Each is one
+  rule plus the failure it prevents.
+- FR8 — `git-conventions.md`'s co-authorship bullet is replaced by a one-line pointer to the new
+  file's attribution section; the literal trailer string no longer appears there as the rule.
+- FR9 — `companies/_template.md` §2 *AI provider constraints* gains two slots: **sanctioned uses**
+  (which uses of AI the company permits), and **attribution policy — stricter only**, citing the new
+  file. No company-specific content is written anywhere.
+- FR10 — `CONVENTIONS_CORE.md` gains an AI Workflow bullet stating the attribution rule in one line
+  with its trigger and a citation, and the *Load for More Detail* index lists `ai-use-conventions.md`
+  under **AI & tooling** with a trigger.
 
 ## Non-functional requirements
 
@@ -102,28 +104,43 @@ Re-derived once the decision lands. These hold under any answer:
 
 ## Acceptance criteria
 
-Re-derive with the design answer; un-tick anything the re-specification touches.
-
-- [ ] AC1 — Given the co-authorship rule, when it is read, then its reason is stated at the point
-      of the rule.
-- [ ] AC2 — Given the rule, when the two edge cases in FR2 are looked up, then each has a stated
-      answer.
-- [ ] AC3 — Given every tracked file changed by this item, when read, then none names a company,
-      a company policy, or an internal tool.
-- [ ] AC4 — Given `companies/_template.md`, when read, then it carries the extension point any
-      company-specific acceptable-use policy plugs into.
-- [ ] AC5 — Given `CONVENTIONS_CORE.md`, when its AI Workflow section is read, then it points at
-      the new content with a trigger.
-- [ ] AC6 — Given the copyright rationale, when read, then it is stated as the current unsettled
-      position it is, not as established law.
+- [ ] AC1 — Given `ai-use-conventions.md`, when its attribution rule is read, then the reason
+      (provenance and honest attribution) is stated at the point of the rule.
+- [ ] AC2 — Given the attribution rule, when the three cases in FR3 are looked up (end-to-end agent
+      change, agent-reviewed-only change, agent reformat), then each has a stated answer matching
+      FR3.
+- [ ] AC3 — Given the copyright rationale, when read, then it is stated as an unsettled question and
+      the rule asserts nothing about what the law is (read by hand).
+- [ ] AC4 — Given the attribution rule, when read, then it is a principle that a company profile may
+      tighten but not remove, and it says the degree of assistance is not recorded and why.
+- [ ] AC5 — Given the attribution rule, when the trailer is looked up, then it is given as a form
+      (`Co-Authored-By: <assistant name> <its noreply address>`) and the rule says earlier spellings
+      stay conformant and history is not rewritten.
+- [ ] AC6 — Given the acceptable-use section, when read, then it holds the three FR7 rules and cites
+      `security-conventions.md` and `data-privacy-conventions.md` rather than restating them.
+- [ ] AC7 — Given `git-conventions.md`, when its committing rules are read, then co-authorship is a
+      pointer to `ai-use-conventions.md` and the literal `Co-Authored-By: Claude <noreply@anthropic.com>`
+      rule is gone.
+- [ ] AC8 — Given `companies/_template.md` §2, when read, then it carries a sanctioned-uses slot and
+      a stricter-only attribution-policy slot.
+- [ ] AC9 — Given `CONVENTIONS_CORE.md`, when read, then AI Workflow has an attribution bullet citing
+      `ai-use-conventions.md` and the *Load for More Detail* index lists it with a trigger.
+- [ ] AC10 — Given every tracked file this item changes, when read, then none names an employer or
+      client company, its policy, or its internal tooling, in the `company: none` sense of
+      `CLAUDE.md` (read by hand). The AI tooling these conventions already address by name is not
+      a company in that sense; the new attribution rule still names no vendor as the required
+      value (FR6).
+- [ ] AC11 — Given the tree after the change, when `scripts/check-convention-links.sh`,
+      `scripts/check-machine-specifics.sh`, `scripts/check-commit-identity.sh` and
+      `scripts/check-core-drift.sh` run, then each exits green.
 
 ## QA plan
 
 - **Level:** verify — prose, no runner.
 - **Why this level:** nothing executes.
-- **Specific checks:** `scripts/check-convention-links.sh`; `scripts/check-machine-specifics.sh`
-  once 0002 has landed; AC3 read by hand, and AC6 read by hand — "does this overclaim" is a
-  judgement, and naming it as one is more honest than a grep that would pass either way.
+- **Specific checks:** the four repo scripts in AC11; AC3 and AC10 read by hand — "does this
+  overclaim" and "is this company-specific" are judgements, and naming them as such is more honest
+  than a grep that would pass either way.
 
 ## Out of scope
 
@@ -132,17 +149,6 @@ Re-derive with the design answer; un-tick anything the re-specification touches.
   company, that is a conversation with that company's counsel and it does not happen in a public
   repo.
 - Licence choice for this repo. Related, genuinely separate, and not what the reviewer raised.
-
-## Waiting on
-
-- **What:** Aaron's call on the legal-posture question. The ticket reserves it for him ("Aaron
-  making the call rather than an agent proposing one"), and `CONVENTIONS_CORE.md` → AI Workflow
-  bars delegating that kind of judgement, so a sprint session can't settle it. The recommendation
-  is below in *Notes & decisions* (2026-11-08). Answer with **accept**, or name the point you'd
-  change: R1 the reason, R2 principle vs preference, R3 no degree field, R4 the trailer form, R5
-  the file shape.
-- **Who:** Aaron (repo owner). Once he answers, `/design 0011` writes the FRs and ACs and hands
-  the item to develop.
 
 ## Notes & decisions
 
@@ -197,4 +203,26 @@ Re-derive with the design answer; un-tick anything the re-specification touches.
   conservative side of the industry split the reviewer describes. What's missing is the reason,
   the edge cases, and the acceptable-use half. That's why this is Tier 4 rather than higher:
   nothing is bleeding, and the practice in place is the defensible one.
-
+- **2026-11-14 design pass: DECIDED.** The owner answered the 2026-11-08 recommendation: **accept
+  R1–R5 exactly as recommended** (relayed by the sprint supervisor, run-20261109T000911Z). Decided:
+  R1 the reason is provenance and honest attribution, with copyright named as unsettled; R2
+  attribution is a principle, stricter-only for companies; R3 no degree-of-assistance record; R4 the
+  trailer is a form, not a literal string, with history never rewritten; R5 a new
+  `ai-use-conventions.md`, a pointer left in `git-conventions.md`, two §2 slots in the template, and
+  a core bullet. Rejected, and why, are in the 2026-11-08 entry above: copyright posture as the
+  reason, attribution as a preference, a degree field, and a paragraph inside `git-conventions.md`.
+  Re-verified today: `git-conventions.md:22-25` still states the trailer as one literal string with
+  no reason; `companies/_template.md` §2 (lines 51-58) still covers data egress only.
+  **Criteria accounting:** the old FR1–FR5 and AC1–AC6 were "hold under any answer" placeholders.
+  Confirmed: old AC1→AC1, AC2→AC2 (widened to the reformat case), AC3→AC10, AC4→AC8, AC5→AC9,
+  AC6→AC3. Added: AC4 (principle, no degree), AC5 (trailer form, history), AC6 (acceptable use),
+  AC7 (git pointer), AC11 (the four repo checks; 0002 has landed, so the machine-specifics check is
+  no longer conditional). `expects:` gains `ai-use-conventions.md` and `companies/_template.md` and
+  drops `README.md`, which lists no individual files. `qa_level: verify` stands — prose, no runner.
+  `close_by` stays unset: the hand-read ACs (AC3, AC10) need a verify pass other than the builder.
+  **Detector run on paper (AC11):** today `check-convention-links.sh` exits 1 with 17 unresolved,
+  every one `ai-use-conventions.md` named from `.tickets/` prose (items 0005, 0010, 0011, 0012,
+  FINDINGS.md); the other three checks exit 0. Creating the file per FR1 resolves all 17, so AC11
+  is reachable without touching other items. AC10 was narrowed in this pass: read literally,
+  "names a company" would forbid the AI vendor's tooling `CONVENTIONS_CORE.md` already names, which
+  FR10 must edit.
