@@ -19,8 +19,6 @@ claimed_by: "4c77"
 claimed_at: 2026-11-14T22:16:52Z
 touches:
   - CONVENTIONS_CORE.md
-  - README.md
-  - claude-code-model-config.md
 ac_digest: AC1=313280bf AC2=106f33ec AC3=818f8777 AC4=a6efc60e AC5=869a99c5 AC6=a3d05699 AC7=a665b5b0 AC8=ab2caf9b AC9=715655a2
 ---
 
@@ -245,6 +243,15 @@ Decided 2026-11-08 by `/design` (see *Notes & decisions*). FR1–FR6 hold as fir
   section must then have the same bullets as at `281aa3e^` (AC4, "gains at most one bullet",
   read as no bullet lost either). +1 byte; the core is 18,584 at HEAD, inside 0012's AC6 budget.
   Every AC passed on its own terms this round — see *QA evidence*; only this regression fails.
+- **Re-built 2026-11-14 (`develop`, token 4c77).** The only change is the line break restored before
+  `- Don't delegate to AI`, so `CONVENTIONS_CORE.md` grows by exactly 1 byte (18,584 → 18,585). Run:
+  `grep -c "^- Don.t delegate to AI" CONVENTIONS_CORE.md` → `1`; the AI Workflow section now has 4
+  `^- ` bullets, as it did at `281aa3e^` (also 4). `check-machine-specifics`, `check-commit-identity`
+  and `check-core-drift` exit 0; all six `*.test.sh` exit 0; `check-convention-links` reports nothing
+  for `agent-session-conventions.md` (its unresolved entries are `ai-use-conventions.md`, which 0011
+  creates, and pre-existing `CONVENTIONS_COR.md` mentions in ticket prose). No guard was added: catching a
+  bullet merged into the previous line is a change to `check-core-drift.sh`, outside this ticket. That
+  still needs a row (already parked in `FINDINGS.md` by design 0011, 2026-11-14).
 
 ## QA evidence
 

@@ -68,7 +68,8 @@ Essential rules for every session. Read the files listed at the bottom for deepe
 ## AI Workflow
 
 - Review every AI-generated diff like a junior engineer's PR — read it before shipping (`coding-conventions.md` → "Review AI Output Like a Junior Engineer's PR").
-- **Verify an API against the installed version, not from memory.** The repo's version may postdate training data; read the installed package's docs or source before calling it — recall is how a plausible, wrong call gets written.- Don't delegate to AI: architectural decisions, security design, product judgment (`coding-conventions.md` → "What Not to Delegate to AI").
+- **Verify an API against the installed version, not from memory.** The repo's version may postdate training data; read the installed package's docs or source before calling it — recall is how a plausible, wrong call gets written.
+- Don't delegate to AI: architectural decisions, security design, product judgment (`coding-conventions.md` → "What Not to Delegate to AI").
 - **Document what you learned in the same change, without being asked.** A non-obvious
   mechanism, a disproved theory, a "flake" that was real, a rule that misled you — record it
   when understood, not at the end; if the human has to prompt for it, the process
