@@ -78,5 +78,36 @@ $out"
 run_excluded_dir_case ".tickets"
 run_excluded_dir_case ".claude"
 
+# A file the scan cannot read is a file it cannot vouch for, so the checker refuses
+# rather than printing an all-clear over it (security-conventions.md, "A Security Control
+# That Cannot Run Blocks"; 0017).
+run_unreadable_case() {
+  local tmp out status
+  tmp="$(mktemp -d)"
+  printf 'Clean prose.\n' >"$tmp/clean.md"
+  printf 'Seen at /Users/someone/x.\n' >"$tmp/locked.md"
+  chmod 000 "$tmp/locked.md"
+
+  out="$("$CHECKER" "$tmp" 2>&1)"
+  status=$?
+
+  printf 'refuses when a file cannot be read\n'
+  if [ -r "$tmp/locked.md" ]; then
+    fail "fixture is still readable after chmod 000 (running as root?), so this case proves nothing"
+  elif [ "$status" -ne 2 ]; then
+    fail "expected exit 2, got $status. Output:
+$out"
+  elif ! printf '%s' "$out" | grep -qF 'could not scan'; then
+    fail "expected output to contain 'could not scan'. Output:
+$out"
+  else
+    pass
+  fi
+  chmod 644 "$tmp/locked.md"
+  rm -rf "$tmp"
+}
+
+run_unreadable_case
+
 printf '\n%d passed, %d failed\n' "$PASSED" "$FAILED"
 [ "$FAILED" -eq 0 ]

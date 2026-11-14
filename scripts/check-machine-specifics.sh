@@ -19,7 +19,7 @@
 # Usage: scripts/check-machine-specifics.sh [dir]
 #   dir  defaults to this script's parent (the repo root)
 #
-# Exits non-zero and prints file:line for every match.
+# Exits 1 and prints file:line for every match; exits 2 if any file could not be read.
 
 set -uo pipefail
 
@@ -41,19 +41,31 @@ if [ ! -d "$target_dir" ]; then
 fi
 target_dir="$(cd "$target_dir" && pwd)"
 
+# grep exits 1 for "no match" and 2 for "could not read something". The second is not
+# an all-clear: a file the scan never read is a file it cannot vouch for, so it refuses
+# (security-conventions.md, "A Security Control That Cannot Run Blocks").
+matches="$(
+  cd "$target_dir" &&
+    grep -rnE '/Users/[A-Za-z0-9_.-]+|/home/[A-Za-z0-9_.-]+|~/\.claude/plugins/' \
+      --include='*.md' --include='*.sh' --include='*.yml' --include='*.yaml' --include='*.json' \
+      --exclude-dir='.git' --exclude-dir='node_modules' --exclude-dir='.claude' --exclude-dir='.tickets' \
+      --exclude='check-machine-specifics.sh' --exclude='check-machine-specifics.test.sh' .
+)"
+grep_status=$?
+
+if [ "$grep_status" -gt 1 ]; then
+  printf 'error: could not scan every file under %s (grep exit %d) — refusing to report it clean\n' \
+    "$target_dir" "$grep_status" >&2
+  exit 2
+fi
+
 failures=0
 
 while IFS= read -r match; do
   [ -z "$match" ] && continue
   printf '%s\n' "$match"
   failures=$((failures + 1))
-done < <(
-  cd "$target_dir" &&
-    grep -rnE '/Users/[A-Za-z0-9_.-]+|/home/[A-Za-z0-9_.-]+|~/\.claude/plugins/' \
-      --include='*.md' --include='*.sh' --include='*.yml' --include='*.yaml' --include='*.json' \
-      --exclude-dir='.git' --exclude-dir='node_modules' --exclude-dir='.claude' --exclude-dir='.tickets' \
-      --exclude='check-machine-specifics.sh' --exclude='check-machine-specifics.test.sh' .
-)
+done <<<"$matches"
 
 if [ "$failures" -ne 0 ]; then
   printf '\n%d machine-specific reference(s).\n' "$failures" >&2
