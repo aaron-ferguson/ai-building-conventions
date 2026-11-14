@@ -53,7 +53,7 @@ the path is not worth a column — it was the bulk of every row.
 | 0007 | Restructure on-demand rule loading as Claude Skills | design | blocked |  |
 | 0010 | Add conventions for working with Claude itself | verify | ready |  |
 | 0014 | Enforce git-conventions.md's Destructive Commands list with a PreToolUse hook | develop | ready |  |
-| 0011 | Add a legal and acceptable-use convention for AI-assisted work | develop | in-progress |  |
+| 0011 | Add a legal and acceptable-use convention for AI-assisted work | verify | ready |  |
 | 0015 | Check a project's .gitignore against git-conventions.md's Essentials list | develop | ready |  |
 | 0006 | Decide how the conventions are distributed and make them machine-portable | verify | waiting |  |
 
