@@ -188,3 +188,42 @@ See *Notes & decisions*.
   ticket touched none of those files, and the tree was clean (`git status --porcelain` empty)
   before the edit. AC3's links half therefore reads red on the baseline; `check-core-drift.sh`
   passes. Already parked in `FINDINGS.md` (2026-11-09, design 0006); it still needs a row.
+
+- **Verify 2026-11-14 (token 1789) — handed to `queue`: AC3 is a stale contract.** AC3 requires
+  `scripts/check-convention-links.sh` to *pass*; it exits 1 with `8 unresolved reference(s)`, every
+  one `ai-use-conventions.md` named from `.tickets/` prose (FINDINGS.md, items 0005, 0006, 0010,
+  0011, 0012, 0016) — none in a convention file, none introduced by `b3df98e`, and it was red at
+  `b3df98e` too (11). The checker scans `.tickets/` (FINDINGS.md 2026-11-08 entry), so "passes over
+  the tree" is unreachable until 0011's file lands; 0010 (AC9) and 0012 (AC7) were scoped to
+  references the change introduces for exactly this reason. **Constraint for re-specification:**
+  scope AC3's links half to references this change introduces or alters, as 0010's AC9 does; the
+  heading half (no heading text changed, `check-core-drift.sh` passes) already holds. Every other
+  AC passed this round — see *QA evidence*. Also for `queue`: AC9 reads "after the change"; it
+  passes at `b3df98e` (18,425) but HEAD is 18,584 after 0012 grew the core under its own +400
+  budget, so name the commit AC9 measures at.
+
+## QA evidence
+
+Conventions: `.` (repo root, `config.yml` `conventions.path`)
+Level: `verify` (frontmatter; QA plan agrees). Unit suite also run per file:
+`for t in scripts/*.test.sh hooks/*.test.sh; do "$t"; done` — all six exit 0
+(6, 11, 4, 5, 19, 11 passed, 0 failed). `./next --ac-digest 0005 --check` → `0005: ac_digest matches`.
+Tree at Step 2: clean. At verdict: ` M .tickets/items/0011-add-a-legal-and-acceptable-use-convention.md`
+(another session) — intersection with the evidence set empty.
+
+| AC | How checked | Result |
+|---|---|---|
+| AC1 | Read `CONVENTIONS_CORE.md:99`: "An unmarked rule is a principle; a preference is marked wherever it is stated, here too." No forward reference | pass |
+| AC2 | `grep -n -i preference coding-conventions.md` → lines 9 (FR2 opening), 14 verbs, 15 abbreviations, 18 case scheme, 46 one-liners, 69 Shallow Nesting, 108 *Immutability Preference* heading. Exactly FR3 plus the two exceptions; no other Tier 1 body. Mutation (scratch copy): drop the one-liner mark → grep count 1→0 | pass |
+| AC3 | `git diff -U0 b3df98e^ b3df98e -- coding-conventions.md \| grep '^[-+]#'` empty; `check-core-drift.sh` exit 0; `check-convention-links.sh` **exit 1, 8 unresolved**, all `ai-use-conventions.md` from `.tickets/` | **stale** — links half unreachable (Notes) |
+| AC4 | `grep -c -i 'no exceptions' coding-conventions.md` = 0; line 9 names project `CLAUDE.md` or company profile, never ad hoc | pass |
+| AC5 | `CONVENTIONS_CORE.md:22,25,27`: verbs, one-liners, nesting carry `Preference:`; "exactly what they are; files for what they do" and magic numbers unmarked. Mutation (scratch copy): drop the nesting mark → grep count 1→0 | pass |
+| AC6 | Read `README.md` bullet: test (correctness/safety vs consistency), mark in body and core restatement, never a heading, unsure → principle, with the asymmetric-cost reason | pass |
+| AC7 | Read `CONVENTIONS_CORE.md:23-26` against :99 — calibration keeps principles unscalable, default keeps unmarked = principle; no contradiction | pass |
+| AC8 | `grep -n -i preference CONVENTIONS_CORE.md` → no hit in Testing, Security, Environments & Data or privacy/accessibility bullets | pass |
+| AC9 | `git show b3df98e:CONVENTIONS_CORE.md \| wc -c` = 18425 ≤ 18435. HEAD = 18584 (0012's growth). Mutation: +20 bytes on scratch copy → 18604, over | pass at its commit |
+| NFR Documentation | Decision and reasoning in *Notes & decisions*, landed with the build | holds; unguarded (prose) |
+| NFR Performance | AC9's byte count; no size guard exists in `check-core-drift.sh` (FINDINGS 2026-11-08) | holds at `b3df98e`; unguarded |
+
+Other checks: `check-commit-identity.sh` exit 0 (no new violations); `check-machine-specifics.sh` exit 0.
+Out-of-FR edit (BDR bullet compression) read: meaning unchanged.
