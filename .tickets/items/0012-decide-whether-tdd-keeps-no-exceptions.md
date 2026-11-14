@@ -161,3 +161,27 @@ Decided 2026-11-08 — option 3, extended by a fact the question missed (see *No
   `check-convention-links` reports 7 unresolved, none from `CONVENTIONS_CORE.md` or
   `testing-conventions.md` (AC7); all are in `.tickets/` naming `ai-use-conventions.md`, one of them
   added by this session's 0010 notes.
+
+## QA evidence
+
+Conventions: `.` (repo root, `config.yml` `conventions.path`)
+Level: `verify` (frontmatter; QA plan agrees). Unit suite per file, same session:
+`for t in scripts/*.test.sh hooks/*.test.sh; do "$t"; done` — all six exit 0.
+`./next --ac-digest 0012 --check` → `0012: ac_digest matches`. Tree at Step 2: clean; at verdict: clean.
+Verified 2026-11-14 (token fdfa).
+
+| AC | How checked | Result |
+|---|---|---|
+| AC1 | `grep -n -i 'no exceptions' CONVENTIONS_CORE.md testing-conventions.md` → no hits; `CONVENTIONS_CORE.md:37` and `testing-conventions.md:9` both open "TDD for every functional change". Mutation (scratch copy): restore "TDD always:" and the opening "No exceptions." → `functional=0 noexc=1` | pass |
+| AC2 | Read core bullet `:37`: "A principle, so no project scales it down; the one exemption is a prototype, while it stays one (`discovery-conventions.md` → "A Prototype Is Built to Be Thrown Away", …)" | pass |
+| AC3 | Read `testing-conventions.md:9`: same scope, "a project cannot scale it down in its `CLAUDE.md`", same prototype exemption and citation | pass |
+| AC4 | `CONVENTIONS_CORE.md:96` lists TDD among Principles; the full "Scaling down never touches a principle." line matches byte-for-byte at `3f8c0a7^` and HEAD (`grep -c` 1 and 1) | pass |
+| AC5 | *Notes & decisions*: option 3 chosen, premise misreading recorded, options 1 and 2 rejected with reasons | pass |
+| AC6 | `wc -c`: `3f8c0a7^` 18423 → `3f8c0a7` 18584, +161 ≤ 400 (+149 against the 18,435 the QA plan names) | pass |
+| AC7 | `check-convention-links.sh` lines `from CONVENTIONS_CORE.md` / `from testing-conventions.md` → 0; its 8 unresolved are all in `.tickets/` | pass |
+| NFR Documentation | Reasoning in Notes, both files now agree (AC1/AC3) | holds; unguarded (prose) |
+| NFR Performance | +161 bytes, no exception list added | holds; byte cap unguarded (FINDINGS 2026-11-08) |
+
+Extra edit (opening "No exceptions." removed) judged in scope: it is the unqualified phrase AC1 forbids.
+Not this ticket's: `CONVENTIONS_CORE.md:71` fused bullet is `281aa3e` (0010), sent back there.
+
