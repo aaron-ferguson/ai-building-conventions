@@ -3,7 +3,7 @@ id: "0012"
 title: Decide whether TDD keeps its "no exceptions" framing
 type: chore
 next: verify
-status: ready
+status: in-progress
 qa_level: verify
 size: s
 created: 2026-08-26
@@ -14,8 +14,8 @@ relates: ["0005"]
 expects:
   - CONVENTIONS_CORE.md
   - testing-conventions.md
-claimed_by:
-claimed_at:
+claimed_by: "fdfa"
+claimed_at: 2026-11-14T21:57:58Z
 touches:
 ac_digest: AC1=2bf17bdc AC2=5876a792 AC3=ee63b2a8 AC4=259b2231 AC5=4ad3d873 AC6=daa50d49 AC7=6f398741
 ---
