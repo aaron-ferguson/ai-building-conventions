@@ -29,8 +29,9 @@ pass() {
 
 envelope() {
   local command="$1" cwd="$2"
+  # -Rs, not -R: a multi-line command must encode as one JSON string, not one per line.
   printf '{"tool_name":"Bash","cwd":%s,"tool_input":{"command":%s}}' \
-    "$(printf '%s' "$cwd" | jq -R .)" "$(printf '%s' "$command" | jq -R .)"
+    "$(printf '%s' "$cwd" | jq -Rs .)" "$(printf '%s' "$command" | jq -Rs .)"
 }
 
 # Feeds a Bash tool-call envelope for the given command, run from the given cwd (default:
