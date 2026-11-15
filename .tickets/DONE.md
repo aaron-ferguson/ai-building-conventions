@@ -2,6 +2,7 @@
 
 | ID | Title | Type | QA | Closed | Item |
 |------|-------|------|----|--------|------|
+| 0014 | Enforce git-conventions.md's Destructive Commands list with a PreToolUse hook | feature | unit | 2026-11-15 | [items/0014-enforce-destructive-git-commands-with-a-hook.md](items/0014-enforce-destructive-git-commands-with-a-hook.md) |
 | 0005 | Fix the default that makes every unlabeled rule non-negotiable | bug | verify | 2026-11-15 | [items/0005-fix-the-default-for-unlabeled-rules.md](items/0005-fix-the-default-for-unlabeled-rules.md) |
 | 0018 | Stop check-convention-links.sh scanning .tickets/ prose | bug | unit | 2026-11-15 | [items/0018-stop-the-links-check-scanning-ticket-prose.md](items/0018-stop-the-links-check-scanning-ticket-prose.md) |
 | 0015 | Check a project's .gitignore against git-conventions.md's Essentials list | feature | unit | 2026-11-14 | [items/0015-check-a-projects-gitignore-against-the-essentials-list.md](items/0015-check-a-projects-gitignore-against-the-essentials-list.md) |

@@ -2,8 +2,8 @@
 id: "0014"
 title: Enforce git-conventions.md's Destructive Commands list with a PreToolUse hook
 type: feature
-next: verify
-status: in-progress
+next:
+status: done
 qa_level: unit
 size: m
 created: 2026-09-26
@@ -17,9 +17,10 @@ expects:
   - .claude/settings.json
   - git-conventions.md
   - README.md
-claimed_by: "81e6"
-claimed_at: 2026-11-15T03:05:18Z
+claimed_by:
+claimed_at:
 touches:
+closed: 2026-11-15
 ---
 
 ## Problem
@@ -75,23 +76,23 @@ was outside that ticket's own acceptance criteria.
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the hook installed, when `git push --force` or `git push -f` runs, then it is
+- [x] AC1 — Given the hook installed, when `git push --force` or `git push -f` runs, then it is
       refused and the message names `git-conventions.md`.
-- [ ] AC2 — Given the hook installed, when `git push --force-with-lease` runs, then it is permitted.
-- [ ] AC3 — Given the hook installed, when `git reset --hard` runs, then it is refused.
-- [ ] AC4 — Given the hook installed, when any git command carries `--no-verify`, then it is
+- [x] AC2 — Given the hook installed, when `git push --force-with-lease` runs, then it is permitted.
+- [x] AC3 — Given the hook installed, when `git reset --hard` runs, then it is refused.
+- [x] AC4 — Given the hook installed, when any git command carries `--no-verify`, then it is
       refused.
-- [ ] AC5 — Given the hook installed, when `git commit --amend` runs, then it is handled per the
+- [x] AC5 — Given the hook installed, when `git commit --amend` runs, then it is handled per the
       FR4 decision made in `develop` (refused unconditionally, or refused only when the current
       branch has an upstream and the commit being amended is already pushed) — record which in
       Notes & decisions.
-- [ ] AC6 — Given the hook installed, when `git rebase` runs on a branch with an upstream tracking
+- [x] AC6 — Given the hook installed, when `git rebase` runs on a branch with an upstream tracking
       ref, then it is refused; when run on a branch with no upstream, it is permitted.
-- [ ] AC7 — Given the hook's `.test.sh`, when the `unit` command runs, then all cases pass,
+- [x] AC7 — Given the hook's `.test.sh`, when the `unit` command runs, then all cases pass,
       including a missing-`jq` case asserting a refusal (per FR9).
-- [ ] AC8 — Given `.claude/settings.json`, when it is read, then it wires this hook alongside
+- [x] AC8 — Given `.claude/settings.json`, when it is read, then it wires this hook alongside
       0004's two.
-- [ ] AC9 — Given `git-conventions.md`'s *Destructive Commands* section, when it is read, then it
+- [x] AC9 — Given `git-conventions.md`'s *Destructive Commands* section, when it is read, then it
       names this hook.
 
 ## QA plan
@@ -173,6 +174,10 @@ was outside that ticket's own acceptance criteria.
   - **Whole tree at `1912cfa`:** `config.yml` `unit` green (8 suites, the hook's 33/33);
     `check-core-drift`, `check-commit-identity`, `check-machine-specifics`,
     `check-convention-links` all exit 0. That unblocks 0005 AC3 and 0011 AC11.
+- 2026-11-14 — verify (token 81e6, sprint run-20261109T000911Z): **PASS, closed.** Every AC
+  re-checked from this round's own evidence. The develop mutation table was re-run as eleven
+  requirement mutations, not inherited, and the live drive was repeated in this session
+  (*QA evidence*). `ac_digest` is absent, so the criteria could not be digest-checked.
 
 ## Waiting on
 
@@ -190,3 +195,47 @@ was outside that ticket's own acceptance criteria.
   ```
 
   Then AC8 holds and the README's "This repo wires them" is true again for all three hooks.
+
+## QA evidence
+
+### Verify 2026-11-14 (token 81e6, sprint run-20261109T000911Z) — PASS
+
+Conventions: `.` (repo root, `config.yml` `conventions.path`)
+Level: `unit` (frontmatter; QA plan agrees). No lint or typecheck is configured. Command run as
+configured, verbatim: `bash -c 'for t in scripts/*.test.sh hooks/*.test.sh; do "$t" || exit 1; done'`
+→ exit 0; per-file tallies `8 passed, 0 failed` · `18` · `4` · `11` · `6` · `33` · `19` · `11`
+(each `, 0 failed`). HEAD `262869e`. Tree at Step 2: clean, so the dirty set is empty and the
+verdict is not advisory.
+`./next --ac-digest 0014 --check` → `ac_digest absent — unverifiable: no stamp to compare the criteria against`.
+
+Clause table: AC1 hook installed / `push --force` refused / `push -f` refused / message names
+`git-conventions.md` · AC2 installed / `--force-with-lease` permitted · AC3 installed / `reset --hard`
+refused · AC4 installed / *any* git command with `--no-verify` refused (two commands: `commit`,
+`push`) · AC5 installed / amend handled per FR4 decision / decision recorded (refused only when
+published) · AC6 installed / rebase with upstream refused / rebase without upstream permitted · AC7
+unit command / all cases pass / missing-`jq` refusal case · AC8 `settings.json` / wires this hook /
+alongside 0004's two · AC9 *Destructive Commands* / names this hook.
+
+Mutations: applied to `hooks/block-destructive-git-commands.sh` (committed), restored from a copy
+after each one, `cmp` confirming the edit landed. Control afterwards was `33 passed, 0 failed`, and
+`git status --porcelain` was empty.
+
+| AC | Evidence (paths) | Requirement mutation → red | Result |
+|---|---|---|---|
+| AC1 | `hooks/block-destructive-git-commands.test.sh` force cases; live: `git -C <nonexistent> push -f` refused by the harness, naming `git-conventions.md` | M1 drop `--force` → 3 red; M2 drop `-f` cluster → 3 red; M3 drop `git-conventions.md` from message → 17 red | pass |
+| AC2 | test `permits 'git push --force-with-lease'`; live: passed the hook, git exit 128 on the missing dir | M4 refuse every `--*` push flag → 1 red | pass |
+| AC3 | test `refuses 'git reset --hard'`; live refused | M5 → 1 red | pass |
+| AC4 | tests for `commit --no-verify`, `push --no-verify`, `commit -n`; live `commit --no-verify` refused | M6 → 2 red (both commands) | pass |
+| AC5 | Notes: "amend is refused only when published"; tests published/unpushed/no-upstream/cd/-C/no-repo | M7 allow published → 3 red; M8 refuse unconditionally → 2 red | pass |
+| AC6 | tests with/without upstream; live `git rebase --abort` on `main` (upstream `origin/main`) refused | M9 allow with upstream → 2 red; M10 refuse without upstream → 1 red | pass |
+| AC7 | unit command exit 0, hook 33/33, incl. `blocks the command when jq is missing` | M11 drop `jq` guard → 1 red | pass |
+| AC8 | `jq` over `.claude/settings.json` → `PreToolUse`/`Bash`: sweeping-stage, scan-secrets, destructive (`70e2fb5`); the live refusals above prove it is wired | — (read; the live drive is the behavioural guard) | pass |
+| AC9 | `git-conventions.md` *Destructive Commands*: "Enforced by `hooks/block-destructive-git-commands.sh`" | — (read) | pass |
+| NFR Security | fails closed: missing `jq`, non-JSON, unterminated quote, uncheckable repo → exit 2 | M11 → red | holds, guarded |
+| NFR Dependencies | bash, jq, sed, cat, git only — same set as 0004's hooks | — | holds, unguarded |
+| NFR Documentation | FR8 landed in `40ebc1c` with the hook | — (prose) | holds, unguarded |
+| Always-on | `1912cfa` core touch: index wording only, 39→39 bytes; `check-core-drift.sh` exit 0 | — | holds |
+
+Live drive caveat, as develop recorded: the published-amend case was not driven live. HEAD here is
+ahead of its upstream, so the hook would allow it and a real commit would be rewritten. The unit
+cases M7 and M8 cover it.
