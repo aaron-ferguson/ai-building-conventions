@@ -5,6 +5,11 @@ project: AI Building Conventions
 conventions:
   path: .
 
+# The writable ai-building-tools checkout, so a finding about the tools routes to its own buffer.
+# Never the plugin install, which the plugin system refreshes over anything parked there.
+tools:
+  path: ../ai-building-tools
+
 # Monotonic. queue claims this number for a new item, then increments it.
 next_id: 21
 
