@@ -164,7 +164,7 @@ Read on demand (all live alongside this file):
 - **Progressive delivery** (deploy ≠ release; flags, kill switches) → `progressive-delivery-conventions.md`
 - **Incidents** (**load only during/right after one**) → `incident-conventions.md`
 - **Documentation** (README, layering, decision records, business decision records) → `documentation-conventions.md`
-- **Git** (destructive commands, branch management) → `git-conventions.md`
+- **Git** (enforced destructive commands, branches) → `git-conventions.md`
 - **CI/CD & code review** (checks, branch protection, PR process) → `cicd-conventions.md`
 - **Deployment** (topology, rollback, readiness) → `deployment-conventions.md`
 - **Observability** (structured logs, error tracking, metrics) → `observability-conventions.md`
