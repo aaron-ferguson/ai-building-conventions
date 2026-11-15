@@ -97,3 +97,85 @@ artefacts of how they were derived, not observations. Read the row with these:
   prose). `--session-id` DID pin correctly this run, unlike the previous sprint's experience, so
   every session harvested cleanly. Verdicts were read from the backlog instead, per the skill's own
   "the backlog *is* the state".
+
+## sprint run-20261109T000911Z -- ended 2026-11-15T03:13:29Z
+
+| Figure | Estimate | Actual | Estimate source |
+|---|---|---|---|
+| tickets | 5 | 12 | confirmed scope @ 2026-11-15T03:14:07Z |
+| wall_clock_min | 11634 | 8809 | LEDGER.md 2 recorded sprint(s) over 7 ticket(s), 2 predate the tail split, actual from run-20261109T000911Z.jsonl event timestamps |
+| tokens | 60355148 | 47660500 | LEDGER.md 2 recorded sprint(s) over 7 ticket(s), 2 predate the tail split — partial: 1 unpriced turn(s) |
+| usd | 27.58 | 31.13 | LEDGER.md 2 recorded sprint(s) over 7 ticket(s), 2 predate the tail split — partial: 1 unpriced turn(s) |
+| tail_tokens | no prior | 4852135 | harvest-usage.sh over 5 session id(s) @ 2026-11-15T03:14:07Z — partial: 1 unpriced turn(s) |
+| tail_usd | no prior | 5.55 | harvest-usage.sh over 5 session id(s) @ 2026-11-15T03:14:07Z — partial: 1 unpriced turn(s) |
+
+| Window | Stage | Elapsed min | Context tokens | USD |
+|---|---|---|---|---|
+| 295c6ad6 | design | 2.6 | 993328 | 1.10 |
+| e2ada3dc | design | 6.0 | 1428530 | 1.03 |
+| 38f3b090 | design | 2.5 | 1598720 | 1.18 |
+| 48a08bcc | design | 1.1 | 385755 | 0.59 |
+| f67c5d47 | design | 2.3 | 1257463 | 0.94 |
+| d65c5c4f | develop | 1.9 | 1110507 | 0.91 |
+| 3d9d94e3 | verify | 2.8 | 1192792 | 0.94 |
+| c2d8e9c3 | develop | 10.1 | 8954553 | 3.84 |
+| ccbdeb02 | verify | 8473.8 | 3741831 | 2.67 |
+| c485e77d | design | 2.9 | 1524396 | 1.20 |
+| 5cfe9e8d | queue | 0.7 | 427890 | 0.65 |
+| c16375c8 | queue | 1.1 | 626442 | 0.68 |
+| 27cf90f5 | develop | 1.9 | 994754 | 0.96 |
+| 6b19c1f4 | verify | 2.0 | 914844 | 0.82 |
+| 60de1683 | develop | 4.3 | 2075527 | 1.57 |
+| a7847236 | verify | 2.4 | 967022 | 0.92 |
+| 41e5e1f9 | develop | 8.0 | 5249455 | 2.83 |
+| 839eab48 | verify | 5.8 | 3169489 | 1.87 |
+| d6a2c976 | develop | 5.7 | 3274132 | 2.06 |
+| 4268e652 | queue | 254.9 | 2077712 | 2.37 |
+| 0a3f03c7 | develop | 2.1 | 1408401 | 1.15 |
+| a9c55e9b | verify | 1.8 | 1380291 | 1.07 |
+| f35f74c7 | develop | 2.3 | 1858969 | 1.20 |
+| fab3cc0e | verify | 5.5 | 4179741 | 2.28 |
+| 31d42b4a | retro | 3.4 | 1457161 | 1.34 |
+| 1ad8f153 | queue | 0.2 | 262930 | 0.50 |
+| total | 26 window(s) | 8808.1 | 52512635 | 36.67 |
+| average | per window | 338.8 | 2019716 | 1.41 |
+WINDOWS elapsed is first to last turn per transcript and excludes start-up (harvest-usage.sh --by-session over 26 session id(s) @ 2026-11-15T03:14:07Z)
+CLOSED none (run-20261109T000911Z.jsonl outcome events @ 2026-11-15T03:14:07Z)
+
+GATE develop 1 ticket(s) session d65c5c4f: predicted USD 0.00 (config.yml stage_budget_usd, as at unstamped @ 2026-11-15T03:14:07Z) observed USD 0.91 (harvest-usage.sh over 1 session id(s) @ 2026-11-15T03:14:07Z)
+GATE develop 4 ticket(s) session c2d8e9c3: predicted USD 0.00 (config.yml stage_budget_usd, as at unstamped @ 2026-11-15T03:14:07Z) observed USD 3.84 (harvest-usage.sh over 1 session id(s) @ 2026-11-15T03:14:07Z)
+GATE develop 1 ticket(s) session 27cf90f5: predicted USD 0.00 (config.yml stage_budget_usd, as at unstamped @ 2026-11-15T03:14:07Z) observed USD 0.96 (harvest-usage.sh over 1 session id(s) @ 2026-11-15T03:14:07Z)
+GATE develop 1 ticket(s) session 60de1683: predicted USD 0.00 (config.yml stage_budget_usd, as at unstamped @ 2026-11-15T03:14:07Z) observed USD 1.57 (harvest-usage.sh over 1 session id(s) @ 2026-11-15T03:14:07Z)
+GATE develop 3 ticket(s) session 41e5e1f9: predicted USD 0.00 (config.yml stage_budget_usd, as at unstamped @ 2026-11-15T03:14:07Z) observed USD 2.83 (harvest-usage.sh over 1 session id(s) @ 2026-11-15T03:14:07Z)
+GATE develop 1 ticket(s) session d6a2c976: predicted USD 0.00 (config.yml stage_budget_usd, as at unstamped @ 2026-11-15T03:14:07Z) observed USD 2.06 (harvest-usage.sh over 1 session id(s) @ 2026-11-15T03:14:07Z)
+GATE develop 1 ticket(s) session 0a3f03c7: predicted USD 0.00 (config.yml stage_budget_usd, as at unstamped @ 2026-11-15T03:14:07Z) observed USD 1.15 (harvest-usage.sh over 1 session id(s) @ 2026-11-15T03:14:07Z)
+GATE develop 1 ticket(s) session f35f74c7: predicted USD 0.00 (config.yml stage_budget_usd, as at unstamped @ 2026-11-15T03:14:07Z) observed USD 1.20 (harvest-usage.sh over 1 session id(s) @ 2026-11-15T03:14:07Z)
+RATIO verify_usd_per_ticket unbatched session 3d9d94e3 = 0.94
+  numerator USD 0.94 (harvest-usage.sh over 1 session id(s) @ 2026-11-15T03:14:07Z)
+  denominator 1 ticket(s) (run-20261109T000911Z.jsonl outcome events @ 2026-11-15T03:14:07Z)
+RATIO verify_usd_per_ticket batched session ccbdeb02 = 0.67, partial: 1 unpriced turn(s)
+  numerator USD 2.67, partial: 1 unpriced turn(s) (harvest-usage.sh over 1 session id(s) @ 2026-11-15T03:14:07Z)
+  denominator 4 ticket(s) (run-20261109T000911Z.jsonl outcome events @ 2026-11-15T03:14:07Z)
+RATIO verify_usd_per_ticket unbatched session 6b19c1f4 = 0.82
+  numerator USD 0.82 (harvest-usage.sh over 1 session id(s) @ 2026-11-15T03:14:07Z)
+  denominator 1 ticket(s) (run-20261109T000911Z.jsonl outcome events @ 2026-11-15T03:14:07Z)
+RATIO verify_usd_per_ticket unbatched session a7847236 = 0.92
+  numerator USD 0.92 (harvest-usage.sh over 1 session id(s) @ 2026-11-15T03:14:07Z)
+  denominator 1 ticket(s) (run-20261109T000911Z.jsonl outcome events @ 2026-11-15T03:14:07Z)
+RATIO verify_usd_per_ticket batched session 839eab48 = 0.62
+  numerator USD 1.87 (harvest-usage.sh over 1 session id(s) @ 2026-11-15T03:14:07Z)
+  denominator 3 ticket(s) (run-20261109T000911Z.jsonl outcome events @ 2026-11-15T03:14:07Z)
+RATIO verify_usd_per_ticket batched session a9c55e9b = 0.54
+  numerator USD 1.07 (harvest-usage.sh over 1 session id(s) @ 2026-11-15T03:14:07Z)
+  denominator 2 ticket(s) (run-20261109T000911Z.jsonl outcome events @ 2026-11-15T03:14:07Z)
+RATIO verify_usd_per_ticket batched session fab3cc0e = 0.76
+  numerator USD 2.28 (harvest-usage.sh over 1 session id(s) @ 2026-11-15T03:14:07Z)
+  denominator 3 ticket(s) (run-20261109T000911Z.jsonl outcome events @ 2026-11-15T03:14:07Z)
+DESIGN 0005 session 295c6ad6 concurrent: predicted USD 2.32 (MEASUREMENT.md per-skill table, recorded 2026-08-24 @ 2026-11-15T03:14:07Z) observed USD 1.10 (harvest-usage.sh over 1 session id(s) @ 2026-11-15T03:14:07Z)
+DESIGN 0006 session e2ada3dc concurrent: predicted USD 2.32 (MEASUREMENT.md per-skill table, recorded 2026-08-24 @ 2026-11-15T03:14:07Z) observed USD 1.03 (harvest-usage.sh over 1 session id(s) @ 2026-11-15T03:14:07Z)
+DESIGN 0010 session 38f3b090 concurrent: predicted USD 2.32 (MEASUREMENT.md per-skill table, recorded 2026-08-24 @ 2026-11-15T03:14:07Z) observed USD 1.18 (harvest-usage.sh over 1 session id(s) @ 2026-11-15T03:14:07Z)
+DESIGN 0011 session 48a08bcc concurrent: predicted USD 2.32 (MEASUREMENT.md per-skill table, recorded 2026-08-24 @ 2026-11-15T03:14:07Z) observed USD 0.59 (harvest-usage.sh over 1 session id(s) @ 2026-11-15T03:14:07Z)
+DESIGN 0012 session f67c5d47 concurrent: predicted USD 2.32 (MEASUREMENT.md per-skill table, recorded 2026-08-24 @ 2026-11-15T03:14:07Z) observed USD 0.94 (harvest-usage.sh over 1 session id(s) @ 2026-11-15T03:14:07Z)
+DESIGN 0011 session c485e77d concurrent: predicted USD 2.32 (MEASUREMENT.md per-skill table, recorded 2026-08-24 @ 2026-11-15T03:14:07Z) observed USD 1.20 (harvest-usage.sh over 1 session id(s) @ 2026-11-15T03:14:07Z)
+FINDINGS parked 0 (run-20261109T000911Z.jsonl outcome events @ 2026-11-15T03:14:07Z)
+RETRO consumed 0 produced 1 (run-20261109T000911Z.jsonl outcome events @ 2026-11-15T03:14:07Z)
