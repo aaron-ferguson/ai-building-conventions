@@ -221,8 +221,38 @@ See *Notes & decisions*.
   its unchanged AC3 once 0018 closes. **Reason:** fixing the check, not narrowing the AC, is what
   makes AC3 reachable as written. No acceptance criterion changed; `ac_digest` unchanged. 0011 is
   no longer a blocker: nothing in 0005's criteria depends on 0011's verdict.
+- **Verify 2026-11-14 (token 4438, sprint run-20261109T000911Z) — not closed; the red belongs
+  to 0014, so the row stays at `verify`.** 0018 landed: `scripts/check-convention-links.sh` now
+  exits 0, so AC3's links half is green. AC3's other half, `scripts/check-core-drift.sh`, **exits 1**:
+  `` `git-conventions.md` was committed more recently than CONVENTIONS_CORE.md — the core may be
+  stale `` / `1 drift issue(s) found.` The newer commit is `40ebc1c` (0014, 15:35:28), after the
+  core's last commit `229d0b8` (15:23:42). 0005 never touched `git-conventions.md`, and 0014's own
+  notes record this drift and defer whether a core touch is warranted to the session finishing its
+  FR7. That makes it a red no ticket in this gate owns. It closes nothing here. No AC is stale and
+  no code is owed, so neither `queue` nor `develop` gets it. The row waits at `verify` for 0014 to
+  clear the drift. All other checks are green (*QA evidence*, this round).
 
 ## QA evidence
+
+### Verify 2026-11-14 (token 4438) — not closed: unattributed red (0014)
+
+Conventions: `.` (repo root, `config.yml` `conventions.path`)
+Level: `verify` (frontmatter; QA plan agrees). Commands run, verbatim:
+`for s in check-convention-links check-core-drift check-commit-identity check-machine-specifics; do scripts/$s.sh; done`
+and `for t in scripts/*.test.sh hooks/*.test.sh; do "$t"; done`.
+`./next --ac-digest 0005 --check` → `0005: ac_digest matches`. Tree at Step 2: clean.
+
+| Check | Result |
+|---|---|
+| `check-convention-links.sh` | exit 0, `All convention links resolve.` (0018 cleared the `.tickets/` red) |
+| `check-core-drift.sh` | **exit 1**, `git-conventions.md` newer than the core: `40ebc1c` (0014) after `229d0b8` |
+| `check-commit-identity.sh` | exit 0, `No new violations.` |
+| `check-machine-specifics.sh` | exit 0 |
+| unit suite (8 files) | all exit 0: 8, 18, 4, 11, 6, 33, 19, 11 passed, 0 failed |
+| AC3 | **not passable as written**: drift is red, caused by 0014 and not by this change |
+| AC1, AC2, AC4–AC9 | not re-ticked this round; the pass stopped at the unattributed red, and the next pass re-checks them all anyway |
+
+### Verify 2026-11-14 (token 1789)
 
 Conventions: `.` (repo root, `config.yml` `conventions.path`)
 Level: `verify` (frontmatter; QA plan agrees). Unit suite also run per file:

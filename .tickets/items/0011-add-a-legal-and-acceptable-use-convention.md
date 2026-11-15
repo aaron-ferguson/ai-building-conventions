@@ -277,8 +277,35 @@ Derived from the decision of 2026-11-14 (R1–R5, *Notes & decisions*).
   acceptance criterion changed and none is un-ticked (none was ticked); `ac_digest` unchanged.
   The re-entry constraint above — reword this item's own quoted path — is moot once 0018 lands,
   since the check no longer reads this file. Third exit (`verify`, not `develop`): no FR gains code.
+- **Verify 2026-11-14 (token 3e79, sprint run-20261109T000911Z) — not closed; the red belongs
+  to 0014, so the row stays at `verify`.** 0018 landed: `scripts/check-convention-links.sh` now
+  exits 0. AC11 still fails as written, because `scripts/check-core-drift.sh` **exits 1**:
+  `` `git-conventions.md` was committed more recently than CONVENTIONS_CORE.md — the core may be
+  stale ``. The newer commit is `40ebc1c` (0014, 15:35:28), not this item's `c57e94b` (15:19:37):
+  the core's `229d0b8` (15:23:42) post-dates `c57e94b`, so this change was drift-clean. 0014's notes
+  record this drift and defer the core-touch decision to its FR7 session. That makes it a red no
+  ticket in this gate owns. It closes nothing here. No AC is stale and no code is owed. The row waits
+  at `verify` for 0014 to clear it. The other three checks and the unit suite are green.
 
 ## QA evidence
+
+### Verify 2026-11-14 (token 3e79) — not closed: unattributed red (0014)
+
+Conventions: `.` (repo root, `config.yml` `conventions.path`)
+Level: `verify` (frontmatter; QA plan agrees). Commands run, verbatim:
+`for s in check-convention-links check-core-drift check-commit-identity check-machine-specifics; do scripts/$s.sh; done`
+and `for t in scripts/*.test.sh hooks/*.test.sh; do "$t"; done`.
+`./next --ac-digest 0011 --check` → `0011: ac_digest matches`. Tree at Step 2: clean.
+
+| Check | Result |
+|---|---|
+| `check-convention-links.sh` | exit 0, `All convention links resolve.` |
+| `check-core-drift.sh` | **exit 1**, `git-conventions.md` newer than the core: `40ebc1c` (0014) after `229d0b8` |
+| `check-commit-identity.sh` | exit 0, `No new violations.` |
+| `check-machine-specifics.sh` | exit 0 |
+| unit suite (8 files) | all exit 0: 8, 18, 4, 11, 6, 33, 19, 11 passed, 0 failed |
+| AC11 | **fail as written**: drift is red, caused by 0014 and not by this change |
+| AC1–AC10 | not re-ticked this round; the next pass re-checks them all anyway |
 
 ### Verify 2026-11-14 (token 6561) — FAIL (AC11)
 
