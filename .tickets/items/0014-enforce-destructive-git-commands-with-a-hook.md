@@ -3,7 +3,7 @@ id: "0014"
 title: Enforce git-conventions.md's Destructive Commands list with a PreToolUse hook
 type: feature
 next: verify
-status: ready
+status: in-progress
 qa_level: unit
 size: m
 created: 2026-09-26
@@ -17,8 +17,8 @@ expects:
   - .claude/settings.json
   - git-conventions.md
   - README.md
-claimed_by:
-claimed_at:
+claimed_by: "81e6"
+claimed_at: 2026-11-15T03:05:18Z
 touches:
 ---
 
