@@ -20,11 +20,8 @@ expects:
 claimed_by: "2359"
 claimed_at: 2026-11-15T03:01:12Z
 touches:
-  - hooks/block-destructive-git-commands.sh
-  - hooks/block-destructive-git-commands.test.sh
-  - .claude/settings.json
-  - git-conventions.md
-  - README.md
+  - CONVENTIONS_CORE.md
+  - .claude/settings.json   # read only, AC8
 ---
 
 ## Problem
@@ -156,6 +153,28 @@ was outside that ticket's own acceptance criteria.
     the commit-time-only staleness already parked in `FINDINGS.md` (2026-11-14, develop 0015). Left
     as is; the session that finishes FR7 decides whether a core touch is warranted.
   - **Live drive (QA plan) not done:** the hook is not wired, so no session can exercise it yet.
+- 2026-11-14 — develop (token 2359), re-entry after the *Waiting on* was answered.
+  - **FR7 / AC8:** `.claude/settings.json` at `70e2fb5` (the person's commit) lists
+    `block-destructive-git-commands.sh` as the third `PreToolUse` → `Bash` hook, after
+    `block-sweeping-git-stage.sh` and `scan-staged-for-secrets.sh`. Read, not edited.
+  - **Live drive, run (this session started after `70e2fb5`):** the harness refused
+    `git -C /tmp/does-not-exist-0014 reset --hard`, `… push -f`, `… commit --no-verify -m x`,
+    and `git rebase --abort` on `main` (upstream `origin/main`), each one naming
+    `git-conventions.md`. `git -C /tmp/does-not-exist-0014 push --force-with-lease` passed the hook
+    and failed in git (`cannot change to …`, exit 128). The nonexistent `-C` path made each
+    command harmless if it got through. The published-amend case was **not** live-driven:
+    HEAD here is ahead of upstream, so the hook would allow the amend and it would rewrite a real
+    commit. The unit suite covers that case (AC5).
+  - **Core drift, by the person's decision:** CONVENTIONS_CORE.md's Git section was re-read
+    against `40ebc1c`'s *Destructive Commands* paragraph. The core restates nothing from that
+    section. Its four Git bullets cover committing, message style, staging and pushing, and its
+    index entry still points there correctly. So no rule needed changing. `1912cfa` is the
+    minimal re-review commit: the index entry `(destructive commands, branch management)` became
+    `(enforced destructive commands, branches)`. Both are 39 bytes, so the core stays at 18,577
+    bytes (README's byte rule).
+  - **Whole tree at `1912cfa`:** `config.yml` `unit` green (8 suites, the hook's 33/33);
+    `check-core-drift`, `check-commit-identity`, `check-machine-specifics`,
+    `check-convention-links` all exit 0. That unblocks 0005 AC3 and 0011 AC11.
 
 ## Waiting on
 
