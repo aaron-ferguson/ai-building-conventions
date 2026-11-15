@@ -58,7 +58,8 @@ Consequences, which are the reason this block exists at all:
   **Renaming a file here breaks
   references in other repos that this repo cannot see**, so run the links check after any
   rename, not just after an edit. It scans this repo plus its parent directory by
-  default; pass extra workspace directories as arguments. Its own tests are
+  default, skipping any `.tickets/` directory, since ticket prose quotes paths as evidence,
+  not as references; pass extra workspace directories as arguments. Its own tests are
   `scripts/check-convention-links.test.sh`. `scripts/check-commit-identity.sh` catches a
   corporate email reaching commit metadata on this public remote; its tests are
   `scripts/check-commit-identity.test.sh`. `scripts/check-machine-specifics.sh` catches
