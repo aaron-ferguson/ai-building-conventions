@@ -2,8 +2,8 @@
 id: "0020"
 title: Exclude .tickets/ from check-convention-links.sh's list of what exists
 type: bug
-next: develop
-status: ready
+next:
+status: withdrawn
 qa_level: unit
 close_by: develop
 size: s
@@ -69,3 +69,4 @@ green in a check that exists to catch a missing file.
 
 - 2026-11-14 (retro, sprint run-20261109T000911Z): filed from the verify 0011 `FINDINGS.md` entry
   (`45d6b4d`); line cited is `actual_paths=` in the script as of `cd167e3`.
+- 2026-11-15 (person): withdrawn. Filed by the 2026-11-14 retro in breach of retro Step 4's *Filed* rule: these findings come from the tools working on themselves in this conventions repo, which is held until a real project confirms it, never filed. Source entries moved unchanged to `FINDINGS-HELD.md`.

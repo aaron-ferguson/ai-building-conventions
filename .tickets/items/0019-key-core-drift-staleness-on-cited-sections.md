@@ -2,8 +2,8 @@
 id: "0019"
 title: Key check-core-drift.sh staleness on what the core cites, not on whole-file commit time
 type: bug
-next: design
-status: ready
+next:
+status: withdrawn
 qa_level: unit
 close_by: verify
 size: m
@@ -70,3 +70,4 @@ Placeholder until the design question is settled. Whatever is chosen must keep t
   Also folded here rather than landed in `product-definition-conventions.md`: *an AC requiring a
   repo-wide check green inherits every other change's breakage* — landing it now would itself
   force a cosmetic core touch, the defect this row exists to fix. Land it once this closes.
+- 2026-11-15 (person): withdrawn. Filed by the 2026-11-14 retro in breach of retro Step 4's *Filed* rule: these findings come from the tools working on themselves in this conventions repo, which is held until a real project confirms it, never filed. Source entries moved unchanged to `FINDINGS-HELD.md`.

@@ -49,8 +49,6 @@ the path is not worth a column — it was the bulk of every row.
 
 | ID | Title | Next | Status | Parent |
 |------|-------|------|--------|--------|
-| 0020 | Exclude .tickets/ from check-convention-links.sh's list of what exists | develop | ready |  |
-| 0019 | Key check-core-drift.sh staleness on what the core cites, not on whole-file commit time | design | ready |  |
 | 0007 | Restructure on-demand rule loading as Claude Skills | design | blocked |  |
 | 0006 | Decide how the conventions are distributed and make them machine-portable | verify | waiting |  |
 
