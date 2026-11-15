@@ -2,8 +2,8 @@
 id: "0011"
 title: Add a legal and acceptable-use convention for AI-assisted work
 type: feature
-next: verify
-status: in-progress
+next:
+status: done
 qa_level: verify
 size: m
 created: 2026-08-26
@@ -16,10 +16,11 @@ expects:
   - git-conventions.md
   - companies/_template.md
   - CONVENTIONS_CORE.md
-claimed_by: "984d"
-claimed_at: 2026-11-15T03:07:03Z
+claimed_by:
+claimed_at:
 touches:
 ac_digest: AC1=0252c6a9 AC2=276e296e AC3=83c7806d AC4=e95b0252 AC5=be3920dc AC6=89643037 AC7=d3b75f0b AC8=58329dd6 AC9=a6e763d1 AC10=7e8c270b AC11=75d3e15a
+closed: 2026-11-15
 ---
 
 ## Problem
@@ -104,33 +105,33 @@ Derived from the decision of 2026-11-14 (R1–R5, *Notes & decisions*).
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given `ai-use-conventions.md`, when its attribution rule is read, then the reason
+- [x] AC1 — Given `ai-use-conventions.md`, when its attribution rule is read, then the reason
       (provenance and honest attribution) is stated at the point of the rule.
-- [ ] AC2 — Given the attribution rule, when the three cases in FR3 are looked up (end-to-end agent
+- [x] AC2 — Given the attribution rule, when the three cases in FR3 are looked up (end-to-end agent
       change, agent-reviewed-only change, agent reformat), then each has a stated answer matching
       FR3.
-- [ ] AC3 — Given the copyright rationale, when read, then it is stated as an unsettled question and
+- [x] AC3 — Given the copyright rationale, when read, then it is stated as an unsettled question and
       the rule asserts nothing about what the law is (read by hand).
-- [ ] AC4 — Given the attribution rule, when read, then it is a principle that a company profile may
+- [x] AC4 — Given the attribution rule, when read, then it is a principle that a company profile may
       tighten but not remove, and it says the degree of assistance is not recorded and why.
-- [ ] AC5 — Given the attribution rule, when the trailer is looked up, then it is given as a form
+- [x] AC5 — Given the attribution rule, when the trailer is looked up, then it is given as a form
       (`Co-Authored-By: <assistant name> <its noreply address>`) and the rule says earlier spellings
       stay conformant and history is not rewritten.
-- [ ] AC6 — Given the acceptable-use section, when read, then it holds the three FR7 rules and cites
+- [x] AC6 — Given the acceptable-use section, when read, then it holds the three FR7 rules and cites
       `security-conventions.md` and `data-privacy-conventions.md` rather than restating them.
-- [ ] AC7 — Given `git-conventions.md`, when its committing rules are read, then co-authorship is a
+- [x] AC7 — Given `git-conventions.md`, when its committing rules are read, then co-authorship is a
       pointer to `ai-use-conventions.md` and the literal `Co-Authored-By: Claude <noreply@anthropic.com>`
       rule is gone.
-- [ ] AC8 — Given `companies/_template.md` §2, when read, then it carries a sanctioned-uses slot and
+- [x] AC8 — Given `companies/_template.md` §2, when read, then it carries a sanctioned-uses slot and
       a stricter-only attribution-policy slot.
-- [ ] AC9 — Given `CONVENTIONS_CORE.md`, when read, then AI Workflow has an attribution bullet citing
+- [x] AC9 — Given `CONVENTIONS_CORE.md`, when read, then AI Workflow has an attribution bullet citing
       `ai-use-conventions.md` and the *Load for More Detail* index lists it with a trigger.
-- [ ] AC10 — Given every tracked file this item changes, when read, then none names an employer or
+- [x] AC10 — Given every tracked file this item changes, when read, then none names an employer or
       client company, its policy, or its internal tooling, in the `company: none` sense of
       `CLAUDE.md` (read by hand). The AI tooling these conventions already address by name is not
       a company in that sense; the new attribution rule still names no vendor as the required
       value (FR6).
-- [ ] AC11 — Given the tree after the change, when `scripts/check-convention-links.sh`,
+- [x] AC11 — Given the tree after the change, when `scripts/check-convention-links.sh`,
       `scripts/check-machine-specifics.sh`, `scripts/check-commit-identity.sh` and
       `scripts/check-core-drift.sh` run, then each exits green.
 
@@ -286,8 +287,46 @@ Derived from the decision of 2026-11-14 (R1–R5, *Notes & decisions*).
   record this drift and defer the core-touch decision to its FR7 session. That makes it a red no
   ticket in this gate owns. It closes nothing here. No AC is stale and no code is owed. The row waits
   at `verify` for 0014 to clear it. The other three checks and the unit suite are green.
+- **Verify 2026-11-14 (token 984d, sprint run-20261109T000911Z) — PASS, closed.** 0014's
+  `1912cfa` cleared the drift red, so all four AC11 checks now exit 0. AC1–AC11 were re-checked
+  from this round's own evidence and the mutations were re-run (*QA evidence*). One mutation
+  first read green because of the scratch copy's location. That is a checker gap, parked in
+  `FINDINGS.md` (`45d6b4d`), and it does not affect this ticket.
 
 ## QA evidence
+
+### Verify 2026-11-14 (token 984d, sprint run-20261109T000911Z) — PASS
+
+Conventions: `.` (repo root, `config.yml` `conventions.path`)
+Level: `verify` (frontmatter; QA plan agrees). Commands run, verbatim:
+`for s in check-convention-links check-machine-specifics check-commit-identity check-core-drift; do scripts/$s.sh >/dev/null 2>&1; echo "$s exit $?"; done`
+→ all four `exit 0`. `./next --ac-digest 0011 --check` → `0011: ac_digest matches`. HEAD `bbac82c`.
+Tree at Step 2: clean, so the dirty set is empty and the verdict is not advisory.
+
+Clause table: the token-6561 table above is reused, and none of its rows were omitted.
+
+| AC | Evidence (paths) | Mutation (restored; control green) | Result |
+|---|---|---|---|
+| AC1 | `ai-use-conventions.md` *Attribution* bullet 1, sentence 2: "The reason is provenance and honest attribution" | — (read) | pass |
+| AC2 | same bullet's sub-bullets: end-to-end → trailer; review only → no trailer; reformat → trailer | — (read) | pass |
+| AC3 | "an unsettled question, and this rule takes no position on what the law is", read by hand; no claim about the law | — (judgement) | pass |
+| AC4 | bullet 4 "This is a principle … may not remove or weaken it"; bullet 3 degree not recorded, three reasons | — (read) | pass |
+| AC5 | bullet 2: the form `Co-Authored-By: <assistant name> <its noreply address>`; earlier spellings conformant; history never rewritten | — (read) | pass |
+| AC6 | *Acceptable Use* bullets 1–3 are the FR7 rules; bullet 2 cites `data-privacy-conventions.md` and `security-conventions.md` and does not restate them | — (read) | pass |
+| AC7 | `git-conventions.md:22` is the pointer; `git grep -n 'Co-Authored-By: Claude' -- ':!.tickets'` exit 1 | append the literal → 1 hit | pass |
+| AC8 | `companies/_template.md` §2: *Sanctioned uses*, *Attribution policy — stricter only* | delete *Sanctioned uses* → 0 | pass |
+| AC9 | `CONVENTIONS_CORE.md:73` bullet cites `ai-use-conventions.md`; `:180` index entry under AI & tooling, trigger "(attribution, acceptable use)" | delete the `:73` bullet → refs 2→1 | pass |
+| AC10 | `git show c57e94b` added lines scanned for vendor, employer and client names → none; read by hand, nothing company-specific | — (judgement) | pass |
+| AC11 | all four scripts exit 0 | move the file out of the tree under a non-`.md` name → links `5 unresolved reference(s)`, exit 1; plant a home path → machine-specifics exit 1. Commit-identity and drift read commit metadata, so they were not mutated without a commit | pass |
+| NFR Privacy | egress cited, not restated; no company policy | prose only | holds, unguarded |
+| NFR Security | cites least-privilege and secrets | prose only | holds, unguarded |
+| NFR Documentation | cites rather than restates; reasoning in the same change | prose only | holds, unguarded |
+| NFR Deprecation | "earlier spelling remain conformant … never rewritten" | prose only | holds, unguarded |
+
+The first links mutation put the scratch copy at `.tickets/runs/0011.orig/ai-use-conventions.md`,
+and the check read **green**. That was a mutation that never landed, because the checker's
+existence list includes `.tickets/`. Re-run with a non-`.md` name, it reads red as shown above.
+Parked as `FINDINGS.md` `45d6b4d`.
 
 ### Verify 2026-11-14 (token 3e79) — not closed: unattributed red (0014)
 
