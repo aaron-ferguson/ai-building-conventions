@@ -49,7 +49,7 @@ the path is not worth a column — it was the bulk of every row.
 
 | ID | Title | Next | Status | Parent |
 |------|-------|------|--------|--------|
-| 0018 | Stop check-convention-links.sh scanning .tickets/ prose | develop | ready |  |
+| 0018 | Stop check-convention-links.sh scanning .tickets/ prose | develop | in-progress |  |
 | 0005 | Fix the default that makes every unlabeled rule non-negotiable | verify | blocked |  |
 | 0007 | Restructure on-demand rule loading as Claude Skills | design | blocked |  |
 | 0014 | Enforce git-conventions.md's Destructive Commands list with a PreToolUse hook | develop | waiting |  |
