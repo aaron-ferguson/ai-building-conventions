@@ -2,8 +2,8 @@
 id: "0005"
 title: Fix the default that makes every unlabeled rule non-negotiable
 type: bug
-next: verify
-status: in-progress
+next:
+status: done
 qa_level: verify
 size: s
 created: 2026-08-26
@@ -15,10 +15,11 @@ expects:
   - CONVENTIONS_CORE.md
   - README.md
   - coding-conventions.md
-claimed_by: "eb10"
-claimed_at: 2026-11-15T03:03:43Z
+claimed_by:
+claimed_at:
 touches:
 ac_digest: AC1=b30e0bf7 AC2=b7e09f36 AC3=3908c1a9 AC4=df35978b AC5=46338524 AC6=31e31fcf AC7=65e80fe8 AC8=5e647bb8 AC9=88781c4c
+closed: 2026-11-15
 ---
 
 ## Problem
@@ -88,15 +89,15 @@ See *Notes & decisions*.
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given `CONVENTIONS_CORE.md`, when the overrides section is read, then one sentence says an unmarked rule is a principle and a preference is marked wherever it is stated, with no forward reference.
-- [ ] AC2 — Given `coding-conventions.md`, when the *Naming*, *File & Directory Naming*, *Explicit Over Implicit* and *Shallow Nesting* sections are read, then exactly the FR3 parts carry the word **preference** in their body, and no other Tier 1 section's body does — the FR2 opening line and the existing *Immutability Preference* heading, which names a tendency rather than a standing, excepted.
-- [ ] AC3 — Given the FR3 headings, when `scripts/check-core-drift.sh` and `scripts/check-convention-links.sh` run, then both pass and no heading text changed.
-- [ ] AC4 — Given `coding-conventions.md` Tier 1's opening, when it is read, then it no longer says the rules have no exceptions and it says marked preferences are overridden only in a project's `CLAUDE.md` or a company profile.
-- [ ] AC5 — Given the `CONVENTIONS_CORE.md` *Code* bullets for naming, one-liners and nesting, when read, then each FR3 rule they restate is marked as a preference and the parts FR3 keeps as principles are not.
-- [ ] AC6 — Given `README.md`'s rule-adding bullet, when it is read, then it gives the classification test, says where the mark goes and never in a heading, and says an unsure rule stays a principle, with the reason.
-- [ ] AC7 — Given `CONVENTIONS_CORE.md`'s calibration paragraph, when it is read alongside the new default, then the two do not contradict each other.
-- [ ] AC8 — Given the security, testing, privacy and accessibility rules in `CONVENTIONS_CORE.md`, when each is read under the new default, then each is still non-overridable.
-- [ ] AC9 — Given `CONVENTIONS_CORE.md` after the change, when its size is measured with `wc -c`, then it is at most 18,435 bytes.
+- [x] AC1 — Given `CONVENTIONS_CORE.md`, when the overrides section is read, then one sentence says an unmarked rule is a principle and a preference is marked wherever it is stated, with no forward reference.
+- [x] AC2 — Given `coding-conventions.md`, when the *Naming*, *File & Directory Naming*, *Explicit Over Implicit* and *Shallow Nesting* sections are read, then exactly the FR3 parts carry the word **preference** in their body, and no other Tier 1 section's body does — the FR2 opening line and the existing *Immutability Preference* heading, which names a tendency rather than a standing, excepted.
+- [x] AC3 — Given the FR3 headings, when `scripts/check-core-drift.sh` and `scripts/check-convention-links.sh` run, then both pass and no heading text changed.
+- [x] AC4 — Given `coding-conventions.md` Tier 1's opening, when it is read, then it no longer says the rules have no exceptions and it says marked preferences are overridden only in a project's `CLAUDE.md` or a company profile.
+- [x] AC5 — Given the `CONVENTIONS_CORE.md` *Code* bullets for naming, one-liners and nesting, when read, then each FR3 rule they restate is marked as a preference and the parts FR3 keeps as principles are not.
+- [x] AC6 — Given `README.md`'s rule-adding bullet, when it is read, then it gives the classification test, says where the mark goes and never in a heading, and says an unsure rule stays a principle, with the reason.
+- [x] AC7 — Given `CONVENTIONS_CORE.md`'s calibration paragraph, when it is read alongside the new default, then the two do not contradict each other.
+- [x] AC8 — Given the security, testing, privacy and accessibility rules in `CONVENTIONS_CORE.md`, when each is read under the new default, then each is still non-overridable.
+- [x] AC9 — Given `CONVENTIONS_CORE.md` after the change, when its size is measured with `wc -c`, then it is at most 18,435 bytes.
 
 ## QA plan
 
@@ -231,8 +232,45 @@ See *Notes & decisions*.
   FR7. That makes it a red no ticket in this gate owns. It closes nothing here. No AC is stale and
   no code is owed, so neither `queue` nor `develop` gets it. The row waits at `verify` for 0014 to
   clear the drift. All other checks are green (*QA evidence*, this round).
+- **Verify 2026-11-14 (token eb10, sprint run-20261109T000911Z) — PASS, closed.** 0014's `1912cfa`
+  touched the core, so `check-core-drift.sh` exits 0; every AC re-checked and re-ticked from this
+  round's evidence (*QA evidence*), with the mutations re-run rather than inherited.
 
 ## QA evidence
+
+### Verify 2026-11-14 (token eb10, sprint run-20261109T000911Z) — PASS
+
+Conventions: `.` (repo root, `config.yml` `conventions.path`)
+Level: `verify` (frontmatter; QA plan agrees). Commands run, verbatim:
+`for s in check-convention-links check-core-drift check-commit-identity check-machine-specifics; do scripts/$s.sh >/dev/null 2>&1; echo "$s exit $?"; done`
+and `for t in scripts/*.test.sh hooks/*.test.sh; do "$t"; done`.
+`./next --ac-digest 0005 --check` → `0005: ac_digest matches`. HEAD `5880c3f`. Tree at Step 2: clean;
+dirty set empty → not advisory. Blocker 0018 `done`; 0014's `1912cfa` cleared the drift red.
+
+Clause table: AC1 one sentence / unmarked = principle / preference marked wherever stated / no
+forward ref · AC2 exactly the FR3 parts carry **preference** / no other Tier 1 body (FR2 line and
+*Immutability Preference* heading excepted) · AC3 both scripts pass / no heading text changed · AC4
+no "no exceptions" / override only in `CLAUDE.md` or company profile · AC5 FR3 restatements marked /
+FR3 principles unmarked · AC6 test / where the mark goes, never a heading / unsure → principle /
+the reason · AC7 calibration vs default, no contradiction · AC8 security, testing, privacy,
+accessibility still non-overridable · AC9 `wc -c` ≤ 18,435.
+
+| AC | How checked (paths) | Mutation (restored by path; control green) | Result |
+|---|---|---|---|
+| AC1 | `CONVENTIONS_CORE.md:101`: "An unmarked rule is a principle; a preference is marked wherever it is stated, here too." | — (read) | pass |
+| AC2 | `grep -n -i preference coding-conventions.md` → 9 (FR2), 14 verbs, 15 abbreviations, 18 case scheme, 46 one-liners, 69 Shallow Nesting, 108 heading; Tier 1 spans 7–126 | drop the one-liner mark → count 0 | pass |
+| AC3 | `git diff -U0 b3df98e^ HEAD -- coding-conventions.md \| grep '^[-+]#'` empty; `check-core-drift.sh` exit 0; `check-convention-links.sh` exit 0 | rename `### Shallow Nesting` → `check-core-drift.sh` `1 drift issue(s) found.` | pass |
+| AC4 | `grep -c -i 'no exceptions' coding-conventions.md` = 0; line 9 names project `CLAUDE.md` or company profile, never ad hoc | reinsert "no exceptions" on line 9 → count 1 | pass |
+| AC5 | `CONVENTIONS_CORE.md:22,25,27` mark verbs, one-liners, nesting; "exactly what they are; files for what they do" and magic numbers unmarked | drop the core nesting mark → count 0 | pass |
+| AC6 | `README.md:136`: test, mark in body and core restatement, never a heading, unsure → principle with the asymmetric-cost reason | — (read) | pass |
+| AC7 | `CONVENTIONS_CORE.md:103-106` vs `:101`: both keep principles as the protective, unscalable default | — (read) | pass |
+| AC8 | `grep -n -i preference CONVENTIONS_CORE.md` → no hit in Testing, Security, Environments & Data, privacy or accessibility bullets | — (read) | pass |
+| AC9 | `git show b3df98e:CONVENTIONS_CORE.md \| wc -c` = 18425 ≤ 18435 at this change's commit; HEAD 18577 from 0012/0011/0014 under their own budgets | +20 bytes on a scratch copy → 18445, over | pass at `b3df98e` |
+| NFR Documentation | decision and reasoning in *Notes & decisions*, landed with the build | prose only | holds, unguarded |
+| NFR Performance | AC9's byte count; no size guard in `check-core-drift.sh` | prose only | holds at `b3df98e`, unguarded |
+
+Other: `check-commit-identity.sh` exit 0, `check-machine-specifics.sh` exit 0; unit suite 8 files
+all exit 0 (8, 18, 4, 11, 6, 33, 19, 11 passed, 0 failed).
 
 ### Verify 2026-11-14 (token 4438) — not closed: unattributed red (0014)
 
