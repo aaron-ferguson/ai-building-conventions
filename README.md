@@ -15,7 +15,7 @@ Projects don't copy these rules. They **link** to them, so a change here propaga
   - **Collaboration mode** (`collaboration-modes.md`) — `solo` ↔ `collaborative`. Flexes only the merge/review/CI ceremony.
   - **Company** (a profile in that company's own private repo) — adds a company's constraints and house preferences. Kept out of this repo entirely so the general conventions stay shareable and a missing profile fails loudly rather than silently.
 - **One trigger**, also declared per project: **release stage** (`environment-conventions.md`) — `pre-release` ↔ `released`. Not an axis of rigor; it answers only whether a staging environment has a job yet.
-- **Principles vs. preferences** — principles (correctness/safety) are non-negotiable; preferences (git strategy, commit format, API style) have a default here but can be overridden. Precedence: project CLAUDE.md > company profile > general default. Full detail in `CONVENTIONS_CORE.md` → "How overrides work".
+- **Principles vs. preferences** — principles (correctness/safety) are non-negotiable; preferences (git strategy, commit format, API style) have a default here but can be overridden. Precedence: project CLAUDE.md > company profile > general default. Full detail in `CONVENTIONS_CORE.md` → "Profiles & How Overrides Work".
 
 ---
 
@@ -130,7 +130,9 @@ them up.
   `scripts/check-core-drift.sh` for two kinds of drift: an anchor that no longer resolves, and a
   source file committed more recently than the core. Run it, and keep the core at or under its
   current byte count, whenever you touch it (`CONVENTIONS_CORE.md` — "Every rule pays rent in
-  context").
+  context"). A ticket allowed to grow the core states it as a delta — `+N bytes` against the
+  count when it is claimed — never an absolute figure fixed at design time: in a gate building
+  several core-touching rows the two diverge after the first, and one row ended 161 bytes over.
 - `companies/` holds **only `_template.md`**, the documented interface. Real profiles live in each company's own private repo, so this one can be shared (consulting, handoff, a future employer) without leaking anyone's constraints. Onboard a company by copying `companies/_template.md` into their repo. The ignore rule on `companies/*/` stays as a regression guard.
 - Keep general files **company-agnostic** — no company name, product, or tooling in a tracked file. Company specifics live only in that company's profile.
 - When adding a rule, classify it by the core's test: justified by correctness or safety → **principle**; by consistency, where reasonable choices differ → **preference**. Mark a preference in the rule's body and in any core restatement, never in a heading — headings are anchors other files cite. **When unsure, leave it a principle**: a wrong principle costs an argument, a wrong preference costs a safeguard nobody notices is gone.
