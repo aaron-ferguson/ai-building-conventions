@@ -50,7 +50,7 @@ the path is not worth a column — it was the bulk of every row.
 | ID | Title | Next | Status | Parent |
 |------|-------|------|--------|--------|
 | 0007 | Restructure on-demand rule loading as Claude Skills | design | blocked |  |
-| 0011 | Add a legal and acceptable-use convention for AI-assisted work | verify | ready |  |
+| 0011 | Add a legal and acceptable-use convention for AI-assisted work | verify | in-progress |  |
 | 0006 | Decide how the conventions are distributed and make them machine-portable | verify | waiting |  |
 
 `develop` takes the topmost row that is `next: develop` and takeable — `ready`, or `blocked` with
