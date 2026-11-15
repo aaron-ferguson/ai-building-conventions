@@ -32,21 +32,11 @@ make_conventions_dir() {
   printf '# Template\n' >"$dir/companies/_template.md"
 }
 
-run_case() {
-  local name="$1" expected_status="$2" body="$3" expected_substring="${4:-}"
-  local tmp conventions workspace out status
-  tmp="$(mktemp -d)"
-  conventions="$tmp/ai-building-conventions"
-  workspace="$tmp"
-  make_conventions_dir "$conventions"
-  printf '%s\n' "$body" >"$conventions/coding-conventions.md"
-
-  out="$("$CHECKER" "$conventions" "$workspace" 2>&1)"
-  status=$?
-
+# A clean exit is not enough: a crashed grep inside the classifier reads as "not a link"
+# and skips the check silently, so an all-clear can mean "nothing was examined".
+assert_outcome() {
+  local name="$1" expected_status="$2" status="$3" out="$4" expected_substring="$5"
   printf '%s\n' "$name"
-  # A clean exit is not enough: a crashed grep inside the classifier reads as "not a link"
-  # and skips the check silently, so an all-clear can mean "nothing was examined".
   if printf '%s' "$out" | grep -qE 'invalid option|usage: grep|command not found'; then
     fail "checker emitted a tool error, so its all-clear proves nothing. Output:
 $out"
@@ -59,6 +49,21 @@ $out"
   else
     pass
   fi
+}
+
+run_case() {
+  local name="$1" expected_status="$2" body="$3" expected_substring="${4:-}"
+  local tmp conventions workspace out status
+  tmp="$(mktemp -d)"
+  conventions="$tmp/ai-building-conventions"
+  workspace="$tmp"
+  make_conventions_dir "$conventions"
+  printf '%s\n' "$body" >"$conventions/coding-conventions.md"
+
+  out="$("$CHECKER" "$conventions" "$workspace" 2>&1)"
+  status=$?
+
+  assert_outcome "$name" "$expected_status" "$status" "$out" "$expected_substring"
   rm -rf "$tmp"
 }
 
@@ -103,21 +108,7 @@ run_path_case() {
   out="$("$CHECKER" "$conventions" "$workspace" 2>&1)"
   status=$?
 
-  printf '%s\n' "$name"
-  # A clean exit is not enough: a crashed grep inside the classifier reads as "not a link"
-  # and skips the check silently, so an all-clear can mean "nothing was examined".
-  if printf '%s' "$out" | grep -qE 'invalid option|usage: grep|command not found'; then
-    fail "checker emitted a tool error, so its all-clear proves nothing. Output:
-$out"
-  elif [ "$status" -ne "$expected_status" ]; then
-    fail "expected exit $expected_status, got $status. Output:
-$out"
-  elif [ -n "$expected_substring" ] && ! printf '%s' "$out" | grep -qF "$expected_substring"; then
-    fail "expected output to contain '$expected_substring'. Output:
-$out"
-  else
-    pass
-  fi
+  assert_outcome "$name" "$expected_status" "$status" "$out" "$expected_substring"
   rm -rf "$tmp"
 }
 
@@ -155,19 +146,7 @@ run_placed_case() {
   out="$("$CHECKER" "$conventions" "$tmp" 2>&1)"
   status=$?
 
-  printf '%s\n' "$name"
-  if printf '%s' "$out" | grep -qE 'invalid option|usage: grep|command not found'; then
-    fail "checker emitted a tool error, so its all-clear proves nothing. Output:
-$out"
-  elif [ "$status" -ne "$expected_status" ]; then
-    fail "expected exit $expected_status, got $status. Output:
-$out"
-  elif [ -n "$expected_substring" ] && ! printf '%s' "$out" | grep -qF "$expected_substring"; then
-    fail "expected output to contain '$expected_substring'. Output:
-$out"
-  else
-    pass
-  fi
+  assert_outcome "$name" "$expected_status" "$status" "$out" "$expected_substring"
   rm -rf "$tmp"
 }
 
