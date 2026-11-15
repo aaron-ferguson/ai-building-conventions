@@ -12,15 +12,20 @@
 #   workspace_dir    defaults to the conventions dir's parent; scanned for path-shaped
 #                    references into the conventions dir from other repos
 #
+# Both passes skip any directory named `.tickets`, at any depth: ticket prose quotes paths
+# as evidence — a file it will create, a mutation it ran — not as references, and scanning
+# it kept the check red on a correct tree. Only that directory name is skipped (0018).
+#
 # Exits 1 when any reference is unresolved; exits 2 when the check cannot run — a missing
 # dir, or a file grep could not read — since an all-clear over unread files is no all-clear.
 
 set -uo pipefail
 
 readonly REPO_DIR_NAME="ai-building-conventions"
+readonly TICKETS_DIR_NAME=".tickets"
 
 usage() {
-  sed -n '3,17p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+  sed -n '3,21p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
 }
 
 if [ "${1:-}" = "-h" ] || [ "${1:-}" = "--help" ]; then
@@ -113,7 +118,7 @@ printf 'Checking bare filename references inside %s\n' "$conventions_dir"
 
 bare_refs="$(
   cd "$conventions_dir" &&
-    grep -roE '`[A-Za-z0-9_.-]+\.md`' --include='*.md' . |
+    grep -roE '`[A-Za-z0-9_.-]+\.md`' --include='*.md' --exclude-dir="$TICKETS_DIR_NAME" . |
     sed 's|^\./||' |
     tr -d '`'
 )"
@@ -138,7 +143,7 @@ for workspace in "${workspace_dirs[@]}"; do
     cd "$workspace" &&
       grep -roE "$REPO_DIR_NAME/[A-Za-z0-9_./-]+\.md" \
         --include='*.md' --include='*.yml' --include='*.yaml' --include='*.json' \
-        --exclude-dir='.git' --exclude-dir='node_modules' . |
+        --exclude-dir='.git' --exclude-dir='node_modules' --exclude-dir="$TICKETS_DIR_NAME" . |
       sed 's|^\./||' |
       sed "s|:.*$REPO_DIR_NAME/|:|"
   )"

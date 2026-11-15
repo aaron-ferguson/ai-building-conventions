@@ -135,6 +135,60 @@ run_path_case "flags an import path to a file that does not exist" 1 \
 run_path_case "resolves a nested path reference" 0 \
   'Copy `ai-building-conventions/companies/_template.md` into the company repo.'
 
+# --- Ticket prose is skipped (0018) ---------------------------------------------------
+#
+# A ticket quotes paths as evidence — a file it will create, a mutation it ran — not as
+# references, so a `.tickets/` directory is skipped by name in both passes. Only that
+# directory: a file or directory merely containing the word `tickets` is still checked.
+
+# $1 names the case; $2 the expected exit; $3 the fixture-relative path of the only file
+# carrying a reference; $4 its content; $5 a substring the output must contain.
+run_placed_case() {
+  local name="$1" expected_status="$2" placed_rel="$3" body="$4" expected_substring="${5:-}"
+  local tmp conventions out status
+  tmp="$(mktemp -d)"
+  conventions="$tmp/ai-building-conventions"
+  make_conventions_dir "$conventions"
+  mkdir -p "$(dirname "$tmp/$placed_rel")"
+  printf '%s\n' "$body" >"$tmp/$placed_rel"
+
+  out="$("$CHECKER" "$conventions" "$tmp" 2>&1)"
+  status=$?
+
+  printf '%s\n' "$name"
+  if printf '%s' "$out" | grep -qE 'invalid option|usage: grep|command not found'; then
+    fail "checker emitted a tool error, so its all-clear proves nothing. Output:
+$out"
+  elif [ "$status" -ne "$expected_status" ]; then
+    fail "expected exit $expected_status, got $status. Output:
+$out"
+  elif [ -n "$expected_substring" ] && ! printf '%s' "$out" | grep -qF "$expected_substring"; then
+    fail "expected output to contain '$expected_substring'. Output:
+$out"
+  else
+    pass
+  fi
+  rm -rf "$tmp"
+}
+
+run_placed_case "skips a broken bare reference in the conventions dir's .tickets/" 0 \
+  'ai-building-conventions/.tickets/items/0001-x.md' \
+  'A mutation renamed it to `no-such-conventions.md`.'
+
+run_placed_case "skips a broken path reference in a workspace repo's .tickets/" 0 \
+  'some-project/.tickets/items/0001-x.md' \
+  'The mutation pointed at ai-building-conventions/NO_SUCH.md.'
+
+run_placed_case "still flags a bare reference in a file merely named for tickets" 1 \
+  'ai-building-conventions/tickets-notes.md' \
+  'A mutation renamed it to `no-such-conventions.md`.' \
+  'no-such-conventions.md'
+
+run_placed_case "still flags a path reference under a directory named tickets" 1 \
+  'some-project/tickets/CLAUDE.md' \
+  '@/somewhere/ai-building-conventions/NO_SUCH.md' \
+  'NO_SUCH.md'
+
 # --- Refusing when the check cannot run (0017) ----------------------------------------
 #
 # An all-clear over files the scan never read, or over a workspace it never entered, says
