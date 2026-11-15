@@ -21,6 +21,7 @@ Every ticket, story, or epic states:
 - **No unfalsifiable criteria.** "Intuitive," "fast," "robust," "user-friendly" are not criteria — replace them with the observable thing meant: a task completed without help, a p95 under 400ms, a specific recovery from a specific failure.
 - **Criteria are the input to TDD.** They become the failing tests, so vagueness here becomes untested behavior later.
 - **The unhappy paths are criteria too**, and they are the ones that get dropped: what happens on invalid input, on a permission the user lacks, on a timeout, on an empty result, on the second concurrent attempt.
+- **A criterion scopes to its own change.** "Repo-wide check X passes" inherits every other change's breakage, so finished work stays open on a red it didn't cause. Write "X reports nothing this change introduced", and a pre-existing red becomes its own ticket.
 
 ## Define the States, Not Just the Success Case
 
