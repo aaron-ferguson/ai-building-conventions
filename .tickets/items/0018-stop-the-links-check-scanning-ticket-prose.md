@@ -82,20 +82,20 @@ links check is the one repo check that does not.
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given a fixture conventions dir whose only broken bare reference (a backticked
+- [x] AC1 — Given a fixture conventions dir whose only broken bare reference (a backticked
       filename ending in -conventions.md that names no file) is in `.tickets/items/0001-x.md`, when the checker runs, then it
       exits 0. Guard: a new case in `scripts/check-convention-links.test.sh`. Reds when pass 1's
       `.tickets` exclusion is removed.
-- [ ] AC2 — Given a fixture workspace whose only broken path reference
+- [x] AC2 — Given a fixture workspace whose only broken path reference
       (the checker's `REPO_DIR_NAME`, then `/NO_SUCH.md`) is in `some-project/.tickets/items/0001-x.md`, when the
       checker runs, then it exits 0. Guard: a new case in `scripts/check-convention-links.test.sh`.
       Reds when pass 2's `.tickets` exclusion is removed.
-- [ ] AC3 — Given the same broken bare reference in `tickets-notes.md` at the fixture conventions
+- [x] AC3 — Given the same broken bare reference in `tickets-notes.md` at the fixture conventions
       dir's root, and the same broken path reference in `some-project/tickets/CLAUDE.md`, when the
       checker runs on each, then each exits 1 and names the reference. Guard: two new cases in
       `scripts/check-convention-links.test.sh`. Reds under an over-broad exclusion — dropping any
       line or path matching `tickets` rather than excluding the directory `.tickets`.
-- [ ] AC4 — Given the change, when `scripts/check-convention-links.test.sh` runs, then it exits 0
+- [x] AC4 — Given the change, when `scripts/check-convention-links.test.sh` runs, then it exits 0
       with every pre-existing case unchanged, the 0017 refusal cases included. Guard: that file's
       exit status. Reds if an exclusion swallows the refusal for a file outside `.tickets/`.
 
@@ -134,3 +134,31 @@ links check is the one repo check that does not.
   sibling repos' backlogs still scanned, AC2 inverts.
 - **Rank:** Tier 3 (Blocking) — it releases 0011 and 0005, and a prerequisite outranks its
   dependents; ranked first per the decision.
+- **2026-11-14 develop [43ed] — built** in `0249ea6` (both exclusions + four cases), `d774aa4`
+  (CLAUDE.md), `54b488f` (the three run-case helpers' shared assertion extracted into
+  `assert_outcome`, at its third use). Both passes take `--exclude-dir="$TICKETS_DIR_NAME"`
+  (`.tickets`); BSD grep on this machine matches it at any depth, which AC2's
+  `some-project/.tickets/` case proves.
+- **Red first, run:** before the fix, the new cases failed 2 of 18 (AC1, AC2). AC3's two cases
+  were green before the fix, as expected — they guard against an over-broad exclusion, so only a
+  mutation can red them.
+- **Mutations, all run against the committed `0249ea6`, restored with `git checkout`, control
+  18/18 after:**
+
+  | Mutation | Reds |
+  |---|---|
+  | M1 drop pass 1's `--exclude-dir` | AC1 (17/18) |
+  | M2 drop pass 2's `--exclude-dir` | AC2 (17/18) |
+  | M3a pass 1 exclusion → `grep -v tickets` | AC3 bare case + 0017 conventions-dir refusal (16/18) |
+  | M3b pass 2 exclusion → `grep -v tickets` | AC3 path case + 0017 workspace refusal (16/18) |
+  | both exclusions dropped, after the `54b488f` refactor | AC1 + AC2 (16/18) |
+
+  M3's extra red on the 0017 refusal case is the AC4 guard firing: a filter after grep swallows
+  the exit-2 status the refusal relies on.
+- **Observation (QA plan):** `scripts/check-convention-links.sh` on this repo at `54b488f` exits 0,
+  "All convention links resolve.", and names no `.tickets/` file.
+- **Whole suite (`config.yml` `unit`), run:** every `scripts/*.test.sh` and `hooks/*.test.sh`
+  green at `d774aa4`; the test-file refactor after it re-ran green 18/18.
+- **Not mine:** `scripts/check-core-drift.sh` exits 1 — "`git-conventions.md` was committed more
+  recently than CONVENTIONS_CORE.md". Neither file is in this diff; that is 0014's `40ebc1c`,
+  already recorded in `aa3c961`.
