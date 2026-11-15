@@ -3,7 +3,7 @@ id: "0014"
 title: Enforce git-conventions.md's Destructive Commands list with a PreToolUse hook
 type: feature
 next: develop
-status: waiting
+status: ready
 qa_level: unit
 size: m
 created: 2026-09-26
@@ -154,7 +154,9 @@ was outside that ticket's own acceptance criteria.
 
 ## Waiting on
 
-- **Aaron:** the harness refused this session's `Edit` to `.claude/settings.json` ("Claude requested
+- **Answered 2026-11-14** — the person added the entry and committed it at `70e2fb5`. Kept
+  below as the record of what was asked.
+- ~~**Aaron:**~~ the harness refused this session's `Edit` to `.claude/settings.json` ("Claude requested
   permissions to write to …/.claude/settings.json, but you haven't granted it yet"); it was not
   routed around, since that file is what configures the hooks. Add this as the third entry of the
   `PreToolUse` → `Bash` `hooks` array (after `scan-staged-for-secrets.sh`, with a comma on that
