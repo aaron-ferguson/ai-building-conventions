@@ -3,7 +3,7 @@ id: "0011"
 title: Add a legal and acceptable-use convention for AI-assisted work
 type: feature
 next: verify
-status: blocked
+status: ready
 qa_level: verify
 size: m
 created: 2026-08-26

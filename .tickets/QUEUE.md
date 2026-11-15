@@ -49,11 +49,10 @@ the path is not worth a column — it was the bulk of every row.
 
 | ID | Title | Next | Status | Parent |
 |------|-------|------|--------|--------|
-| 0018 | Stop check-convention-links.sh scanning .tickets/ prose | develop | in-progress |  |
-| 0005 | Fix the default that makes every unlabeled rule non-negotiable | verify | blocked |  |
+| 0005 | Fix the default that makes every unlabeled rule non-negotiable | verify | ready |  |
 | 0007 | Restructure on-demand rule loading as Claude Skills | design | blocked |  |
 | 0014 | Enforce git-conventions.md's Destructive Commands list with a PreToolUse hook | develop | waiting |  |
-| 0011 | Add a legal and acceptable-use convention for AI-assisted work | verify | blocked |  |
+| 0011 | Add a legal and acceptable-use convention for AI-assisted work | verify | ready |  |
 | 0006 | Decide how the conventions are distributed and make them machine-portable | verify | waiting |  |
 
 `develop` takes the topmost row that is `next: develop` and takeable — `ready`, or `blocked` with

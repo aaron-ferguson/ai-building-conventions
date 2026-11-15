@@ -2,6 +2,7 @@
 
 | ID | Title | Type | QA | Closed | Item |
 |------|-------|------|----|--------|------|
+| 0018 | Stop check-convention-links.sh scanning .tickets/ prose | bug | unit | 2026-11-15 | [items/0018-stop-the-links-check-scanning-ticket-prose.md](items/0018-stop-the-links-check-scanning-ticket-prose.md) |
 | 0015 | Check a project's .gitignore against git-conventions.md's Essentials list | feature | unit | 2026-11-14 | [items/0015-check-a-projects-gitignore-against-the-essentials-list.md](items/0015-check-a-projects-gitignore-against-the-essentials-list.md) |
 | 0010 | Add conventions for working with Claude itself | feature | verify | 2026-11-14 | [items/0010-add-conventions-for-working-with-claude-itself.md](items/0010-add-conventions-for-working-with-claude-itself.md) |
 | 0017 | Audit this repo's scripts for compliance with "a security control that cannot run blocks" | chore | verify | 2026-11-14 | [items/0017-audit-scripts-for-fail-closed-compliance.md](items/0017-audit-scripts-for-fail-closed-compliance.md) |

@@ -3,7 +3,7 @@ id: "0005"
 title: Fix the default that makes every unlabeled rule non-negotiable
 type: bug
 next: verify
-status: blocked
+status: ready
 qa_level: verify
 size: s
 created: 2026-08-26

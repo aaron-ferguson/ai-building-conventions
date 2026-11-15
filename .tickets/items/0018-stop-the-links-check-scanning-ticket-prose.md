@@ -2,8 +2,8 @@
 id: "0018"
 title: Stop check-convention-links.sh scanning .tickets/ prose
 type: bug
-next: develop
-status: in-progress
+next:
+status: done
 qa_level: unit
 close_by: develop
 size: s
@@ -16,13 +16,11 @@ expects:
   - scripts/check-convention-links.sh
   - scripts/check-convention-links.test.sh
   - CLAUDE.md
-claimed_by: "43ed"
-claimed_at: 2026-11-15T02:54:39Z
+claimed_by:
+claimed_at:
 touches:
-  - scripts/check-convention-links.sh
-  - scripts/check-convention-links.test.sh
-  - CLAUDE.md
 ac_digest: AC1=c52b2cac AC2=60331161 AC3=04549cec AC4=7dcef588
+closed: 2026-11-15
 ---
 
 ## Problem
