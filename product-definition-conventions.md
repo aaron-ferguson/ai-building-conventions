@@ -42,7 +42,7 @@ They get written into the definition, not discovered in review:
 ## Slice Vertically and Thinly
 
 - A slice is **the thinnest path that delivers the outcome end to end** — data, logic, and interface — not a horizontal layer (`architecture-conventions.md`). "Build the API this sprint, the UI next" delivers nothing testable by a user until both land.
-- **If it can't be finished in a few days, it isn't a slice yet** — split by user, by case, by data volume, or by stripping the outcome to its narrowest real version. Splitting by technical layer is not splitting.
+- **Size a unit of work by its outcome and the context its parts share, not by calendar time.** One outcome is one unit of work even when it spans many sessions: its slices become ordered groups of requirements inside it, worked in sequence with a handoff between sessions (`agent-session-conventions.md` → "Handoff"). Split it only where a part has an outcome of its own — its own user, its own release decision, its own acceptance test. One ticket per slice makes every piece re-derive the same schema, migration sequence and outcome test, and leaves no single place that says when the whole is done. Splitting by technical layer is still not splitting.
 - **Cut scope, not quality.** Under pressure, the correct move is fewer slices done to standard, never all slices with tests, error handling, or accessibility removed. That trade is the one that compounds.
 
 ## MVP Means Minimum *Viable*

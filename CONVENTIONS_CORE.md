@@ -10,6 +10,7 @@ Essential rules for every session; the files indexed at the bottom go deeper.
 - **A request is evidence of a capability, not a specification.** Find the general version, check it doesn't already exist (in the backlog, or built but switched off), trace today's behavior in the code, and propose assertively with the guesses marked rather than waiting for a complete ask (`discovery-conventions.md` → "A Request Is Evidence of a Capability, Not a Specification").
 - **A prototype is built to be thrown away.** A prototype that ships is a defect, not a shortcut — promoting one means rewriting it under these conventions. An MVP is the smallest thing a real user can *rely on*, built to the full standard (`discovery-conventions.md` → "A Prototype Is Built to Be Thrown Away", `product-definition-conventions.md` → "MVP Means Minimum *Viable*").
 - Every unit of work states its outcome, its non-goals, and testable acceptance criteria — before it's built. Under pressure cut scope, never quality (`product-definition-conventions.md` → "One Unit of Work, One Outcome").
+- **Size a unit by its outcome, not by calendar time.** One outcome is one ticket even across many sessions, its slices worked in order with a handoff; split only where a part has an outcome of its own (`product-definition-conventions.md` → "Slice Vertically and Thinly").
 - The success measure is a number and a date, declared up front, and the instrumentation ships in the same change. Unmeasurable is unfinished, and the verdict gets recorded even when it's "it didn't work" (`measurement-conventions.md` → "The Success Measure Is Declared Before the Build").
 - **Deploy ≠ release ≠ launch** — code in production, users exposed, world told. Three decisions; nobody outside the team learns about a launch from a customer (`launch-conventions.md` → "Launch Conventions").
 - Some decisions can't be retrofitted once real customer data exists: tenant isolation, identity shape, authorization as data, the audit trail, stable identifiers, and how time and money are stored. Deferring is fine; deferring silently is not (`product-readiness-conventions.md` → "Retrofit Cost Is the Test").
@@ -75,6 +76,7 @@ Essential rules for every session; the files indexed at the bottom go deeper.
   mechanism, a disproved theory, a "flake" that was real, a rule that misled you — record it
   when understood, not at the end; if the human has to prompt for it, the process
   failed (`documentation-conventions.md` → "Write It Down When You Learn It, Not When You Finish").
+- **Knowledge lives in the file that next needs it, not in assistant memory.** Status → the ticket; a project trap → its docs; a project rule → its CLAUDE.md; a rule needed often across projects → these conventions. Memory loads into every session, so it holds only a preference not yet promoted (`documentation-conventions.md` → "Where Knowledge Lives").
 
 ---
 

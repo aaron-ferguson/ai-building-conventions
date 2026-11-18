@@ -17,6 +17,10 @@ The value of CI is a consistent, un-skippable gate that runs the same way regard
 
 CI runs the same checks you're supposed to run locally. It exists because "supposed to" fails silently and CI doesn't.
 
+**The local gate and CI run one command.** A pre-push hook and a CI job that each list their own steps drift apart, and the one that drifts is the one nobody watches: one project's CI failed on every run for three months, unnoticed, because its hook ran a passing set of suites while CI needed a database it never started. Define the full gate once (`npm run test:all` or its equivalent) and have both invoke it.
+
+**A red default branch is checked, not assumed.** Before pushing, read the default branch's latest CI result. If it is red, fixing it comes before new work; a gate that cannot pass as configured is a defect in the gate, not noise. A gate that is always red guards nothing — the permanently-red check of the next paragraph, reached by neglect rather than by introduction.
+
 **A check introduced against an already-dirty codebase gets a remediation decision in the same change, not silence.** A guard is allowed to find pre-existing violations it didn't create — but if nothing decides what happens to them (fix the baseline, scope the check to new work only, or accept it and say so), the check reports the same count forever, and a permanently red or permanently-warning check is one people learn to route around. The decision is often not the guard-writer's to make alone (rewriting shared history, say), so escalate it rather than picking silently — but escalate it now, while the gap is understood, not later when nobody remembers why it's there.
 
 ## By Collaboration Mode

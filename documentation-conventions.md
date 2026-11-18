@@ -65,6 +65,18 @@ decision becomes an ADR; a durable invariant goes in CLAUDE.md; a mechanism belo
 working doc for that class of problem, next to the related findings. If no such doc exists,
 start one — a findings register that grows is worth more than five orphaned notes.
 
+## Where Knowledge Lives
+
+Everything a session learns gets one home, chosen by who next needs it and how often. Whatever loads into every session pays for its context in every session, needed or not.
+
+- **Status** — true now, false later: the ticket or working doc for that piece of work.
+- **A mechanism, trap or disproved theory in one project** — beside the code it explains, or in that project's findings doc.
+- **A rule for one project** — its CLAUDE.md.
+- **A rule needed across projects, and needed often** — these conventions. The same lesson recurring in a second project is the trigger to promote it.
+- **Assistant memory** — only a personal working preference not yet promoted, a line or two, deleted once it lands in one of the homes above. Never project facts: memory loads into every session, is invisible to other tools and collaborators, and goes stale with nothing to correct it.
+
+Where a memory and a repo file say the same thing, delete the memory.
+
 ## Decision Records (Lightweight ADRs)
 
 Write a decision record when a decision is **expensive to reverse** or **was genuinely debated** — architecture choices, technology selections, invariants, rejected alternatives.
@@ -96,7 +108,7 @@ An ADR records a *technical* choice. A BDR records a *product* one: how the prod
 - Each project's CLAUDE.md carries: the stack, the key invariants, and project-specific overrides of these conventions. It is the first thing an AI session reads — keep it current.
 - **A change that contradicts a documented rule must update that rule in the same commit.** Adding what you learned is the easy half and the one everyone remembers; the dangerous half is the sentence elsewhere that your change just made false. A stale rule is worse than a missing one — it is read as current, it is followed, and it gets the previous behaviour restored by someone who thinks they are fixing a regression. When a change reverses a decision, grep for the rule you are overturning and correct it where it lives, including the note that says *not* to do the thing you just did. Say plainly that it was reversed and by whom, so the next reader can tell a decision from an erosion.
 - **A rationale is a cached claim about the thing it justifies, and it ages with no contradicting change at all.** The previous rule fires on a reversal; this one has no reversal to fire on — the justification stays literally true of the version it was written against while the thing it describes moves out from under it. A size-gate exemption keyed to a commit, naming the two sections that made the file large, went stale as the file grew past it by a tenth: the block now furthest over the goal is not mentioned in it, and nothing reddened, because the guard checks that a justification exists and never that it still describes the file. The same shape produced two comments characterising a flag by its old contract beside code that reasons from it, each sentence correct in isolation. Where a check accepts a written reason, it has to assert the reason against the current artifact — the count, the sections, the contract — or the exemption outlives the argument for it.
-- **Durable facts only — never current state.** CLAUDE.md is a project-wide instruction set read at the start of every session, so everything in it is taken as permanently true. A broken test suite, an in-flight migration, a temporarily pinned version, "don't touch X until Y ships" — these are *status*. They go stale silently and mislead every later session. The test: if it stops being true without anyone editing CLAUDE.md, it doesn't belong in CLAUDE.md. Put it where it stays in context — session memory, an issue, or the working doc for that piece of work.
+- **Durable facts only — never current state.** CLAUDE.md is a project-wide instruction set read at the start of every session, so everything in it is taken as permanently true. A broken test suite, an in-flight migration, a temporarily pinned version, "don't touch X until Y ships" — these are *status*. They go stale silently and mislead every later session. The test: if it stops being true without anyone editing CLAUDE.md, it doesn't belong in CLAUDE.md. Put it in the ticket or working doc for that piece of work ("Where Knowledge Lives" above).
 - When a convention, invariant, or deploy detail changes, updating CLAUDE.md is part of the change, not a follow-up.
 - Keep it lean: link to detail (these files, ADRs) rather than inlining it. Inlined copies drift.
 - Record dates as absolute (`2026-07-26`), never relative (`last week`) — documents outlive their writing.
