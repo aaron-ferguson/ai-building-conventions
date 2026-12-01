@@ -148,7 +148,7 @@ Read on demand (all live alongside this file):
 
 **Craft**
 - **Coding rules + Review Checklist** (run it delegated, one subagent per section) → `coding-conventions.md`
-- **Testing** (TDD cycle, isolation, what to test) → `testing-conventions.md`
+- **Testing** (TDD cycle, proving a guard by mutation, isolation, what to test) → `testing-conventions.md`
 - **Architecture** (modular monolith, vertical slices) → `architecture-conventions.md`
 - **API design** (contracts, versioning, compatibility) → `api-conventions.md`
 - **UI / UX** (components, usability heuristics, UI states, forms) → `ui-conventions.md`
