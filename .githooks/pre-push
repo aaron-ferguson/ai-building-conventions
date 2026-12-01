@@ -1,0 +1,65 @@
+#!/bin/sh
+#
+# Refuse a push to `main` whose commit fails this repo's checks or their tests.
+#
+# WHY. CLAUDE.md asks for the four checks before an edit is final, and nothing enforced it:
+# on 2026-12-01 a commit reached `main` with `check-core-drift.sh` red, found only by the
+# consuming project's verify. A rule broken that way was never enforceable as prose
+# (CONVENTIONS_CORE.md, "Prefer enforcement over instruction"), so this makes the push prove it.
+#
+# `main` is this repo's only branch, so in practice every push is checked; the checks take
+# seconds. The pushed commit is tested in a throwaway worktree beside the checkout (a sibling,
+# so the links check scans the same parent directory it does from the checkout) -- never the
+# working tree, which can hold uncommitted edits.
+#
+# Installed by `core.hooksPath=.githooks`, which the SessionStart hook in .claude/settings.json
+# sets. `git push --no-verify` skips it; that is a person's call.
+#
+# Not run: scripts/check-gitignore-essentials.sh checks a consuming PROJECT's .gitignore for
+# node_modules/, .env and the like, which this repo has no reason to ignore. Its tests run.
+
+set -eu
+
+# Git exports GIT_DIR and friends to hooks; a test that builds its own fixture repo would
+# inherit them and act on this repository instead.
+unset $(git rev-parse --local-env-vars)
+
+root="$(git rev-parse --show-toplevel)"
+zero="0000000000000000000000000000000000000000"
+targets=""
+while read -r _local_ref local_sha remote_ref _remote_sha; do
+  [ "$remote_ref" = "refs/heads/main" ] || continue
+  [ "$local_sha" = "$zero" ] && continue
+  targets="$targets $local_sha"
+done
+
+[ -n "$targets" ] || exit 0
+
+wt="$(dirname "$root")/$(basename "$root")-prepush"
+log="$(mktemp)"
+cleanup() { git -C "$root" worktree remove --force "$wt" >/dev/null 2>&1 || true; rm -f "$log"; }
+trap cleanup EXIT INT TERM
+
+for sha in $targets; do
+  short="$(git rev-parse --short "$sha")"
+  echo "pre-push: checking $short before it reaches main" >&2
+  git -C "$root" worktree remove --force "$wt" >/dev/null 2>&1 || true
+  git -C "$root" worktree add -q --detach "$wt" "$sha" </dev/null
+  red=""
+  for s in scripts/check-convention-links.sh scripts/check-commit-identity.sh \
+           scripts/check-machine-specifics.sh scripts/check-core-drift.sh \
+           "$wt"/scripts/*.test.sh "$wt"/hooks/*.test.sh; do
+    name="${s#"$wt"/}"
+    if ! ( cd "$wt" && bash "$name" ) </dev/null >"$log" 2>&1; then
+      red="$red $name"
+      echo "--- $name is red at $short:" >&2
+      tail -15 "$log" >&2
+    fi
+  done
+  if [ -n "$red" ]; then
+    echo "pre-push: REFUSED -- $short is red in:$red" >&2
+    echo "pre-push: fix it and push again; main only moves green." >&2
+    exit 1
+  fi
+  echo "pre-push: $short green" >&2
+done
