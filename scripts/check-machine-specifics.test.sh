@@ -21,6 +21,18 @@ pass() {
   PASSED=$((PASSED + 1))
 }
 
+# Root reads a chmod-000 file anyway, so as root the unreadable case runs the checker, and
+# its readability probe, as an unprivileged user. Without that the case could only fail
+# ("proves nothing") in any root container, and a suite that is always red there gets its
+# reds waved through as "not mine".
+as_reader() {
+  if [ "$(id -u)" -eq 0 ] && command -v setpriv >/dev/null 2>&1; then
+    setpriv --reuid=65534 --regid=65534 --clear-groups "$@"
+  else
+    "$@"
+  fi
+}
+
 run_case() {
   local name="$1" expected_status="$2" body="$3" expected_substring="${4:-}"
   local tmp out status
@@ -87,12 +99,13 @@ run_unreadable_case() {
   printf 'Clean prose.\n' >"$tmp/clean.md"
   printf 'Seen at /Users/someone/x.\n' >"$tmp/locked.md"
   chmod 000 "$tmp/locked.md"
+  chmod 755 "$tmp"
 
-  out="$("$CHECKER" "$tmp" 2>&1)"
+  out="$(as_reader "$CHECKER" "$tmp" 2>&1)"
   status=$?
 
   printf 'refuses when a file cannot be read\n'
-  if [ -r "$tmp/locked.md" ]; then
+  if as_reader test -r "$tmp/locked.md"; then
     fail "fixture is still readable after chmod 000 (running as root?), so this case proves nothing"
   elif [ "$status" -ne 2 ]; then
     fail "expected exit 2, got $status. Output:

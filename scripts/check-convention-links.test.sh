@@ -21,6 +21,18 @@ pass() {
   PASSED=$((PASSED + 1))
 }
 
+# Root reads a chmod-000 file anyway, so as root the unreadable case runs the checker, and
+# its readability probe, as an unprivileged user. Without that the case could only fail
+# ("proves nothing") in any root container, and a suite that is always red there gets its
+# reds waved through as "not mine".
+as_reader() {
+  if [ "$(id -u)" -eq 0 ] && command -v setpriv >/dev/null 2>&1; then
+    setpriv --reuid=65534 --regid=65534 --clear-groups "$@"
+  else
+    "$@"
+  fi
+}
+
 # Builds a minimal conventions dir in $1 with two real convention files.
 make_conventions_dir() {
   local dir="$1"
@@ -216,11 +228,12 @@ run_unreadable_case() {
   mkdir -p "$(dirname "$locked")"
   printf 'See `ai-building-conventions/CONVENTIONS.md`.\n' >"$locked"
   chmod 000 "$locked"
+  chmod 755 "$tmp"
 
-  out="$("$CHECKER" "$conventions" "$tmp/$workspace_rel" 2>&1)"
+  out="$(as_reader "$CHECKER" "$conventions" "$tmp/$workspace_rel" 2>&1)"
   status=$?
 
-  if [ -r "$locked" ]; then
+  if as_reader test -r "$locked"; then
     printf '%s\n' "$name"
     fail "fixture is still readable after chmod 000 (running as root?), so this case proves nothing"
   else
