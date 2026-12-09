@@ -40,6 +40,7 @@ Essential rules for every session; the files indexed at the bottom go deeper.
 - After implementing, run the scoped suite automatically, as part of the TDD cycle (`testing-conventions.md` → "Philosophy").
 - Keep test output lean by default (summary + failures only); add verbosity temporarily when troubleshooting, then revert (`testing-conventions.md` → "Test Output").
 - **Stop what you started.** A server, database, container stack or emulator you spun up to test gets stopped in the same turn you finish. Handing the cleanup to the user ("it's still running if you want it") is not doing it (`testing-conventions.md` → "Background Process Cleanup").
+- **State the property, not just the example.** Name what must hold in every case before building; a human reviews the properties and tests before the implementation; weakening a check needs approval; every verification claim states its assumptions and what it does not cover (`testing-conventions.md` → "Properties and Claims").
 
 ## Git
 

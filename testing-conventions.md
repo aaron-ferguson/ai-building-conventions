@@ -79,6 +79,19 @@ A green suite is **not** the same as a verified change. Once a project has real 
 - **DON'T test:** simple DOM manipulation, pure delegating functions, static data constants, external library wrappers, animation/timer functions.
 - **Adversarial mindset:** after writing happy-path tests, actively try to break your own code — boundary conditions (zero, null, max), invalid states, race conditions, failure modes. Three shapes survive mutation most often: a threshold asserted from one side only (assert just below *and* at it), a count fixture missing the distractor the count must exclude, and randomness checked as "differs" rather than as covering its range.
 
+## Properties and Claims
+
+Examples show a check passes for the inputs you thought of. A property says what must hold for all of them. These rules carry that habit from formal verification, with no new tooling.
+
+- **Name the properties before building.** Each unit of work states the one to three things that must hold in every case (a juror is never drawn twice; every query is tenant-scoped; records in = records out + records rejected), beside its acceptance criteria. Then give each the cheapest check that covers it: a type, an exhaustive enumeration, a property test, an example test. Prevents suites that pass on the cases someone imagined while the rule itself is unguarded.
+- **Prefer the check that covers the whole space.** If the space is small (a status enum × its actions), enumerate every pair. If it is large, generate cases. A hand-picked example is the fallback. Derive the enumeration from the code, never from a hand-written list (see "A guard that enumerates its subjects cannot notice a new one").
+- **Make illegal states unrepresentable first.** Model statuses as explicit states and allowed transitions, with exhaustiveness checks, so the type system rules out what a test would otherwise have to hunt for.
+- **The properties and tests are the reviewed artifact.** When an agent writes the spec, the check and the code, the human reads the properties and tests first and the implementation second. An agent grading its own homework weakens whichever piece fails.
+- **Weakening a check is a change to the spec.** A skipped test, a loosened assertion, a lint or type suppression, an `any` cast, a mock that supplies the answer: each needs a recorded reason and human approval. Where it can be checked mechanically, add a script that counts suppressions and fails on an increase. Prevents agents silencing a failing check instead of fixing the code.
+- **A claim states its scope.** Report "verified X, under assumptions Y, not covered Z", never "tests pass". Name what is out of scope (ordering, concurrency, third-party calls) so the gap is a decision, not a surprise.
+- **A check must exercise the production path.** A check against a copy, a mock of the thing under test, or a superseded implementation keeps passing after the real code changes. Rerun affected checks whenever the code they guard changes.
+- **Judge generated properties by whether they can fail.** Agent-written property tests drift toward generic ones ("returns a number"). Seed a defect or run mutation testing on the module; a property that survives the seeded defect is not a property of that module.
+
 ## Coverage & Reliability
 
 - **Coverage is a diagnostic, not a target** — use it to find untested branches and error paths, never as a number to chase. 100% coverage of trivial code is overkill; 70% that skips the failure modes is a gap. Judge by risk, not percentage.
