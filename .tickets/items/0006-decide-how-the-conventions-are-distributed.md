@@ -3,7 +3,7 @@ id: "0006"
 title: Decide how the conventions are distributed and make them machine-portable
 type: feature
 next: verify
-status: waiting
+status: ready
 qa_level: verify
 size: m
 created: 2026-08-26
@@ -51,6 +51,20 @@ So the **goal** is settled — portable by design, personal for now — and the 
 This compounds quietly: every new project wired up adds another absolute path that a future move
 has to find and rewrite, which is the same class of problem the repo already hit once when the
 directory moved out of iCloud.
+
+## Open design question  *(only while `next: design`)*
+
+- **Question:** how is the core wired so that it loads in a desktop-app-only setup, not just after a
+  terminal approval? The 2026-11-09 decision (per-project relative import, sibling layout; FR2, AC3)
+  has to be confirmed or replaced.
+- **Candidates:** (a) one import in the user-level `~/.claude/CLAUDE.md` (the person wants the
+  conventions in every project); (b) the conventions cloned inside each project, so the import is not
+  external; (c) keep the sibling layout and document a one-time terminal approval.
+- **Facts so far:** the memory docs (https://code.claude.com/docs/en/memory, read 2026-12-12) describe
+  the approval dialog only for interactive terminal sessions; say user-scope memory imports load
+  without it, Cowork desktop sessions excepted; and resolve relative paths from the containing file,
+  so (a) need not name a username. They say nothing about the desktop Code tab.
+- **Untested:** that (a) loads in a fresh desktop-app session.
 
 ## Functional requirements
 
@@ -220,16 +234,13 @@ layout, committed to as the mechanism** — no plugin is built from this repo.
   below 0007 (`blocked_by: 0006`), which was not part of the decision and is only where the bottom falls.
   Nothing else changed: still `next: verify`, `status: waiting` on the AC1 second-account walkthrough;
   no acceptance criterion, FR or `ac_digest` touched.
-
-## Waiting on
-
-- **Aaron (or a collaborator), on a second machine or user account with a different username:**
-  clone this repo at or after `44e7b98`, create `my-project/` beside it, follow `README.md`
-  *Wiring* step 1 literally, approve the external import in the first **interactive** session,
-  then ask a session with no tools whether `## The Lifecycle` is in its instructions. Write the
-  result (username differs: yes/no; loaded: YES/NONE; Claude Code version) into *Notes &
-  decisions*, then hand back to `verify` to close. No deploy applies — the README is the surface,
-  and it is on `origin` once pushed.
+- **AC1 failed in the desktop app (person's run on another computer, recorded 2026-12-12, commit
+  `7069a66`).** A freshly wired test project, Claude Code desktop app (Code tab): no approval dialog
+  appeared, the project had no entry in `~/.claude.json`, its parent folder read both
+  `hasClaudeMdExternalIncludesApproved` and `…WarningShown` `false`, and a session asked with no tools
+  whether `## The Lifecycle` was in its instructions answered `NONE`. Whether that computer's username
+  differs was not stated. `README.md` step 1 assumes a terminal, so an app-only machine gets no error
+  and no conventions. AC1 is not met; the ticket goes back to `design`.
 
 ## QA evidence
 
