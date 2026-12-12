@@ -50,7 +50,7 @@ the path is not worth a column — it was the bulk of every row.
 | ID | Title | Next | Status | Parent |
 |------|-------|------|--------|--------|
 | 0007 | Restructure on-demand rule loading as Claude Skills | design | blocked |  |
-| 0006 | Decide how the conventions are distributed and make them machine-portable | verify | waiting |  |
+| 0006 | Decide how the conventions are distributed and make them machine-portable | design | ready |  |
 
 `develop` takes the topmost row that is `next: develop` and takeable — `ready`, or `blocked` with
 nothing left open in `blocked_by`, since the column is only a cache of the graph. If a higher row

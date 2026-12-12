@@ -92,23 +92,3 @@ outside the bold. Entries name the repo when they point outside this one.
   material: a copy whose divergence would be silent is declared by a machine-readable marker and
   byte-compared by one suite, never by a per-change comparison (pointer: testing-conventions.md;
   ai-building-tools items/0146).
-
-- 2026-12-12 — **the wiring step assumes a terminal, and in the Claude desktop app (Code tab) the
-  conventions silently never load.** `README.md` says to approve the external
-  `CONVENTIONS_CORE.md` import "in that project's first interactive session". In the desktop app
-  no approval dialog appeared. A freshly wired test project had no entry in `~/.claude.json`, its
-  parent folder read `hasClaudeMdExternalIncludesApproved=false` and
-  `hasClaudeMdExternalIncludesWarningShown=false`, and every CLI-approved project read both
-  `true`. A session asked with no tools whether `## The Lifecycle` was in its instructions
-  answered NONE. A new machine used only through the app gets no error and no conventions.
-  Fix, **verified 2026-12-12**: import the core from the user-level `~/.claude/CLAUDE.md` with a
-  `~`-relative path (`@~/Documents/AI/ai-building-conventions/CONVENTIONS_CORE.md`). A fresh
-  desktop-app session in a folder with no `CLAUDE.md` of its own quoted the first Product rule
-  from its loaded instructions, with no tool calls and no approval prompt, so a user-level
-  import skips the approval a project-level one needs. Still open: `README.md` documents only the
-  per-project import, and its "never write an absolute path" rule is unreconciled with a
-  user-level file, which has no sibling to point at. The `~` form keeps the username out, but it
-  still assumes where the checkout lives. Alternatives not taken: clone the conventions inside
-  each project, or keep the sibling layout and document the CLI approval step (pointer:
-  README.md "Wiring a project into these conventions" step 1 and "Keeping projects up to
-  date").
