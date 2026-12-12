@@ -64,7 +64,9 @@ directory moved out of iCloud.
   the approval dialog only for interactive terminal sessions; say user-scope memory imports load
   without it, Cowork desktop sessions excepted; and resolve relative paths from the containing file,
   so (a) need not name a username. They say nothing about the desktop Code tab.
-- **Untested:** that (a) loads in a fresh desktop-app session.
+- **Verified 2026-12-12:** (a) loads in the desktop Code tab with no approval prompt (see
+  *Notes & decisions*). **Still untested:** (a) on a machine with a different username or
+  checkout location, and how `README.md` states it given FR1 and FR5's no-absolute-path rule.
 
 ## Functional requirements
 
@@ -241,6 +243,19 @@ layout, committed to as the mechanism** — no plugin is built from this repo.
   whether `## The Lifecycle` was in its instructions answered `NONE`. Whether that computer's username
   differs was not stated. `README.md` step 1 assumes a terminal, so an app-only machine gets no error
   and no conventions. AC1 is not met; the ticket goes back to `design`.
+- **Candidate (a) verified in the desktop app (2026-12-12).** `~/.claude/CLAUDE.md` was created with
+  one import, `@~/Documents/AI/ai-building-conventions/CONVENTIONS_CORE.md`. After a full app quit and
+  relaunch, a new Code session in the test project, asked to quote the first line under
+  `## Conventions` or name the first Product rule, did both. Its transcript is one turn with no tool
+  call, so the content came from loaded instructions, and no approval dialog appeared. The person
+  then ran a session in a folder with no `CLAUDE.md` of its own and reported the rule was quoted
+  there too, which isolates the user-level import as the cause. Probe note: the yes/no question
+  "is `## The Lifecycle` in your instructions" gave `NONE` in sessions started before a full quit;
+  naming the first rule is the reliable probe, because a wrong yes/no is indistinguishable from an
+  unloaded file. For `design`: the `@~/…` form is now verified for user scope in the desktop app,
+  which the *Rejected — `@~/…` home-relative import* bullet above recorded as unverified; it still
+  pins the checkout to a fixed place under home. Open: how `README.md` states the user-level path
+  against FR1 and FR5.
 
 ## QA evidence
 
