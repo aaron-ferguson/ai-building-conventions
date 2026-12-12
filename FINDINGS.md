@@ -92,3 +92,20 @@ outside the bold. Entries name the repo when they point outside this one.
   material: a copy whose divergence would be silent is declared by a machine-readable marker and
   byte-compared by one suite, never by a per-change comparison (pointer: testing-conventions.md;
   ai-building-tools items/0146).
+
+- 2026-12-12 — **the wiring step assumes a terminal, and in the Claude desktop app (Code tab) the
+  conventions silently never load.** `README.md` says to approve the external
+  `CONVENTIONS_CORE.md` import "in that project's first interactive session". In the desktop app
+  no approval dialog appeared. A freshly wired test project had no entry in `~/.claude.json`, its
+  parent folder read `hasClaudeMdExternalIncludesApproved=false` and
+  `hasClaudeMdExternalIncludesWarningShown=false`, and every CLI-approved project read both
+  `true`. A session asked with no tools whether `## The Lifecycle` was in its instructions
+  answered NONE. A new machine used only through the app gets no error and no conventions.
+  Candidate fix, **unverified**: import the core from the user-level `~/.claude/CLAUDE.md` (the
+  user wants the conventions in every project). Whether a user-level import skips the approval
+  is an assumption and has to be tested in a fresh app session. It also collides with the
+  README's "never write an absolute path" rule and `scripts/check-machine-specifics.sh`, since a
+  user-level file has no relative sibling to point at. Alternatives: clone the conventions inside
+  each project so the import is not external, or keep the sibling layout and document the CLI
+  approval step (pointer: README.md "Wiring a project into these conventions" step 1 and
+  "Keeping projects up to date").
