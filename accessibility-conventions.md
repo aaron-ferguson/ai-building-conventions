@@ -21,7 +21,7 @@ is next touched, not an incident.
 ## Semantic Structure First
 
 - Use the right element for the job: a `button` is a button, a link is an `a`, headings (`h1`–`h6`) describe real hierarchy. A `div` with a click handler is not a button and excludes anyone not using a mouse.
-- Native elements come with keyboard behavior, focus, and screen-reader semantics for free. Reach for ARIA only to fill genuine gaps — incorrect ARIA is worse than none.
+- Native elements come with keyboard behavior, focus, and screen-reader semantics for free. Reach for ARIA only to fill genuine gaps — incorrect ARIA is worse than none. **An accessible name contains the control's visible text** (WCAG 2.5.3, Label in Name): a visible "Kick Player" named "Remove Dee from the game" is announced as something a voice-control user cannot say. Check it where the name is first fixed — an acceptance criterion pinning an `aria-label` is the cheapest place, before anything is built to it.
 - Every form input has an associated `label`. Every meaningful image has alt text; decorative images are explicitly empty (`alt=""`).
 
 ## Keyboard and Focus

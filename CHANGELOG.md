@@ -6,6 +6,7 @@
 - documentation-conventions.md gains "Where Knowledge Lives": status, project traps, project rules and cross-project rules each have a home, and assistant memory holds only a preference not yet promoted (also in the core).
 - cicd-conventions.md: the local gate and CI run one command, and a red default branch is checked before pushing and fixed before new work.
 - testing-conventions.md: the core journey gets an E2E test that plays it in sequence, not one spec per step.
+- accessibility-conventions.md: an accessible name contains the control's visible text (WCAG 2.5.3), checked where an acceptance criterion first pins an `aria-label`.
 - security-conventions.md: a role's need ("the host needs to…") is a server capability the client renders, never client logic.
 
 - The links check and the machine-specifics check now refuse with exit 2 if they cannot read a file or a named workspace dir is missing, instead of reporting all clear (0017).
