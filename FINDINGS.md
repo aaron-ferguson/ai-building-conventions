@@ -101,11 +101,14 @@ outside the bold. Entries name the repo when they point outside this one.
   `hasClaudeMdExternalIncludesWarningShown=false`, and every CLI-approved project read both
   `true`. A session asked with no tools whether `## The Lifecycle` was in its instructions
   answered NONE. A new machine used only through the app gets no error and no conventions.
-  Candidate fix, **unverified**: import the core from the user-level `~/.claude/CLAUDE.md` (the
-  user wants the conventions in every project). Whether a user-level import skips the approval
-  is an assumption and has to be tested in a fresh app session. It also collides with the
-  README's "never write an absolute path" rule and `scripts/check-machine-specifics.sh`, since a
-  user-level file has no relative sibling to point at. Alternatives: clone the conventions inside
-  each project so the import is not external, or keep the sibling layout and document the CLI
-  approval step (pointer: README.md "Wiring a project into these conventions" step 1 and
-  "Keeping projects up to date").
+  Fix, **verified 2026-12-12**: import the core from the user-level `~/.claude/CLAUDE.md` with a
+  `~`-relative path (`@~/Documents/AI/ai-building-conventions/CONVENTIONS_CORE.md`). A fresh
+  desktop-app session in a folder with no `CLAUDE.md` of its own quoted the first Product rule
+  from its loaded instructions, with no tool calls and no approval prompt, so a user-level
+  import skips the approval a project-level one needs. Still open: `README.md` documents only the
+  per-project import, and its "never write an absolute path" rule is unreconciled with a
+  user-level file, which has no sibling to point at. The `~` form keeps the username out, but it
+  still assumes where the checkout lives. Alternatives not taken: clone the conventions inside
+  each project, or keep the sibling layout and document the CLI approval step (pointer:
+  README.md "Wiring a project into these conventions" step 1 and "Keeping projects up to
+  date").
