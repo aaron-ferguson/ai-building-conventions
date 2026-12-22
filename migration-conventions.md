@@ -12,6 +12,7 @@ Scope split: `environment-conventions.md` owns where a migration is rehearsed. `
 
 - **Every schema change is a migration file in the repo**, versioned, reviewed, and applied by tooling. Never by hand in a console or a client, in any environment — a change made by hand exists in no history, runs in no other environment, and is invisible to the next person (including future you).
 - Migrations are **append-only once applied anywhere shared.** Editing a migration that already ran on staging means two environments have silently different schemas from the same commit. Fix it with a new migration.
+- **A migration that redefines a database function whole starts from the function's live definition**, read from a database the history was just applied to (`pg_get_functiondef` in Postgres), never from the newest file holding its `CREATE` text. Where a later migration patched the body in place, no file holds the current body, so copying the newest text silently reverts the patch — one project's redefinition dropped an earlier migration's new action that way, past a guard whose anchor the older body still contained, and only an integration run caught it.
 - **Migrations are reviewed with more care than ordinary code**, because the review is the last cheap moment. The `coding-conventions.md` checklist applies, plus: what does this lock, how long, how many rows, and what happens if it fails halfway?
 - **The migration and the code that depends on it are separate deploys.** See the next section — this is the rule everything else follows from.
 
