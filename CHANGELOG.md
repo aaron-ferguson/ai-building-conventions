@@ -7,6 +7,8 @@
 - cicd-conventions.md: the local gate and CI run one command, and a red default branch is checked before pushing and fixed before new work.
 - testing-conventions.md: the core journey gets an E2E test that plays it in sequence, not one spec per step.
 - accessibility-conventions.md: an accessible name contains the control's visible text (WCAG 2.5.3), checked where an acceptance criterion first pins an `aria-label`.
+- testing-conventions.md: four ways a UI assertion that waits or reads the DOM passes a mutant — a retrying absence over a self-clearing element, a text match over a hidden one, a focus check before a deferred move, and a keyboard walk that starts where a re-rendered element was.
+- migration-conventions.md: a migration redefining a database function starts from its live definition, never the newest file's `CREATE` text, which an in-place patch leaves stale.
 - security-conventions.md: a role's need ("the host needs to…") is a server capability the client renders, never client logic.
 
 - The links check and the machine-specifics check now refuse with exit 2 if they cannot read a file or a named workspace dir is missing, instead of reporting all clear (0017).
